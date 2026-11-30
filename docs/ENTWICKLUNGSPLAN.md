@@ -1,0 +1,51 @@
+# Entwicklungsplan COX-LAB
+
+Stand: 30. November 2026. Arbeitsgrundlage ist die angenommene Konzeptprüfung V0.2.
+
+COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bindungstaschen, molekularen Wechselwirkungen und den Grenzen von Strukturmodellen geben. Die Entwicklung beginnt mit einer gekennzeichneten experimentellen Referenz. KI-Vorhersagen werden später mit eigener Herkunft und eigenen Qualitätsangaben ergänzt.
+
+## Vereinbarte Etappen
+
+| Etappe | Ergebnis | Abnahmekriterium |
+|---|---|---|
+| **V0.2a – Referenzdaten** | Originalkoordinaten von Maus-COX-2 mit S-Ibuprofen (4PH9), Ligandenchemie, Restzuordnung, Quellen und Prüfbericht | Reproduzierbarer Bau; unabhängige Tests gegen Originalquellen; Befunde und Grenzen dokumentiert |
+| **V0.2b – Referenzansicht** | Bedienbare 3D-Ansicht der Referenz; korrekte Restbeschriftung; ausgewählte Abstände; verständliche Herkunftsanzeige | Browserprüfung, nachvollziehbare Atomselektion, Rücksetzen der Ansicht und fachliche Autorenabnahme |
+| **V0.3 – Artikelpfad** | Kompakter Unterrichtsweg und reproduzierbare Abbildung für Teil 3 | Text, Bild, Legende, Quellen und tatsächliche App-Funktionen passen zusammen |
+| **V0.4 – KI-Pilot** | Ein vollständig dokumentierter Boltz-Lauf und Vergleich mit der Referenz | Originaleingaben und -ausgaben, Softwarestand, Laufparameter, Sequenzidentität, Unsicherheiten und Transformationen nachweisbar |
+| **V0.5 – Selektivität** | Belastbarer Vergleich mit Celecoxib und geeigneten COX-1-/COX-2-Referenzen | Vergleichbare Daten und korrekt zugeordnete Reste; keine aus Form allein behauptete Wirksamkeit |
+
+V0.2a stellt die Datengrundlage bereit. Die vorhandene Oberfläche ist noch der frühere Prototyp und ist durch diese Datenprüfung nicht freigegeben. Ein neuer Browserstand und die Autorenabnahme sind ausdrücklich separate Schritte.
+
+## Lernweg für V0.2b/V0.3
+
+1. **Orientieren:** Protein, gebundenes Molekül und Bindungstasche erkennen. Ein Satz nennt Herkunft und Organismus des Modells.
+2. **Beobachten:** S-Ibuprofen in der experimentell bestimmten Lage betrachten; die Ansicht zuverlässig zurücksetzen können.
+3. **Untersuchen:** Wenige begründete Kontaktstellen hervorheben und ausgewählte Atomabstände messen.
+4. **Erklären:** Mit bereits bekannten chemischen Begriffen eine mögliche Wechselwirkung beschreiben. Ein kurzer Abstand ist zunächst eine geometrische Beobachtung.
+5. **Begrenzen:** Erkennen, welche Aussagen die Struktur unterstützt und welche zusätzlichen Messungen oder Rechnungen benötigen.
+6. **Festhalten:** Eine kurze Begründung bzw. Abbildung für Unterricht oder Artikel erstellen, einschließlich Quellen- und Modellhinweis.
+
+Die genaue sprachliche Tiefe wird bei der Autorenabnahme an die konkrete Lerngruppe angepasst. In der Startansicht sollen nur die für den jeweiligen Lernschritt nötigen Bedienelemente erscheinen. Detailangaben zu Quellen, Nummerierung und Validierung bleiben über eine zusätzliche Informationsebene erreichbar.
+
+## Fachliche Regeln für die Umsetzung
+
+- Originalkoordinaten und chemische Bindungsinformationen haben getrennte, überprüfbare Quellen.
+- Ein Darstellungsfilter verändert den gespeicherten Datenbestand nicht. Transformationen werden erst eingeführt, wenn sie benötigt und dokumentiert sind.
+- Maus-COX-2 bleibt als Mausprotein gekennzeichnet. Der Vergleich mit menschlichen Referenzsequenzen ändert die experimentelle Spezies nicht.
+- Literaturbezeichnungen, mmCIF-Nummern und kanonische Sequenzpositionen werden ausdrücklich zugeordnet. Die Ansicht verwendet geprüfte Atom-IDs.
+- Fehlende Affinitäts-, Hemmungs- oder Vorhersagewerte bleiben unbekannt. Experimentelle B-Faktoren werden nicht als KI-Konfidenz angezeigt.
+- CCD-Formalladungen legen keine experimentelle Protonierung oder Eisenoxidationsstufe fest.
+- Eine geometrische Nähe ist keine Messung der Bindungsstärke. Eine Animation darf keinen tatsächlich berechneten Bindungsvorgang vortäuschen.
+- Quellenseitige Geometrieauffälligkeiten werden erklärt und aufbewahrt. Sie werden nicht durch eine optisch gefällige Korrektur verdeckt.
+
+## Verbindung zu Artikel Teil 3
+
+V0.2a schafft die überprüfbare Grundlage für Herkunft, Originalgeometrie, chemische Identität und Restbeschriftung. Die Anforderungen CX-01 bis CX-06 bleiben eine gemeinsame Prüfliste für App und Artikel. Ein Abgleich dieser Anforderungen ist mit V0.2a noch nicht vollständig erfüllt: Sichtbare Bedienung, Abbildungen, Bildlegenden und der Unterrichtsweg müssen in V0.2b/V0.3 tatsächlich umgesetzt und geprüft werden.
+
+Für den Artikel ist die experimentelle Referenz bereits ein sinnvoller Ausgangspunkt. Ein kompletter Satz neuer KI-Komplexe ist keine Voraussetzung für den ersten belastbaren Unterrichtsweg. Der Boltz-Pilot folgt als eigene, nachvollziehbare Erweiterung.
+
+## Nächster konkreter Schritt
+
+V0.2b liest das Manifest und die daraus referenzierten Dateien ein. Die Startansicht zeigt Proteinuntereinheit A mit originalem S-Ibuprofen und Häm; die zweite Untereinheit bleibt zugänglich. Die ersten Beschriftungen verwenden die geprüfte Resttabelle. Erst danach folgen ausgewählte Abstandsmessungen und die Browserabnahme.
+
+Technische Grundlage: [Datenformat V0.2a](DATENFORMAT_V0.2a.md). Fachliche Referenz: [4PH9-Datenkarte](../data/4ph9/0.2a/README.md).
