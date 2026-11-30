@@ -1,0 +1,37 @@
+{
+  "app_version": "0.2b",
+  "dataset_version": "0.2a",
+  "date": "2026-11-30",
+  "environment": "Available Chrome cloud browser through the managed local preview",
+  "result": "partial_browser_verification",
+  "verified": [
+    "Application shell and all four reference JSON files load",
+    "Browser SHA-256 checks match the dataset manifest",
+    "All three learning steps update their visible content",
+    "A/B selection updates measurements, original O1/O2 names and source numbering",
+    "Ser530 explanation can be selected in the data fallback and limits the claim to the chosen atom pair",
+    "Source dialog opens, closes with its button, and closes with Escape",
+    "Missing graphics produces a readable error, numerical fallback and disabled camera controls"
+  ],
+  "responsive_layout": [
+    { "frame_outer_width_css_px": 320, "document_client_width_css_px": 305, "document_scroll_width_css_px": 305, "dialog_horizontal_overflow": false },
+    { "frame_outer_width_css_px": 390, "document_client_width_css_px": 375, "document_scroll_width_css_px": 375 },
+    { "frame_outer_width_css_px": 768, "document_client_width_css_px": 753, "document_scroll_width_css_px": 753 }
+  ],
+  "responsive_method": "Actual iframe viewports; this is not mobile-device or touch emulation",
+  "graphics": {
+    "visual_verification": "blocked_by_missing_context",
+    "initial_path": "3Dmol standalone OffscreenCanvas WebGL2",
+    "retained_compatibility_path": "Documented createViewerGrid with one row and one column, using the on-screen canvas and the library's WebGL2/WebGL1 fallback",
+    "observed_final_error": "error creating viewer grid: error creating viewer: TypeError: Cannot read properties of null (reading 'clearDepth')",
+    "observation": "The library could not initialize a graphics context in either tested path. No browser or GPU configuration was modified."
+  },
+  "not_visually_verified": [
+    "Molecular geometry and visibility in the rendered image",
+    "Pixel placement and readability of labels and measurement lines",
+    "Actual camera rotation, zoom and reset in a working WebGL view",
+    "Mouse and touch interaction with rendered atoms",
+    "Partner, water and label layers in the rendered image"
+  ],
+  "author_acceptance": "pending"
+}

@@ -1,879 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COX-Docking-Lab: Selektives Wirkstoff-Design mit KI (Boltz-2)</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 3Dmol.js -->
-    <script src="https://3Dmol.csb.pitt.edu/build/3Dmol-min.js"></script>
-    <!-- Eingebundene Boltz-2 Datenbank -->
-    <script src="cox_embedded_data.js"></script>
-    <style>
-        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; user-select: none; }
-        .glass { background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.14); }
-        .custom-scroll::-webkit-scrollbar { width: 6px; }
-        .custom-scroll::-webkit-scrollbar-track { background: #0f172a; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-        @keyframes pulse-red { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); } 50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); } }
-        .clash-alert { animation: pulse-red 2s infinite; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <meta name="description" content="Maus-COX-2 und S-Ibuprofen in einer experimentellen Proteinstruktur untersuchen. COX-LAB V0.2b mit geprüften Restzuordnungen und Atomabständen.">
+  <title>COX-LAB · Die Bindungstasche untersuchen</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./web/styles.css">
+  <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
+  <script type="module" src="./web/app.mjs"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 h-screen w-screen overflow-hidden flex flex-col">
+<body>
+  <a class="skip-link" href="#labor">Zum Labor</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="COX-LAB Startansicht">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M11 10 29 17 17 31 11 10" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="11" cy="10" r="4.3" fill="#3baec2"/>
+          <circle cx="29" cy="17" r="5" fill="#efb75b"/>
+          <circle cx="17" cy="31" r="4.3" fill="#3baec2"/>
+        </svg>
+        <span class="brand-name">COX<span>-LAB</span></span>
+      </a>
+      <div class="header-context">
+        <span class="version-badge">V0.2b</span>
+        <span class="header-subtitle">Experimentelle Referenz</span>
+      </div>
+      <button class="button button-secondary info-button" id="info-open" type="button" aria-haspopup="dialog">
+        <span class="info-icon" aria-hidden="true">i</span>
+        Quelle &amp; Einordnung
+      </button>
+    </div>
+  </header>
 
-    <!-- ================= HEADER ================= -->
-    <header class="h-14 bg-slate-900 border-b border-slate-800 px-5 flex items-center justify-between shrink-0 z-20">
-        <div class="flex items-center space-x-3">
-            <span class="text-2xl">🧬</span>
-            <div>
-                <h1 class="text-lg font-bold tracking-wide text-white leading-none">
-                    COX-DOCKING-LAB
-                    <span class="text-xs font-normal bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 px-2 py-0.5 rounded ml-2">Boltz-2 KI-Simulation · SEK 2</span>
-                </h1>
-                <p class="text-xs text-slate-400 mt-0.5">Molekulares Schlüssel-Schloss-Prinzip & Selektives Wirkstoff-Design (COX-1 vs. COX-2)</p>
-            </div>
+  <main class="app-main" id="labor">
+    <section class="introduction" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Moleküle verstehen</p>
+        <h1 id="page-title">Wie liegt Ibuprofen im Protein?</h1>
+        <p class="provenance">Maus-COX-2 <span aria-hidden="true">·</span> S-Ibuprofen <span aria-hidden="true">·</span> PDB 4PH9</p>
+      </div>
+      <p class="reference-tag"><span class="reference-symbol" aria-hidden="true">◇</span> Röntgenstruktur · 1,81 Å</p>
+    </section>
+
+    <nav class="learning-path" aria-label="Schritte im Labor">
+      <button type="button" data-view="overview" data-needs-data aria-pressed="true" disabled>
+        <span class="step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 4 4 8v8l4 4h8l4-4V8l-4-4Z"/><path d="m8 4 8 16M4 8l16 8M4 16l16-8M8 20l8-16"/></svg>
+        </span>
+        <span><strong>Orientieren</strong><small>Das Protein entdecken</small></span>
+      </button>
+      <button type="button" data-view="pocket" data-needs-data aria-pressed="false" disabled>
+        <span class="step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M7.5 10.5h6M10.5 7.5v6"/></svg>
+        </span>
+        <span><strong>Bindungs<wbr>tasche</strong><small>Näher hinsehen</small></span>
+      </button>
+      <button type="button" data-view="contacts" data-needs-data aria-pressed="false" disabled>
+        <span class="step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path d="M8 12h8M10 9v6M14 9v6"/></svg>
+        </span>
+        <span><strong>Kontakte messen</strong><small>Abstände vergleichen</small></span>
+      </button>
+    </nav>
+
+    <div class="laboratory">
+      <section class="viewer-card" aria-labelledby="view-title">
+        <div class="viewer-heading">
+          <div>
+            <h2 id="view-title">Das Protein im Überblick</h2>
+            <p id="view-description">Entdecke die Lage des gebundenen S-Ibuprofens.</p>
+          </div>
+          <span class="viewer-kind">3D-Modell</span>
         </div>
 
-        <div class="flex items-center space-x-2">
-            <span id="data_source_badge" class="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-medium">
-                ⏳ Lade Strukturdaten...
-            </span>
-
-            <label class="cursor-pointer text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5" title="Daten laden">
-                <span>📂 Daten laden</span>
-                <input type="file" id="file_input" accept=".js,.json,.pdb,.cif" class="hidden" onchange="handleFileUpload(event)">
-            </label>
-
-            <button onclick="openModal('modal_method')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg transition">
-                ℹ️ KI-Methode
-            </button>
-            <button onclick="openModal('modal_quiz')" id="btn_quiz_header" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1.5 rounded-lg transition shadow">
-                🎓 Erkenntnis-Check
-            </button>
+        <div class="viewer-stage">
+          <div id="molecular-viewer" role="img" aria-label="Interaktives Molekülmodell von Maus-COX-2 mit S-Ibuprofen. Drehen und Vergrößern ist auch mit den Schaltflächen unter der Ansicht möglich."></div>
+          <div id="load-state" class="viewer-overlay loading-state" role="status" aria-live="polite">
+            <span class="loading-orbit" aria-hidden="true"></span>
+            <strong>Experimentelle Struktur laden</strong>
+            <span id="load-message">Originalkoordinaten und Zuordnungen werden geprüft.</span>
+          </div>
+          <div id="error-state" class="viewer-overlay error-state" role="alert" hidden>
+            <span class="error-symbol" aria-hidden="true">!</span>
+            <strong>Die 3D-Ansicht ist gerade nicht verfügbar.</strong>
+            <p id="error-message">Bitte versuche, die Referenz erneut zu laden.</p>
+            <button id="retry-load" class="button button-light" type="button">Erneut laden</button>
+          </div>
+          <div id="selection-detail" class="atom-detail" role="status" aria-live="polite" hidden></div>
         </div>
-    </header>
 
-    <!-- ================= MAIN SPLIT SCREEN ================= -->
-    <main class="flex-1 flex overflow-hidden">
+        <div class="viewer-legend" aria-label="Farblegende des Molekülmodells">
+          <span><i class="legend-line protein" aria-hidden="true"></i> Protein</span>
+          <span><i class="legend-dot ligand" aria-hidden="true"></i> Ibuprofen · C-Atome</span>
+          <span><i class="legend-dot oxygen" aria-hidden="true"></i> Sauerstoff</span>
+          <span><i class="legend-dot nitrogen" aria-hidden="true"></i> Stickstoff</span>
+          <span><i class="legend-line heme" aria-hidden="true"></i> Häm</span>
+        </div>
 
-        <!-- LINKE SPALTE: 3D-VIEWER (65%) -->
-        <section class="w-[65%] h-full relative bg-black flex flex-col justify-between p-4" id="drop_zone">
-            
-            <div id="viewer_3d" class="absolute inset-0 w-full h-full z-0"></div>
-
-            <!-- TOP FLOATING BAR: Enzym-Wahl & Flip-Book -->
-            <div class="relative z-10 flex items-center justify-between gap-3 pointer-events-auto">
-                <div class="glass p-1.5 rounded-xl flex items-center space-x-1 shadow-xl">
-                    <button id="btn_cox1" onclick="selectEnzyme('COX1')" class="px-4 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-blue-600 text-white shadow">
-                        <span>🛡️ COX-1 (Magenschutz)</span>
-                        <span class="text-[10px] bg-black/30 px-1.5 py-0.5 rounded">Ile-523</span>
-                    </button>
-                    <button id="btn_cox2" onclick="selectEnzyme('COX2')" class="px-4 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 text-slate-300 hover:bg-slate-800">
-                        <span>🔥 COX-2 (Entzündung)</span>
-                        <span class="text-[10px] bg-black/30 px-1.5 py-0.5 rounded">Val-523</span>
-                    </button>
-                </div>
-
-                <button onclick="flipEnzymeKeepCamera()" class="glass hover:bg-indigo-950/90 border-indigo-500/50 text-indigo-200 px-4 py-2.5 rounded-xl text-xs font-bold transition shadow-xl flex items-center space-x-2 active:scale-95">
-                    <span>⚡ Schnell-Flip: COX-1 ⇄ COX-2</span>
-                    <span class="text-[10px] bg-indigo-500/30 px-1.5 py-0.5 rounded text-white">Kamera fixiert</span>
-                </button>
+        <div class="camera-tools" aria-label="Ansicht steuern">
+          <div class="camera-group">
+            <span class="tool-label" id="rotation-label">Drehen</span>
+            <div class="button-group" role="group" aria-labelledby="rotation-label">
+              <button id="rotate-left" type="button" data-needs-data aria-label="Molekül nach links drehen" disabled>Links</button>
+              <button id="rotate-right" type="button" data-needs-data aria-label="Molekül nach rechts drehen" disabled>Rechts</button>
+              <button id="rotate-up" type="button" data-needs-data aria-label="Molekül nach oben drehen" disabled>Oben</button>
+              <button id="rotate-down" type="button" data-needs-data aria-label="Molekül nach unten drehen" disabled>Unten</button>
             </div>
-
-            <!-- HINWEIS-OVERLAY BEI DRAG & DROP -->
-            <div id="drop_overlay" class="hidden absolute inset-4 border-4 border-dashed border-indigo-400 rounded-2xl bg-slate-900/80 z-30 flex items-center justify-center">
-                <p class="text-xl font-bold text-indigo-300">📂 Datei loslassen, um Strukturdaten zu laden...</p>
+          </div>
+          <div class="camera-group">
+            <span class="tool-label" id="zoom-label">Zoom</span>
+            <div class="button-group zoom-group" role="group" aria-labelledby="zoom-label">
+              <button id="zoom-out" type="button" data-needs-data aria-label="Molekül verkleinern" disabled>−</button>
+              <button id="zoom-in" type="button" data-needs-data aria-label="Molekül vergrößern" disabled>+</button>
             </div>
+          </div>
+          <button id="reset-view" class="button button-reset" type="button" data-needs-data disabled>Ansicht zurücksetzen</button>
+        </div>
+        <p class="interaction-hint">Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen · alternativ die Schaltflächen verwenden</p>
+      </section>
 
-            <!-- BOTTOM FLOATING BAR: Kamera-Regie & Darstellungs-Layer -->
-            <div class="relative z-10 flex flex-col gap-2 pointer-events-auto">
-                <div class="flex flex-wrap items-center gap-2 text-[11px]">
-                    <span class="glass px-2.5 py-1 rounded-md flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> <b>Wirkstoff</b></span>
-                    <span class="glass px-2.5 py-1 rounded-md flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> <b>Ile-523 (COX-1):</b> Blockiert</span>
-                    <span class="glass px-2.5 py-1 rounded-md flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> <b>Val-523 (COX-2):</b> Offen</span>
-                    <span class="glass px-2.5 py-1 rounded-md flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> <b>Arg-120:</b> Anker</span>
-                    <span class="glass px-2.5 py-1 rounded-md flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> <b>Ser-530:</b> Katalyse</span>
-                </div>
-
-                <div class="glass p-2 rounded-xl flex flex-wrap items-center justify-between gap-2 shadow-xl">
-                    <div class="flex items-center space-x-1.5">
-                        <span class="text-[11px] text-slate-400 font-semibold px-1">🎥 Kamera:</span>
-                        <button onclick="setCameraPreset('overview')" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium transition">🌐 Gesamt</button>
-                        <button onclick="setCameraPreset('pocket')" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium transition">🔍 Bindungstasche</button>
-                        <button onclick="setCameraPreset('gatekeeper')" class="px-2.5 py-1.5 rounded bg-indigo-900/70 hover:bg-indigo-800 border border-indigo-500/40 text-indigo-200 text-xs font-semibold transition">🎯 Fokus Pos. 523</button>
-                    </div>
-
-                    <div class="flex items-center space-x-1.5">
-                        <span class="text-[11px] text-slate-400 font-semibold px-1">👁️ Layer:</span>
-                        <button id="tog_hotspots" onclick="toggleLayer('hotspots')" class="px-2.5 py-1.5 rounded bg-indigo-600 text-white text-xs font-medium transition">🏷️ Hotspots</button>
-                        <button id="tog_vdw" onclick="toggleLayer('vdw')" class="px-2.5 py-1.5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-medium transition" title="Van-der-Waals-Volumen">🫧 VdW-Kugeln</button>
-                        <button id="tog_pocket_env" onclick="toggleLayer('pocket_env')" class="px-2.5 py-1.5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-medium transition" title="Taschen-Gerüst">🕸️ Taschen-Gerüst</button>
-                        <button id="tog_surface" onclick="toggleLayer('surface')" class="px-2.5 py-1.5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-medium transition">🔪 Taschen-Höhle</button>
-                    </div>
-                </div>
-            </div>
+      <aside class="learning-panel" aria-label="Untersuchung und Darstellung">
+        <section class="lesson-card">
+          <p class="eyebrow">Deine Untersuchung</p>
+          <div id="lesson-content">
+            <h2>Finde das gebundene Molekül.</h2>
+            <p>Das Protein bildet eine räumliche Struktur. Wo liegt das kleinere Ibuprofen-Molekül darin?</p>
+          </div>
+          <div id="measurements" class="measurements" aria-label="Ausgewählte Atomabstände"></div>
         </section>
 
-        <!-- RECHTE SPALTE: STEUER- & ANALYSE-COCKPIT (35%) -->
-        <aside class="w-[35%] h-full bg-slate-900 border-l border-slate-800 flex flex-col justify-between p-4 overflow-y-auto custom-scroll space-y-4">
+        <section class="display-card" aria-labelledby="display-heading">
+          <h2 id="display-heading">Darstellung</h2>
+          <label class="field-label" for="chain-select">Proteinuntereinheit</label>
+          <div class="select-wrap">
+            <select id="chain-select" data-needs-data disabled>
+              <option value="A">Untereinheit A</option>
+              <option value="B">Untereinheit B</option>
+            </select>
+          </div>
+          <p class="field-hint">Beide Untereinheiten stammen aus derselben experimentellen Struktur.</p>
+          <div class="display-options">
+            <label class="check-option" for="show-partner"><input id="show-partner" type="checkbox" data-needs-data disabled><span>Zweite Untereinheit zeigen</span></label>
+            <label class="check-option" for="show-water"><input id="show-water" type="checkbox" data-needs-data disabled><span>Wassermoleküle zeigen</span></label>
+            <label class="check-option" for="show-labels"><input id="show-labels" type="checkbox" data-needs-data checked disabled><span>Beschriftungen zeigen</span></label>
+          </div>
+          <p class="atom-count"><span id="atom-count">—</span></p>
+        </section>
 
-            <!-- 1. WIRKSTOFF WÄHLEN -->
-            <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
-                <div class="flex items-center justify-between mb-2">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">1. Wirkstoff / Ligand wählen</h2>
-                    <span id="lig_badge" class="text-[11px] text-indigo-400 font-medium">Selektiver Hemmer</span>
-                </div>
-
-                <div class="grid grid-cols-1 gap-1.5" id="ligand_buttons"></div>
-
-                <div id="ligand_info_box" class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800/80 text-xs text-slate-300 leading-relaxed">
-                    Wähle einen Wirkstoff aus, um seine Strukturmerkmale zu sehen.
-                </div>
-            </div>
-
-            <!-- 2. LIVE-DOCKING & KI-TELEMETRIE -->
-            <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 flex flex-col space-y-3">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Schlüssel-Schloss-Test (Docking)</h2>
-                    <span id="lig_status_label" class="text-[10px] text-emerald-400 font-mono">Bereit</span>
-                </div>
-
-                <button id="btn_dock" onclick="runDockingAnimation()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg transition flex items-center justify-center space-x-2 active:scale-95">
-                    <span id="btn_dock_text">🚀 DOCKING-ANIMATION STARTEN</span>
-                </button>
-
-                <!-- Messwerte (Affinität) -->
-                <div class="space-y-2 pt-1">
-                    <div class="flex justify-between text-xs">
-                        <span class="text-slate-400">Boltz-2 Bindungswahrscheinlichkeit:</span>
-                        <span id="val_prob" class="font-bold text-white">-- %</span>
-                    </div>
-                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
-                        <div id="bar_prob" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-
-                    <div class="flex justify-between text-[11px] text-slate-400 pt-1">
-                        <span>Vorhergesagter log₁₀(IC₅₀): <b id="val_ic50" class="text-slate-200">--</b></span>
-                        <span>Komplex-Konfidenz (ipTM): <b id="val_iptm" class="text-slate-200">--</b></span>
-                    </div>
-                </div>
-
-                <!-- Didaktische Diagnose-Box -->
-                <div id="diagnosis_box" class="p-3 rounded-lg border text-xs leading-relaxed transition-all">
-                    Klicke auf „Docking starten“, um die Passform in der Enzymtasche zu prüfen.
-                </div>
-            </div>
-
-            <!-- 3. INTERAKTIVES LABORJOURNAL (5x2 MATRIX) -->
-            <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
-                <div class="flex items-center justify-between mb-2">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">3. Vergleichsmatrix (Bindungschance)</h2>
-                    <button onclick="fillAllMatrix()" class="text-[11px] text-indigo-400 hover:text-indigo-300 underline">Alle aufdecken</button>
-                </div>
-
-                <table class="w-full text-xs border-collapse">
-                    <thead>
-                        <tr class="border-b border-slate-800 text-slate-400">
-                            <th class="py-1.5 text-left font-semibold">Wirkstoff</th>
-                            <th class="py-1.5 text-center font-semibold">🛡️ COX-1 (Ile-523)</th>
-                            <th class="py-1.5 text-center font-semibold">🔥 COX-2 (Val-523)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="matrix_body" class="divide-y divide-slate-800/60"></tbody>
-                </table>
-            </div>
-
-        </aside>
-    </main>
-
-    <!-- ================= MODAL 1: KI-METHODE ================= -->
-    <div id="modal_method" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="text-lg font-bold text-white">ℹ️ Wie wurden diese Strukturen mit KI berechnet?</h3>
-                <button onclick="closeModal('modal_method')" class="text-slate-400 hover:text-white text-xl">&times;</button>
-            </div>
-            <div class="text-xs text-slate-300 space-y-3 leading-relaxed">
-                <p>Alle 10 Enzym-Wirkstoff-Komplexe wurden mit dem Open-Source-Modell <b>Boltz-2</b> (AlphaFold-3-Architektur) berechnet, mit <b>BioPython</b> im 3D-Raum exakt übereinandergelegt und für das Web komprimiert.</p>
-            </div>
-            <div class="flex justify-end pt-2">
-                <button onclick="closeModal('modal_method')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg">Verstanden</button>
-            </div>
+        <div class="evidence-note">
+          <span class="note-mark" aria-hidden="true">i</span>
+          <p>Experimentell bestimmte Bindungslage. <strong>Abstände allein zeigen keine Bindungsstärke.</strong></p>
         </div>
+      </aside>
     </div>
 
-    <!-- ================= MODAL 2: ERKENNTNIS-CHECK ================= -->
-    <div id="modal_quiz" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="text-lg font-bold text-white">🎓 Erkenntnis-Check: Warum ist Celecoxib magenschonender?</h3>
-                <button onclick="closeModal('modal_quiz')" class="text-slate-400 hover:text-white text-xl">&times;</button>
-            </div>
+    <section id="data-fallback" class="fallback-card" aria-labelledby="fallback-heading" hidden>
+      <h2 id="fallback-heading">Die Referenz als Datenansicht</h2>
+      <p>Die geprüften Atomabstände bleiben hier lesbar, auch wenn dein Browser das 3D-Modell nicht darstellen kann.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Vergleich</th><th scope="col">Atompaar</th><th scope="col">Abstand</th></tr></thead>
+          <tbody id="fallback-measurements"></tbody>
+        </table>
+      </div>
+    </section>
 
-            <div class="text-sm text-slate-200 space-y-4 leading-8 bg-slate-950 p-4 rounded-xl border border-slate-800">
-                <p>
-                    1. Klassische Schmerzmittel wie 
-                    <select id="q1" class="bg-slate-800 border border-slate-600 rounded px-2 py-0.5 text-indigo-300 font-semibold">
-                        <option value="">-- wählen --</option>
-                        <option value="ibu">Ibuprofen</option>
-                        <option value="cel">Celecoxib</option>
-                    </select>
-                    sind schmal gebaut und verankern sich an <b>Arginin-120</b> (unselektiv).
-                </p>
-                <p>
-                    2. In <b>COX-1</b> ragt an Position 523 die Aminosäure 
-                    <select id="q2" class="bg-slate-800 border border-slate-600 rounded px-2 py-0.5 text-indigo-300 font-semibold">
-                        <option value="">-- wählen --</option>
-                        <option value="val">Valin (kleiner)</option>
-                        <option value="ile">Isoleucin (größer)</option>
-                    </select>
-                    in den Kanal, während in COX-2 das kleinere <b>Valin-523</b> eine Seitentasche öffnet.
-                </p>
-                <p>
-                    3. Da <b>Celecoxib</b> einen sperrigen Sulfonamid-Rest besitzt, kommt es in COX-1 zu einem 
-                    <select id="q4" class="bg-slate-800 border border-slate-600 rounded px-2 py-0.5 text-indigo-300 font-semibold">
-                        <option value="">-- wählen --</option>
-                        <option value="clash">sterischen Clash (Abstoßung)</option>
-                        <option value="cov">kovalenten Bindungsbruch</option>
-                    </select>.
-                </p>
-            </div>
+    <footer class="app-footer">
+      <p id="status-message" role="status" aria-live="polite">Referenz wird vorbereitet.</p>
+      <span>COX-LAB · V0.2b</span>
+    </footer>
+  </main>
 
-            <div id="quiz_feedback" class="hidden p-3 rounded-lg text-xs font-semibold"></div>
-
-            <div class="flex justify-between items-center pt-2">
-                <button onclick="checkQuiz()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg shadow">Antworten prüfen</button>
-                <button onclick="closeModal('modal_quiz')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-lg">Schließen</button>
-            </div>
-        </div>
+  <dialog id="info-dialog" aria-labelledby="info-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow">Hinter dem Modell</p><h2 id="info-title">Quelle &amp; Einordnung</h2></div>
+      <button id="info-close" class="button button-secondary" type="button" aria-label="Informationen schließen">Schließen</button>
     </div>
-
-    <!-- ================= JAVASCRIPT LOGIK ================= -->
-    <script>
-        const LIGAND_META = {
-            "Arachidonsaeure": {
-                label: "🩸 Arachidonsäure", badge: "Natürliches Substrat",
-                desc: "Ungesättigte Fettsäure (20 C-Atome). Liegt im Kanal zwischen Arg-120 und Tyr-385.",
-                diag_COX1: "✅ <b>Natürliche Reaktion:</b> Die Fettsäure liegt passgenau im Kanal von COX-1.",
-                diag_COX2: "✅ <b>Natürliche Reaktion:</b> Die Fettsäure wird im Kanal von COX-2 umgesetzt."
-            },
-            "Ibuprofen": {
-                label: "💊 Ibuprofen", badge: "Klassisches NSAR (unselektiv)",
-                desc: "Kompaktes Molekül mit Propionsäure-Gruppe (-COOH) als Anker für Arg-120.",
-                diag_COX1: "⚠️ <b>Unselektive Blockade:</b> Passt mühelos an Isoleucin-523 vorbei in COX-1.",
-                diag_COX2: "✅ <b>Schmerzhemmung:</b> Blockiert den Kanal von COX-2 zuverlässig."
-            },
-            "Aspirin": {
-                label: "💊 Aspirin (ASS)", badge: "Irreversibler Hemmer",
-                desc: "Acetylsalicylsäure. Überträgt Acetylgruppe auf Serin-530.",
-                diag_COX1: "⚠️ <b>Dauerhafte Blockade:</b> ASS acetyliert Serin-530 in COX-1 irreversibel.",
-                diag_COX2: "✅ <b>Schmerzhemmung:</b> Blockiert COX-2 ebenfalls."
-            },
-            "Naproxen": {
-                label: "💊 Naproxen", badge: "Klassisches NSAR (unselektiv)",
-                desc: "Flaches Naphthalin-Doppelringsystem mit Propionsäure-Anker.",
-                diag_COX1: "⚠️ <b>Unselektive Blockade:</b> Zu flach für einen Clash an Ile-523.",
-                diag_COX2: "✅ <b>Starke Entzündungshemmung:</b> Hohe Affinität in COX-2."
-            },
-            "Celecoxib": {
-                label: "🎯 Celecoxib (Coxib)", badge: "Selektiver COX-2-Hemmer",
-                desc: "Y-förmige 3-Ring-Struktur mit sperrigem Benzolsulfonamid-Rest (-SO₂NH₂).",
-                diag_COX1: "🛑 <b>STERISCHER CLASH AN ILE-523!</b> Der Sulfonamid-Rest kollidiert direkt mit der großen Ile-523 Seitenkette (rote Warnkugel!). Magen bleibt geschützt.",
-                diag_COX2: "🎉 <b>PERFEKTE PASSFORM!</b> Valin-523 ist kleiner, die Seitentasche ist offen – Celecoxib rastet perfekt ein."
-            }
-        };
-
-        const LIGAND_TEMPLATES = {
-            "Ibuprofen": {
-                atoms: [
-                    {e:"C", u: 0.0, v: 1.40, w: 0.0},{e:"C", u: 0.9, v: 0.70, w: 0.8},{e:"C", u: 0.9, v:-0.70, w: 0.8},
-                    {e:"C", u: 0.0, v:-1.40, w: 0.0},{e:"C", u:-0.9, v:-0.70, w:-0.8},{e:"C", u:-0.9, v: 0.70, w:-0.8},
-                    {e:"C", u: 0.0, v: 2.90, w: 0.0},{e:"C", u:-1.2, v: 3.45, w: 0.7},{e:"C", u: 1.1, v: 3.55, w:-0.6},
-                    {e:"O", u: 2.1, v: 3.00, w:-1.0},{e:"O", u: 1.0, v: 4.80, w:-0.7},{e:"C", u: 0.0, v:-2.90, w: 0.0},
-                    {e:"C", u:-1.1, v:-3.65, w: 0.7},{e:"C", u:-0.9, v:-5.15, w: 0.6},{e:"C", u:-2.4, v:-3.25, w: 0.1}
-                ],
-                bonds: [[0,1,2],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1],[0,6,1],[6,7,1],[6,8,1],[8,9,2],[8,10,1],[3,11,1],[11,12,1],[12,13,1],[12,14,1]]
-            },
-            "Aspirin": {
-                atoms: [
-                    {e:"C", u:-0.2, v: 1.20, w: 0.0},{e:"C", u: 0.2, v: 0.40, w: 1.1},{e:"C", u: 0.2, v:-0.98, w: 1.0},
-                    {e:"C", u:-0.2, v:-1.55, w:-0.2},{e:"C", u:-0.6, v:-0.75, w:-1.3},{e:"C", u:-0.6, v: 0.62, w:-1.2},
-                    {e:"C", u:-0.2, v: 2.68, w: 0.1},{e:"O", u: 0.6, v: 3.25, w: 0.9},{e:"O", u:-1.0, v: 3.35, w:-0.6},
-                    {e:"O", u: 0.7, v: 0.95, w: 2.3},{e:"C", u: 1.6, v: 0.25, w: 3.1},{e:"O", u: 2.0, v:-0.88, w: 2.8},
-                    {e:"C", u: 2.1, v: 0.95, w: 4.3}
-                ],
-                bonds: [[0,1,2],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1],[0,6,1],[6,7,2],[6,8,1],[1,9,1],[9,10,1],[10,11,2],[10,12,1]]
-            },
-            "Naproxen": {
-                atoms: [
-                    {e:"C", u: 0.0, v: 0.70, w: 0.0},{e:"C", u: 0.0, v:-0.70, w: 0.0},{e:"C", u: 0.8, v: 1.40, w: 0.9},
-                    {e:"C", u: 0.8, v: 2.80, w: 0.9},{e:"C", u: 0.0, v: 3.50, w: 0.0},{e:"C", u:-0.8, v: 2.80, w:-0.9},
-                    {e:"C", u:-0.8, v:-1.40, w:-0.9},{e:"C", u:-0.8, v:-2.80, w:-0.9},{e:"C", u: 0.0, v:-3.50, w: 0.0},
-                    {e:"C", u: 0.8, v:-2.80, w: 0.9},{e:"C", u: 1.6, v: 3.55, w: 1.9},{e:"C", u: 2.9, v: 2.90, w: 2.2},
-                    {e:"C", u: 0.9, v: 4.75, w: 2.5},{e:"O", u:-0.2, v: 5.10, w: 2.1},{e:"O", u: 1.6, v: 5.40, w: 3.3},
-                    {e:"O", u:-1.6, v:-3.50, w:-1.8},{e:"C", u:-1.7, v:-4.90, w:-1.7}
-                ],
-                bonds: [[0,1,2],[0,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1],[1,6,1],[6,7,2],[7,8,1],[8,9,2],[9,1,1],[3,10,1],[10,11,1],[10,12,1],[12,13,2],[12,14,1],[7,15,1],[15,16,1]]
-            },
-            "Arachidonsaeure": {
-                atoms: [
-                    {e:"O", u: 0.6, v: 4.50, w:-0.5},{e:"O", u:-1.1, v: 4.20, w: 0.6},{e:"C", u:-0.2, v: 3.75, w: 0.0},
-                    {e:"C", u:-0.2, v: 2.25, w: 0.0},{e:"C", u: 0.7, v: 1.55, w: 0.9},{e:"C", u: 0.6, v: 0.05, w: 0.9},
-                    {e:"C", u:-0.3, v:-0.65, w: 0.1},{e:"C", u:-0.5, v:-2.02, w: 0.1},{e:"C", u: 0.3, v:-2.90, w: 1.0},
-                    {e:"C", u: 0.1, v:-4.35, w: 0.8},{e:"C", u:-0.9, v:-4.95, w: 0.1},{e:"C", u:-1.9, v:-4.20, w:-0.7},
-                    {e:"C", u:-2.2, v:-2.80, w:-0.4},{e:"C", u:-1.6, v:-1.75, w:-1.0},{e:"C", u:-2.0, v:-0.35, w:-0.8},
-                    {e:"C", u:-1.5, v: 0.65, w:-1.8},{e:"C", u:-0.5, v: 1.55, w:-1.6},{e:"C", u:-0.1, v: 2.55, w:-2.6},
-                    {e:"C", u: 1.1, v: 3.35, w:-2.3},{e:"C", u: 1.5, v: 4.30, w:-3.4},{e:"C", u: 2.7, v: 5.10, w:-3.1},
-                    {e:"C", u: 3.1, v: 6.00, w:-4.2}
-                ],
-                bonds: [[2,0,2],[2,1,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,2],[7,8,1],[8,9,1],[9,10,2],[10,11,1],[11,12,1],[12,13,2],[13,14,1],[14,15,1],[15,16,2],[16,17,1],[17,18,1],[18,19,1],[19,20,1],[20,21,1]]
-            },
-            "Celecoxib": {
-                atoms: [
-                    {e:"N", u: 0.8, v: 0.30, w: 0.0},{e:"N", u: 0.2, v: 1.50, w: 0.2},{e:"C", u:-1.1, v: 1.25, w: 0.3},
-                    {e:"C", u:-1.4, v:-0.10, w: 0.1},{e:"C", u:-0.2, v:-0.70, w:-0.1},{e:"C", u:-2.1, v: 2.35, w: 0.5},
-                    {e:"F", u:-1.6, v: 3.55, w: 0.3},{e:"F", u:-3.2, v: 2.20, w:-0.3},{e:"F", u:-2.5, v: 2.30, w: 1.8},
-                    {e:"C", u:-0.1, v:-2.15, w:-0.3},{e:"C", u: 1.1, v:-2.85, w:-0.1},{e:"C", u: 1.1, v:-4.22, w:-0.3},
-                    {e:"C", u:-0.1, v:-4.90, w:-0.7},{e:"C", u:-1.3, v:-4.20, w:-0.9},{e:"C", u:-1.3, v:-2.82, w:-0.7},
-                    {e:"C", u:-0.1, v:-6.38, w:-0.9},{e:"C", u: 2.2, v: 0.15, w: 0.0},{e:"C", u: 2.8, v:-0.85, w: 0.7},
-                    {e:"C", u: 4.2, v:-0.98, w: 0.7},{e:"C", u: 4.9, v:-0.10, w: 0.0},{e:"C", u: 4.3, v: 0.90, w:-0.7},
-                    {e:"C", u: 2.9, v: 1.02, w:-0.7},{e:"S", u: 6.6, v:-0.25, w: 0.0},{e:"O", u: 7.1, v:-1.55, w: 0.4},
-                    {e:"O", u: 7.2, v: 0.85, w: 0.8},{e:"N", u: 7.1, v: 0.05, w:-1.5}
-                ],
-                bonds: [[0,1,1],[1,2,2],[2,3,1],[3,4,2],[4,0,1],[2,5,1],[5,6,1],[5,7,1],[5,8,1],[4,9,1],[9,10,2],[10,11,1],[11,12,2],[12,13,1],[13,14,2],[14,9,1],[12,15,1],[0,16,1],[16,17,2],[17,18,1],[18,19,2],[19,20,1],[20,21,2],[21,16,1],[19,22,1],[22,23,2],[22,24,2],[22,25,1]]
-            }
-        };
-
-        let db = null;
-        let currentEnzyme = "COX2";
-        let currentLigand = "Celecoxib";
-        let viewer = null;
-        let activeLigandModel = null;
-        let activeLayers = { hotspots: true, vdw: false, pocket_env: false, surface: false };
-        let discoveredMatrix = {};
-        let animFrameId = null;
-
-        window.addEventListener("DOMContentLoaded", async () => {
-            viewer = $3Dmol.createViewer("viewer_3d", { backgroundColor: "#020617", antialias: true });
-
-            if (typeof COX_COMPRESSED_B64 !== "undefined" && COX_COMPRESSED_B64.length > 50) {
-                try {
-                    const binStr = atob(COX_COMPRESSED_B64);
-                    const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
-                    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-                    const jsonText = await new Response(stream).text();
-                    db = JSON.parse(jsonText);
-                    setBadgeRealData();
-                } catch (e) { console.error("Fehler beim Entpacken:", e); }
-            }
-
-            discoveredMatrix["COX1_Ibuprofen"] = true;
-            discoveredMatrix["COX2_Ibuprofen"] = true;
-
-            renderLigandButtons();
-            renderMatrixTable();
-            setupDragAndDrop();
-            loadCurrentModel(true);
-        });
-
-        function setBadgeRealData() {
-            const badge = document.getElementById("data_source_badge");
-            badge.className = "text-xs px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold";
-            badge.innerHTML = "✅ Echte Boltz-2 KI-Strukturen aktiv";
-        }
-
-        function renderLigandButtons() {
-            const container = document.getElementById("ligand_buttons");
-            container.innerHTML = "";
-            for (const [key, meta] of Object.entries(LIGAND_META)) {
-                const active = (key === currentLigand);
-                const btn = document.createElement("button");
-                btn.className = `w-full px-3 py-2 rounded-lg text-xs font-semibold text-left transition flex items-center justify-between border ${
-                    active ? "bg-indigo-600/30 border-indigo-500 text-white shadow" : "bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-800"
-                }`;
-                btn.onclick = () => selectLigand(key);
-                btn.innerHTML = `<span>${meta.label}</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950/70 text-slate-400">${meta.badge}</span>`;
-                container.appendChild(btn);
-            }
-        }
-
-        function selectEnzyme(enz) {
-            currentEnzyme = enz;
-            updateEnzymeButtons();
-            loadCurrentModel(false, true);
-        }
-
-        function flipEnzymeKeepCamera() {
-            currentEnzyme = (currentEnzyme === "COX1") ? "COX2" : "COX1";
-            updateEnzymeButtons();
-            loadCurrentModel(false, true);
-        }
-
-        function updateEnzymeButtons() {
-            const b1 = document.getElementById("btn_cox1");
-            const b2 = document.getElementById("btn_cox2");
-            if (currentEnzyme === "COX1") {
-                b1.className = "px-4 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-blue-600 text-white shadow";
-                b2.className = "px-4 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 text-slate-300 hover:bg-slate-800";
-            } else {
-                b2.className = "px-4 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 bg-rose-600 text-white shadow";
-                b1.className = "px-4 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 text-slate-300 hover:bg-slate-800";
-            }
-        }
-
-        function selectLigand(lig) {
-            currentLigand = lig;
-            renderLigandButtons();
-            loadCurrentModel(false, true);
-        }
-
-        function getActivePocketGeometry(model, hs) {
-            const gkAtoms = model.selectedAtoms({chain: "A", resi: hs.gatekeeper_523});
-            const argAtoms = model.selectedAtoms({chain: "A", resi: hs.anchor_arg120});
-            const serAtoms = model.selectedAtoms({chain: "A", resi: hs.catalytic_ser530});
-            const tyrAtoms = model.selectedAtoms({chain: "A", resi: hs.catalytic_tyr385});
-
-            function centerOf(arr) {
-                if (!arr || arr.length === 0) return {x: -20, y: 4, z: 10};
-                let sx = 0, sy = 0, sz = 0;
-                arr.forEach(a => { sx += a.x; sy += a.y; sz += a.z; });
-                return {x: sx / arr.length, y: sy / arr.length, z: sz / arr.length};
-            }
-
-            const gkC = centerOf(gkAtoms);
-            const argC = centerOf(argAtoms);
-            const serC = centerOf(serAtoms);
-            const tyrC = centerOf(tyrAtoms);
-
-            const pocketC = {
-                x: (gkC.x * 0.25 + serC.x * 0.30 + argC.x * 0.25 + tyrC.x * 0.20),
-                y: (gkC.y * 0.25 + serC.y * 0.30 + argC.y * 0.25 + tyrC.y * 0.20),
-                z: (gkC.z * 0.25 + serC.z * 0.30 + argC.z * 0.25 + tyrC.z * 0.20)
-            };
-            return { pocketC, gkC, argC, serC, tyrC };
-        }
-
-        function buildLigandSdfInPocket(ligName, geom) {
-            const tpl = LIGAND_TEMPLATES[ligName] || LIGAND_TEMPLATES["Ibuprofen"];
-
-            let ux = geom.gkC.x - geom.pocketC.x;
-            let uy = geom.gkC.y - geom.pocketC.y;
-            let uz = geom.gkC.z - geom.pocketC.z;
-            const uLen = Math.hypot(ux, uy, uz) || 1;
-            ux /= uLen; uy /= uLen; uz /= uLen;
-
-            let vx = geom.argC.x - geom.pocketC.x;
-            let vy = geom.argC.y - geom.pocketC.y;
-            let vz = geom.argC.z - geom.pocketC.z;
-            const dotUV = vx * ux + vy * uy + vz * uz;
-            vx -= dotUV * ux; vy -= dotUV * uy; vz -= dotUV * uz;
-            const vLen = Math.hypot(vx, vy, vz) || 1;
-            vx /= vLen; vy /= vLen; vz /= vLen;
-
-            let wx = uy * vz - uz * vy;
-            let wy = uz * vx - ux * vz;
-            let wz = ux * vy - uy * vx;
-
-            const origin = {
-                x: geom.gkC.x - ux * 5.8,
-                y: geom.gkC.y - uy * 5.8,
-                z: geom.gkC.z - uz * 5.8
-            };
-
-            const numAtoms = String(tpl.atoms.length).padStart(3, " ");
-            const numBonds = String(tpl.bonds.length).padStart(3, " ");
-            const lines = [
-                ligName,
-                "  Boltz2-COX-Docking-Lab",
-                "",
-                `${numAtoms}${numBonds}  0  0  0  0  0  0  0  0999 V2000`
-            ];
-
-            tpl.atoms.forEach(a => {
-                const ax = origin.x + ux * a.u + vx * a.v + wx * a.w;
-                const ay = origin.y + uy * a.u + vy * a.v + wy * a.w;
-                const az = origin.z + uz * a.u + vz * a.v + wz * a.w;
-                const xS = ax.toFixed(4).padStart(10, " ");
-                const yS = ay.toFixed(4).padStart(10, " ");
-                const zS = az.toFixed(4).padStart(10, " ");
-                const el = a.e.padEnd(3, " ");
-                lines.push(`${xS}${yS}${zS} ${el} 0  0  0  0  0  0  0  0  0  0  0  0`);
-            });
-
-            tpl.bonds.forEach(([i, j, order]) => {
-                const a1 = String(i + 1).padStart(3, " ");
-                const a2 = String(j + 1).padStart(3, " ");
-                const bO = String(order || 1).padStart(3, " ");
-                lines.push(`${a1}${a2}${bO}  0  0  0  0`);
-            });
-
-            lines.push("M  END");
-            lines.push("$$$$");
-            return lines.join("\n");
-        }
-
-        function loadCurrentModel(initialZoom = false, preserveView = true) {
-            if (animFrameId) {
-                cancelAnimationFrame(animFrameId);
-                animFrameId = null;
-                resetDockButton();
-            }
-            if (!db || !db.models) return;
-
-            const jobId = `${currentEnzyme}_${currentLigand}`;
-            const entry = db.models[jobId];
-            if (!entry) return;
-
-            const savedView = (!initialZoom && preserveView) ? viewer.getView() : null;
-
-            viewer.clear();
-
-            // Lädt reines Protein ohne unverbundene Altreste
-            const cleanProteinPdb = entry.pdb_data
-                .split(/\r?\n/)
-                .filter(line => !line.startsWith("HETATM") && line.substring(21, 22) !== "L")
-                .join("\n");
-
-            const protModel = viewer.addModel(cleanProteinPdb, "pdb");
-            const hs = db.hotspots[entry.enzyme];
-            const geom = getActivePocketGeometry(protModel, hs);
-            entry._activeGeom = geom;
-
-            // Lädt das saubere, verbundene SDF-Molekül
-            const sdfString = buildLigandSdfInPocket(entry.ligand, geom);
-            activeLigandModel = viewer.addModel(sdfString, "sdf");
-
-            document.getElementById("lig_status_label").textContent = "✅ Verbundenes 3D-Molekül aktiv";
-
-            applySceneStyles(entry, true);
-
-            if (savedView && savedView.length > 0 && savedView[3] !== 0) {
-                viewer.setView(savedView);
-            } else {
-                setCameraPreset("pocket");
-            }
-
-            viewer.render();
-
-            discoveredMatrix[jobId] = true;
-            updateTelemetryPanel(entry);
-            renderMatrixTable();
-        }
-
-        function updateLigandStyleOnly() {
-            if (!activeLigandModel) return;
-            const ligStyle = {
-                stick: {colorscheme: "cyanCarbon", radius: 0.28},
-                sphere: activeLayers.vdw
-                    ? {colorscheme: "cyanCarbon", scale: 0.78, opacity: 0.92}
-                    : {colorscheme: "cyanCarbon", scale: 0.22}
-            };
-            activeLigandModel.setStyle({}, ligStyle);
-        }
-
-        function applySceneStyles(entry, showInteractions = false) {
-            viewer.setStyle({}, {});
-            viewer.removeAllLabels();
-            viewer.removeAllSurfaces();
-            viewer.removeAllShapes();
-
-            const enz = entry.enzyme;
-            const hs = db.hotspots[enz];
-            const isClash = (enz === "COX1" && entry.ligand === "Celecoxib");
-            const geom = entry._activeGeom;
-
-            // Protein-Grundgerüst
-            viewer.setStyle({chain: "A"}, {cartoon: {color: "#334155", opacity: 0.65}});
-
-            if (activeLayers.pocket_env && entry.pocket_residues) {
-                viewer.addStyle({chain: "A", resi: entry.pocket_residues}, {line: {colorscheme: "grayCarbon", opacity: 0.35}});
-            }
-
-            updateLigandStyleOnly();
-
-            if (geom && showInteractions && activeLigandModel) {
-                viewer.addLabel(
-                    LIGAND_META[entry.ligand].label,
-                    {fontSize: 12, fontColor: "#020617", backgroundColor: "#22d3ee", backgroundOpacity: 0.92},
-                    {model: activeLigandModel}
-                );
-            }
-
-            // Hotspots
-            if (activeLayers.hotspots && hs) {
-                const gkColor = (enz === "COX1") ? "#f43f5e" : "#10b981";
-                const gkStyle = {
-                    stick: {color: gkColor, radius: 0.34},
-                    sphere: activeLayers.vdw ? {color: gkColor, scale: 0.85, opacity: 0.92} : {color: gkColor, scale: 0.28}
-                };
-                viewer.setStyle({chain: "A", resi: hs.gatekeeper_523}, gkStyle);
-                viewer.addLabel(
-                    enz === "COX1" ? "🚪 Ile-523 (Groß: Blockiert!)" : "🚪 Val-523 (Klein: Seitentasche offen!)",
-                    {fontSize: 12, fontColor: "white", backgroundColor: gkColor, backgroundOpacity: 0.90},
-                    {chain: "A", resi: hs.gatekeeper_523}
-                );
-
-                viewer.setStyle({chain: "A", resi: hs.anchor_arg120}, {stick: {color: "#38bdf8", radius: 0.26}});
-                viewer.addLabel("⚓ Arg-120 (-COOH Anker)", {fontSize: 11, fontColor: "white", backgroundColor: "#0284c7", backgroundOpacity: 0.85}, {chain: "A", resi: hs.anchor_arg120});
-
-                viewer.setStyle({chain: "A", resi: hs.catalytic_ser530}, {stick: {color: "#fbbf24", radius: 0.26}});
-                viewer.addLabel("✂️ Ser-530", {fontSize: 11, fontColor: "black", backgroundColor: "#fbbf24", backgroundOpacity: 0.90}, {chain: "A", resi: hs.catalytic_ser530});
-
-                viewer.setStyle({chain: "A", resi: hs.catalytic_tyr385}, {stick: {color: "#c084fc", radius: 0.24}});
-                viewer.addLabel("⚡ Tyr-385", {fontSize: 11, fontColor: "white", backgroundColor: "#7e22ce", backgroundOpacity: 0.85}, {chain: "A", resi: hs.catalytic_tyr385});
-            }
-
-            // Visuelle Clash-Warnkugel oder mehrfache feine Wechselwirkungslinien
-            if (geom && showInteractions) {
-                if (isClash) {
-                    viewer.addSphere({
-                        center: { x: geom.gkC.x, y: geom.gkC.y, z: geom.gkC.z },
-                        radius: 2.6,
-                        color: "#ef4444",
-                        alpha: 0.52,
-                        wireframe: true
-                    });
-                } else {
-                    // MEHRERE FEINE GESTRICHELTE LINIEN zu Arg-120, Ser-530 und Tyr-385
-                    const targets = [geom.argC, geom.serC, geom.tyrC];
-                    targets.forEach(pt => {
-                        viewer.addCylinder({
-                            start: geom.pocketC,
-                            end: pt,
-                            radius: 0.06,
-                            color: "#38bdf8",
-                            dashed: true
-                        });
-                    });
-                }
-            }
-
-            if (activeLayers.surface) {
-                const resList = entry.pocket_residues || [];
-                const sel = resList.length > 0 ? {chain: "A", resi: resList} : {chain: "A"};
-                viewer.addSurface($3Dmol.SurfaceType.VDW, {opacity: 0.45, color: "#cbd5e1"}, sel);
-            }
-        }
-
-        function toggleLayer(layerName) {
-            activeLayers[layerName] = !activeLayers[layerName];
-            const btnMap = { hotspots: "tog_hotspots", vdw: "tog_vdw", pocket_env: "tog_pocket_env", surface: "tog_surface" };
-            const btn = document.getElementById(btnMap[layerName]);
-            if (activeLayers[layerName]) {
-                btn.className = "px-2.5 py-1.5 rounded bg-indigo-600 text-white text-xs font-medium transition";
-            } else {
-                btn.className = "px-2.5 py-1.5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-medium transition";
-            }
-            const jobId = `${currentEnzyme}_${currentLigand}`;
-            applySceneStyles(entry=db.models[jobId], true);
-            viewer.render();
-        }
-
-        function setCameraPreset(mode) {
-            const hs = db.hotspots[currentEnzyme];
-            if (mode === "overview") {
-                viewer.zoomTo({chain: "A"}, 500);
-            } else if (mode === "pocket" && hs) {
-                viewer.zoomTo({chain: "A", resi: [hs.gatekeeper_523, hs.anchor_arg120, hs.catalytic_ser530, hs.catalytic_tyr385]}, 500);
-            } else if (mode === "gatekeeper" && hs) {
-                viewer.zoomTo({chain: "A", resi: [hs.gatekeeper_523, hs.catalytic_ser530]}, 500);
-            }
-        }
-
-        function resetDockButton() {
-            const btnText = document.getElementById("btn_dock_text");
-            if (btnText) btnText.textContent = "🚀 DOCKING-ANIMATION STARTEN";
-        }
-
-        function runDockingAnimation() {
-            if (animFrameId) {
-                cancelAnimationFrame(animFrameId);
-                animFrameId = null;
-            }
-            const jobId = `${currentEnzyme}_${currentLigand}`;
-            const entry = db.models[jobId];
-            if (!entry || !activeLigandModel) return;
-
-            const ligAtoms = activeLigandModel.selectedAtoms({});
-            if (!ligAtoms || ligAtoms.length === 0) return;
-
-            const geom = entry._activeGeom;
-
-            let vx = geom.argC.x - geom.serC.x;
-            let vy = geom.argC.y - geom.serC.y;
-            let vz = geom.argC.z - geom.serC.z;
-            const vLen = Math.hypot(vx, vy, vz) || 1;
-            vx /= vLen; vy /= vLen; vz /= vLen;
-
-            applySceneStyles(entry, false);
-
-            const targetCoords = ligAtoms.map(a => ({x: a.x, y: a.y, z: a.z}));
-            const totalFrames = 60;
-            let frame = 0;
-            const isClash = (currentEnzyme === "COX1" && currentLigand === "Celecoxib");
-
-            document.getElementById("btn_dock_text").textContent = "⏳ WIRKSTOFF GLEITET IN DIE TASCHE...";
-
-            function step() {
-                frame++;
-                let progress = frame / totalFrames;
-                let ease = 1 - Math.pow(1 - progress, 3);
-
-                let offsetDist = (1 - ease) * 12.0;
-
-                if (isClash && progress > 0.72) {
-                    offsetDist += Math.sin((progress - 0.72) * Math.PI * 5) * 1.6 + 0.8;
-                }
-
-                for (let i = 0; i < ligAtoms.length; i++) {
-                    ligAtoms[i].x = targetCoords[i].x + vx * offsetDist;
-                    ligAtoms[i].y = targetCoords[i].y + vy * offsetDist;
-                    ligAtoms[i].z = targetCoords[i].z + vz * offsetDist;
-                }
-
-                updateLigandStyleOnly();
-                viewer.render();
-
-                if (frame < totalFrames) {
-                    animFrameId = requestAnimationFrame(step);
-                } else {
-                    for (let i = 0; i < ligAtoms.length; i++) {
-                        ligAtoms[i].x = targetCoords[i].x;
-                        ligAtoms[i].y = targetCoords[i].y;
-                        ligAtoms[i].z = targetCoords[i].z;
-                    }
-                    animFrameId = null;
-                    resetDockButton();
-
-                    if (isClash && !activeLayers.vdw) {
-                        toggleLayer("vdw");
-                    } else {
-                        applySceneStyles(entry, true);
-                        viewer.render();
-                    }
-                }
-            }
-            step();
-        }
-
-        function updateTelemetryPanel(entry) {
-            const meta = LIGAND_META[entry.ligand];
-            document.getElementById("lig_badge").textContent = meta.badge;
-            document.getElementById("ligand_info_box").innerHTML = meta.desc;
-
-            const probPct = entry.affinity_probability != null ? Math.round(entry.affinity_probability * 100) : 50;
-            document.getElementById("val_prob").textContent = `${probPct} %`;
-            const bar = document.getElementById("bar_prob");
-            bar.style.width = `${probPct}%`;
-            bar.className = `h-full rounded-full transition-all duration-500 ${probPct >= 65 ? "bg-emerald-500" : probPct >= 45 ? "bg-amber-500" : "bg-rose-500"}`;
-
-            document.getElementById("val_ic50").textContent = entry.affinity_log10_ic50 != null ? `${entry.affinity_log10_ic50.toFixed(2)} µM` : "n/a";
-            document.getElementById("val_iptm").textContent = entry.iptm != null ? entry.iptm.toFixed(2) : "n/a";
-
-            const diagBox = document.getElementById("diagnosis_box");
-            const isClash = (entry.enzyme === "COX1" && entry.ligand === "Celecoxib");
-            diagBox.innerHTML = (entry.enzyme === "COX1") ? meta.diag_COX1 : meta.diag_COX2;
-
-            if (isClash) {
-                diagBox.className = "p-3 rounded-lg border border-rose-500 bg-rose-950/60 text-rose-200 text-xs leading-relaxed clash-alert";
-            } else if (entry.enzyme === "COX2" && entry.ligand === "Celecoxib") {
-                diagBox.className = "p-3 rounded-lg border border-emerald-500 bg-emerald-950/60 text-emerald-200 text-xs leading-relaxed";
-            } else {
-                diagBox.className = "p-3 rounded-lg border border-slate-700 bg-slate-900/90 text-slate-200 text-xs leading-relaxed";
-            }
-        }
-
-        function renderMatrixTable() {
-            const tbody = document.getElementById("matrix_body");
-            tbody.innerHTML = "";
-            for (const [ligKey, meta] of Object.entries(LIGAND_META)) {
-                const tr = document.createElement("tr");
-                tr.className = (ligKey === currentLigand) ? "bg-slate-800/50" : "";
-
-                const cellHtml = (enz) => {
-                    const jId = `${enz}_${ligKey}`;
-                    const m = db.models[jId];
-                    if (!discoveredMatrix[jId] || !m) {
-                        return `<button onclick="selectEnzyme('${enz}'); selectLigand('${ligKey}');" class="px-2 py-0.5 rounded bg-slate-800 text-slate-500 hover:text-slate-300 text-[11px]">? testen</button>`;
-                    }
-                    const pct = Math.round((m.affinity_probability || 0) * 100);
-                    const isCl = (enz === "COX1" && ligKey === "Celecoxib");
-                    const cls = isCl ? "text-rose-400 font-bold" : pct >= 65 ? "text-emerald-400 font-bold" : "text-amber-400 font-semibold";
-                    const icon = isCl ? "⚡ Clash (" : "";
-                    const suffix = isCl ? "%)" : " %";
-                    return `<button onclick="selectEnzyme('${enz}'); selectLigand('${ligKey}');" class="${cls} hover:underline">${icon}${pct}${suffix}</button>`;
-                };
-
-                tr.innerHTML = `
-                    <td class="py-1.5 font-medium text-slate-200">${meta.label}</td>
-                    <td class="py-1.5 text-center">${cellHtml('COX1')}</td>
-                    <td class="py-1.5 text-center">${cellHtml('COX2')}</td>
-                `;
-                tbody.appendChild(tr);
-            }
-        }
-
-        function fillAllMatrix() {
-            for (const k of Object.keys(db.models)) discoveredMatrix[k] = true;
-            renderMatrixTable();
-        }
-
-        function setupDragAndDrop() {
-            const dz = document.body;
-            const overlay = document.getElementById("drop_overlay");
-            dz.addEventListener("dragover", (e) => { e.preventDefault(); overlay.classList.remove("hidden"); });
-            dz.addEventListener("dragleave", (e) => { if (e.target === overlay) overlay.classList.add("hidden"); });
-            dz.addEventListener("drop", (e) => {
-                e.preventDefault();
-                overlay.classList.add("hidden");
-                if (e.dataTransfer.files.length > 0) processUploadedFile(e.dataTransfer.files[0]);
-            });
-        }
-
-        function handleFileUpload(event) {
-            if (event.target.files.length > 0) processUploadedFile(event.target.files[0]);
-        }
-
-        async function processUploadedFile(file) {
-            const text = await file.text();
-            try {
-                if (file.name.endsWith(".json")) {
-                    const parsed = JSON.parse(text);
-                    if (parsed.models) { db = parsed; setBadgeRealData(); loadCurrentModel(true); }
-                } else if (file.name.endsWith(".js")) {
-                    const match = text.match(/COX_COMPRESSED_B64\s*=\s*"([^"]+)"/);
-                    if (match && match[1]) {
-                        const binStr = atob(match[1]);
-                        const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
-                        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-                        const jsonText = await new Response(stream).text();
-                        db = JSON.parse(jsonText);
-                        setBadgeRealData();
-                        loadCurrentModel(true);
-                    }
-                }
-            } catch (err) { alert("Fehler beim Laden: " + err.message); }
-        }
-
-        function openModal(id) { document.getElementById(id).classList.remove("hidden");}
-        function closeModal(id) { document.getElementById(id).classList.add("hidden");}
-
-        function checkQuiz() {
-            const a1 = document.getElementById("q1").value;
-            const a2 = document.getElementById("q2").value;
-            const a4 = document.getElementById("q4").value;
-            const fb = document.getElementById("quiz_feedback");
-            fb.classList.remove("hidden");
-
-            if (a1 === "ibu" && a2 === "ile" && a4 === "clash") {
-                fb.className = "p-3 rounded-lg text-xs font-semibold bg-emerald-950 border border-emerald-500 text-emerald-300";
-                fb.innerHTML = "🎉 <b>Perfekt gelöst!</b> Mechanismus vollständig verstanden.";
-            } else {
-                fb.className = "p-3 rounded-lg text-xs font-semibold bg-rose-950 border border-rose-500 text-rose-300";
-                fb.innerHTML = "⚠️ Bitte überprüfen Sie Ihre Antworten.";
-            }
-        }
-    </script>
+    <div class="dialog-content">
+      <section aria-labelledby="source-heading">
+        <h3 id="source-heading">Welche Struktur sehen wir?</h3>
+        <div id="source-summary"><p>Maus-COX-2 mit S-Ibuprofen, experimentelle Röntgenstruktur 4PH9.</p></div>
+        <p>Die Ansicht zeigt eine experimentell bestimmte Bindungslage. Sie stellt keine Bewegung des Wirkstoffs in das Protein dar.</p>
+        <div class="source-links">
+          <a href="https://www.rcsb.org/structure/4PH9" target="_blank" rel="noopener noreferrer">Originaleintrag bei RCSB PDB</a>
+          <a href="./data/4ph9/0.2a/README.md" target="_blank" rel="noopener">Datenkarte V0.2a</a>
+        </div>
+      </section>
+      <section aria-labelledby="numbering-heading">
+        <h3 id="numbering-heading">Warum gibt es verschiedene Restnummern?</h3>
+        <p>Eine Aminosäure kann in der Literatur, in der Strukturdatei und in der vollständigen Proteinsequenz unterschiedliche Nummern tragen. Die Beschriftungen verwenden die geprüfte Zuordnung.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Literatur</th><th scope="col">Struktur</th><th scope="col">Sequenz</th></tr></thead>
+            <tbody id="numbering-table"></tbody>
+          </table>
+        </div>
+        <p>Die Sequenzspalte bezieht sich auf die kanonische Mausreferenz Q05769. Die Strukturspalte nennt die Nummer in den 4PH9-Atomdaten der gewählten Untereinheit.</p>
+      </section>
+      <section aria-labelledby="limits-heading">
+        <h3 id="limits-heading">Was lässt sich daraus ableiten?</h3>
+        <p>Wir können die räumliche Lage und Abstände zwischen Atomen untersuchen. Ob und wie stark ein Stoff ein Enzym hemmt, benötigt zusätzliche experimentelle oder rechnerische Evidenz.</p>
+        <p>Abstände sind auf zwei Dezimalstellen gerundet. Das ist eine Anzeigekonvention und keine Angabe einer experimentellen Genauigkeit von 0,01 Å. 1 Å entspricht 0,1 nm.</p>
+        <p>Für diese Referenz liegen keine KI-Konfidenz- oder Affinitätswerte vor. Experimentelle B-Faktoren sind keine KI-Konfidenz. Die chemische Wörterbuchform legt den Protonierungszustand im Experiment nicht fest.</p>
+      </section>
+      <section aria-labelledby="validation-heading">
+        <h3 id="validation-heading">Prüfung der Referenz</h3>
+        <div id="validation-summary"><p>Originalkoordinaten, Molekülidentität und Restzuordnungen werden aus dem versionierten Referenzdatensatz geladen.</p></div>
+        <p>Quellenseitige Geometrieauffälligkeiten bleiben dokumentiert. Eine bestandene Datenprüfung bedeutet, dass die Quelle konsistent wiedergegeben wird.</p>
+        <a href="./docs/DATENFORMAT_V0.2a.md" target="_blank" rel="noopener">Datenformat und Prüfverfahren</a>
+      </section>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-message">Für das interaktive COX-LAB muss JavaScript aktiviert sein. Die <a href="./data/4ph9/0.2a/README.md">Datenkarte</a> ist auch ohne JavaScript verfügbar.</div>
+  </noscript>
 </body>
 </html>

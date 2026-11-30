@@ -1,0 +1,18 @@
+import { cp, mkdir, readFile, rm, stat } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = join(root, 'dist');
+const entries = ['index.html', 'web', 'vendor', 'assets', 'data', 'docs'];
+
+// Verify the complete input set before replacing this generated directory.
+for (const entry of entries) await stat(join(root, entry));
+const html = await readFile(join(root, 'index.html'), 'utf8');
+if (!html.includes('./web/app.mjs')) throw new Error('Missing reference application entry point.');
+await rm(output, { recursive: true, force: true });
+await mkdir(output, { recursive: true });
+for (const entry of entries) {
+  await cp(join(root, entry), join(output, entry), { recursive: true });
+}
+console.log('Built COX-LAB V0.2b in dist/ with local viewer assets and the unchanged V0.2a dataset.');

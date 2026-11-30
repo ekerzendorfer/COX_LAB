@@ -1,0 +1,13 @@
+{
+  "name": "cox-lab",
+  "version": "0.2.0-b",
+  "private": true,
+  "description": "Experimentelle COX-2-Referenzansicht für den Chemieunterricht",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:data": "python3 -m unittest discover -s tests -v"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "package": "3dmol",
+  "version": "3.0.0",
+  "source": "https://registry.npmjs.org/3dmol/-/3dmol-3.0.0.tgz",
+  "retrieved_at": "2026-11-30",
+  "package_integrity": "sha512-GP7Q9w3zLe+MQh9M5uHWGpz8sTp23g9G0f+bCMGCchzy5/4TgjRMY7du+XWYYSNzu9YCJ1jUFJZYIM6ja0/c0Q==",
+  "package_sha256": "d1b5e401c24d97816c5d2d7b381b735ed5ada38cc1aae5a6e836a0d707ac953c",
+  "files": [
+    {
+      "file": "3dmol-3.0.0.min.js",
+      "bytes": 580276,
+      "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+    },
+    {
+      "file": "3dmol-LICENSE.txt",
+      "bytes": 4283,
+      "sha256": "4c6eaaed856f3f28a3b1a98e74f4a8a71618de7d51ea4155c29f6f793bcef861"
+    }
+  ]
+}
