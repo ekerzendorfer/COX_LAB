@@ -1,0 +1,183 @@
+{
+  "assembly_id": "1",
+  "atom_count": 10527,
+  "citations": [
+    {
+      "doi": "10.2210/pdb4PH9/pdb",
+      "id": "pdb_4ph9",
+      "url": "https://www.rcsb.org/structure/4PH9"
+    },
+    {
+      "doi": "10.1016/j.jsb.2014.11.005",
+      "id": "orlando2015",
+      "url": "https://doi.org/10.1016/j.jsb.2014.11.005"
+    },
+    {
+      "id": "wwpdb_validation",
+      "url": "https://files.rcsb.org/validation/view/4ph9_full_validation.pdf"
+    }
+  ],
+  "coordinate_units": "angstrom",
+  "dataset_id": "cox-reference-4ph9-0.2a",
+  "dataset_version": "0.2a",
+  "entry_revision_date": "2026-08-12",
+  "entry_version": "3.3",
+  "generated_files": [
+    {
+      "bytes": 5639921,
+      "file": "structure.json",
+      "sha256": "0d7d7323558b0889709e4f2ec463e353e9f096121e615a4024e144bd9ed8cf4a"
+    },
+    {
+      "bytes": 1513928,
+      "file": "residue-mapping.json",
+      "sha256": "e5f61ba0a9b74d267d88266ad3ea8a85442d4496aadca12535d41fd36bc6d24d"
+    },
+    {
+      "bytes": 344734,
+      "file": "ligand-topology.json",
+      "sha256": "7c1b2209df6189cbc3467fa0c4bd364041e070c341338c7efcc5dcc4b66ad203"
+    },
+    {
+      "bytes": 2852,
+      "file": "ibuprofen-A601.sdf",
+      "sha256": "b8e4dc0e7927e5d81df11ea88892005a865d51435e9a5c431c22bb8d81d1e737"
+    },
+    {
+      "bytes": 21601,
+      "file": "validation.json",
+      "sha256": "9edb331964236d6c8932fdfa920afc4b2d460e40fdbbdf104ddf92141a3616bc"
+    }
+  ],
+  "generator": {
+    "dependencies": {
+      "biopython": "1.88",
+      "numpy": "2.3.5",
+      "rdkit": "2026.9.3"
+    },
+    "python_series": "3.12",
+    "scripts": [
+      {
+        "file": "scripts/cox_data/build_structure.py",
+        "sha256": "eff7db65e2bcbbcf6a3dcd8cfe2909c5b0817be0163bd76c69393a6a7404fba7"
+      },
+      {
+        "file": "scripts/cox_data/chemistry.py",
+        "sha256": "adafd2b945e9852837232a4acc89be91886d394dfd4dbcae2451d31f6deb484b"
+      },
+      {
+        "file": "scripts/build_reference_4ph9.py",
+        "sha256": "a60cac304cc817ac3cc67c9d1d8cd803de8e33bab3c22ac855df4b97e78513a5"
+      }
+    ]
+  },
+  "heme_instance_ids": [
+    "4ph9:1:G:HEM:602",
+    "4ph9:1:U:HEM:602"
+  ],
+  "human_reference": {
+    "role": "homologous residue numbering only; not the experimental species",
+    "uniprot": "P35354"
+  },
+  "interpretation": {
+    "allowed": [
+      "Inspect the deposited binding pose and geometric atom distances",
+      "Compare explicit residue correspondences",
+      "Use as a labelled experimental reference for a future prediction"
+    ],
+    "b_factor": "Experimental atomic displacement parameter in angstrom squared, not pLDDT",
+    "not_established": [
+      "Human COX-2 structure",
+      "Binding strength or inhibition from geometry alone",
+      "Experimental protonation from CCD dictionary charge",
+      "Fe oxidation state from unavailable charge fields",
+      "A corrected or validated user interface"
+    ],
+    "sdf": "IBP A601 uses unchanged original xyz with neutral CCD dictionary chemistry; protonation is not experimentally inferred"
+  },
+  "method": "experimental_xray_structure",
+  "metrics": {
+    "affinity_prediction": null,
+    "experimental_inhibition": null,
+    "prediction_confidence": null,
+    "resolution_angstrom": 1.81
+  },
+  "partner_instance_id": "4ph9:1:T:IBP:601",
+  "pdb_id": "4PH9",
+  "primary_instance_id": "4ph9:1:F:IBP:601",
+  "protein_label_asym_ids": [
+    "A",
+    "B"
+  ],
+  "protein_residue_count": 1102,
+  "schema_version": "0.2a",
+  "source_files": [
+    {
+      "bytes": 1992956,
+      "file": "source/4PH9.cif",
+      "retrieved_at": "2026-11-30T13:09:45.299413+00:00",
+      "sha256": "07ed04f5f0fb7248131c2158deb53afdbc091d7ed9db9ba696b858b35be48d34",
+      "url": "https://files.rcsb.org/download/4PH9.cif"
+    },
+    {
+      "bytes": 65188,
+      "file": "source/4ph9_validation.xml.gz",
+      "retrieved_at": "2026-11-30T13:35:04.600547+00:00",
+      "sha256": "fb024febfd63c5c9b3abf62900c0fe9093dcc90944e4c2ae0dd31c963983d0c6",
+      "url": "https://files.rcsb.org/pub/pdb/validation_reports/ph/4ph9/4ph9_validation.xml.gz"
+    },
+    {
+      "bytes": 20740,
+      "file": "source/HEM.cif",
+      "retrieved_at": "2026-11-30T13:56:30Z",
+      "sha256": "80f4134bdc5b18dff8c31477ad8aabad7553a84fa4a5a1960677c733939d1429",
+      "url": "https://files.rcsb.org/ligands/download/HEM.cif"
+    },
+    {
+      "bytes": 8293,
+      "file": "source/IBP.cif",
+      "retrieved_at": "2026-11-30T13:56:26Z",
+      "sha256": "dcf9fa8c27bbbd901c92ae4f1208d3f4a19d72bf6cf14591daf39e5dc42abdef",
+      "url": "https://files.rcsb.org/ligands/download/IBP.cif"
+    },
+    {
+      "bytes": 709,
+      "file": "source/P35354.fasta",
+      "retrieved_at": "2026-11-30T13:09:40.070223+00:00",
+      "sha256": "7969561cec29a44c2295146382198f1c010028e9d64b1a7f3e98b596929f2945",
+      "url": "https://rest.uniprot.org/uniprotkb/P35354.fasta"
+    },
+    {
+      "bytes": 710,
+      "file": "source/Q05769.fasta",
+      "retrieved_at": "2026-11-30T13:55:44.955631+00:00",
+      "sha256": "a561aa47fb9fd0d6f25b4e76bdf0f8ffd39e52088e4ac8bdea63cfa50a4170db",
+      "url": "https://rest.uniprot.org/uniprotkb/Q05769.fasta"
+    }
+  ],
+  "source_frame_id": "4ph9:deposited",
+  "source_manifests": [
+    {
+      "file": "source/source-manifest.json",
+      "sha256": "5b14c5bd135899911afe64a669896b24e45e785c3c3456bcdd49b9b633d1fcc2"
+    },
+    {
+      "file": "source/chemistry-source-manifest.json",
+      "sha256": "6e60e161613368d89ac87572ee0c1e3052a90f7536f66bd7afb6c9c899e22cdc"
+    }
+  ],
+  "species": {
+    "common_name_de": "Maus",
+    "scientific_name": "Mus musculus",
+    "taxonomy_id": "10090",
+    "uniprot": "Q05769"
+  },
+  "status": {
+    "article_figure": "pending",
+    "author_acceptance": "pending",
+    "data_checks": "passed_with_documented_source_findings",
+    "viewer_integration": "not_yet_implemented"
+  },
+  "title_de": "Maus-COX-2 mit S-Ibuprofen – experimentelle Referenz 4PH9",
+  "transform_applied": null
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "cox-chemistry-source-manifest-0.2a",
+  "sources": [
+    {
+      "component_id": "IBP",
+      "file": "IBP.cif",
+      "url": "https://files.rcsb.org/ligands/download/IBP.cif",
+      "sha256": "dcf9fa8c27bbbd901c92ae4f1208d3f4a19d72bf6cf14591daf39e5dc42abdef",
+      "bytes": 8293,
+      "retrieved_utc": "2026-11-30T13:56:26Z"
+    },
+    {
+      "component_id": "HEM",
+      "file": "HEM.cif",
+      "url": "https://files.rcsb.org/ligands/download/HEM.cif",
+      "sha256": "80f4134bdc5b18dff8c31477ad8aabad7553a84fa4a5a1960677c733939d1429",
+      "bytes": 20740,
+      "retrieved_utc": "2026-11-30T13:56:30Z"
+    }
+  ]
+}
