@@ -48,6 +48,6 @@ Für den Artikel ist die experimentelle Referenz bereits ein sinnvoller Ausgangs
 
 V0.2b liest das Manifest und die daraus referenzierten Dateien ein. Die Startansicht verwendet Proteinuntereinheit A mit originalem S-Ibuprofen und Häm; die zweite Untereinheit bleibt zugänglich. Beschriftungen verwenden die geprüfte Resttabelle. Drei ausgewählte Abstandspaare mit Arg120, Tyr355 und Ser530 sind pro Untereinheit ausdrücklich dokumentiert. Ein Wechsel der Lernschritte führt vom Überblick über die Bindungstasche zu den Messpunkten.
 
-Der nächste fachliche Abnahmeschritt prüft Sichtbarkeit, Lesbarkeit und Eignung für die konkrete Lerngruppe. Danach kann V0.3 den Artikelpfad und eine reproduzierbare Abbildung auf dieser Referenzansicht aufbauen.
+Der Autor hat nach der Durchsicht über GitHub Pages eine funktionierende 3D-Darstellung einschließlich Drehen, Zoomen und beider Untereinheiten sowie verständliche und umsetzbare Lernschritte bestätigt. Die noch nicht ausdrücklich bestätigten Detailprüfungen betreffen die sichtbaren Messlinien beim A/B-Wechsel sowie Kamera-Reset und Kameraerhalt beim Ebenenwechsel. V0.3 kann den Artikelpfad und eine reproduzierbare Abbildung bereits auf dieser Referenzansicht aufbauen. Die vollständige visuelle Abnahme und eine spätere Erprobung mit Lernenden bleiben im [Abnahmeprotokoll](V0.2b_ABNAHME.md) getrennt dokumentiert.
 
 Technische Grundlage: [Datenformat V0.2a](DATENFORMAT_V0.2a.md). Fachliche Referenz: [4PH9-Datenkarte](../data/4ph9/0.2a/README.md).

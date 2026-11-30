@@ -4,7 +4,7 @@ Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstruktu
 
 ## V0.2b – experimentelle Referenzansicht
 
-**Prüfstand:** 12 JavaScript-Tests und 17 Referenzdatentests bestehen. Oberfläche, Quellenprüfung und Datenbedienung wurden im Browser geprüft. Die visuelle WebGL-Abnahme ist noch offen, weil in der verfügbaren Prüfumgebung kein Grafikkontext erzeugt werden konnte. V0.2b wird deshalb als Entwicklungsentwurf zur weiteren Abnahme geführt.
+**Prüfstand:** Im letzten Prüflauf bestanden 12 JavaScript-Tests und 17 Referenzdatentests. Oberfläche, Quellenprüfung und Datenbedienung wurden im Browser geprüft. Der Autor hat anschließend über GitHub Pages eine funktionierende 3D-Darstellung, Drehen und Zoomen, die Sichtbarkeit beider Untereinheiten sowie verständliche und umsetzbare Lernschritte bestätigt. Für die vollständige visuelle Abnahme sind die Messlinien beim A/B-Wechsel und das Rücksetzen beziehungsweise Beibehalten der Kamera noch nicht ausdrücklich bestätigt. Die Weiterentwicklung zu V0.3 kann auf diesem Stand aufbauen.
 
 Die neue Oberfläche verwendet den geprüften **V0.2a-Datensatz von Maus-COX-2 mit S-Ibuprofen, PDB 4PH9**. Sie lädt ursprüngliche Atomkoordinaten, explizite Ligandenbindungen und geprüfte Restzuordnungen. Die Darstellung besteht aus drei Lernschritten:
 
@@ -12,7 +12,7 @@ Die neue Oberfläche verwendet den geprüften **V0.2a-Datensatz von Maus-COX-2 m
 2. **Bindungstasche:** Die ursprüngliche Bindungslage mit benachbarten Proteinresten untersuchen.
 3. **Kontakte messen:** Drei ausdrücklich gewählte Atompaare vergleichen; die Messlinie und Beschriftungen folgen den tatsächlichen Originalatomen.
 
-Die Ansicht bietet einen Wechsel zwischen Untereinheit A/B, die zuschaltbare Partneruntereinheit, Wasser, Beschriftungen, Dreh- und Zoomschaltflächen sowie einen reproduzierbaren Kamera-Reset. Ein Informationsdialog erläutert Herkunft, Nummerierung und Aussagegrenzen. Der dokumentierte Prüfstand und die noch offene fachlich-didaktische Autorenabnahme stehen in [V0.2b_ABNAHME.md](docs/V0.2b_ABNAHME.md).
+Die Ansicht bietet einen Wechsel zwischen Untereinheit A/B, die zuschaltbare Partneruntereinheit, Wasser, Beschriftungen, Dreh- und Zoomschaltflächen sowie einen reproduzierbaren Kamera-Reset. Ein Informationsdialog erläutert Herkunft, Nummerierung und Aussagegrenzen. Prüfstand, Autorenrückmeldung und die zwei verbleibenden visuellen Detailprüfungen stehen in [V0.2b_ABNAHME.md](docs/V0.2b_ABNAHME.md).
 
 | Einstieg | Zweck |
 |---|---|
