@@ -1,5 +1,7 @@
 import { createMolecularViewer } from './viewer.mjs';
 import { getHotspots, getContactMeasurements, formatDistance } from './reference.mjs';
+import { createWorkspace } from './workspace-ui.mjs';
+import { APP_VERSION } from './workspace.mjs';
 
 const DATA_ROOT = new URL('../data/4ph9/0.2a/', import.meta.url);
 const FILES = {
@@ -25,6 +27,7 @@ let controller;
 let ready = false;
 let integrityVerified = false;
 let loadGeneration = 0;
+let workspace;
 
 const lessons = {
   overview: {
@@ -52,6 +55,7 @@ function setEnabled(enabled) {
   document.querySelectorAll('[data-needs-data]').forEach((element) => {
     element.disabled = !enabled;
   });
+  workspace?.refresh();
 }
 
 async function readJson(file, { signal, record } = {}) {
@@ -134,7 +138,7 @@ function updateInformation() {
     <div><dt>Methode</dt><dd>Röntgenstrukturanalyse · ${escape(String(manifest.metrics.resolution_angstrom).replace('.', ','))} Å Auflösung</dd></div>
     <div><dt>Quelle</dt><dd>PDB 4PH9 · Eintragsversion ${escape(manifest.entry_version)}</dd></div>
     <div><dt>Datenbestand</dt><dd>V${escape(manifest.dataset_version)} · ${manifest.atom_count.toLocaleString('de-DE')} ursprüngliche Atomdatensätze</dd></div>
-    <div><dt>Ansicht</dt><dd>COX-LAB V0.2b · Untereinheit ${state.chain}</dd></div></dl>
+    <div><dt>Ansicht</dt><dd>COX-LAB V${APP_VERSION} · Untereinheit ${state.chain}</dd></div></dl>
     <p>${hashes}</p>
     <p>Die Koordinaten bleiben unverändert. Wasser ist optional sichtbar; Zucker sind in dieser Lernansicht ausgeblendet. Bei alternativen Atomlagen wird die erste Lage A angezeigt. Sämtliche ursprünglichen Datensätze bleiben gespeichert.</p>
     <p><a href="./data/4ph9/0.2a/manifest.json" target="_blank" rel="noopener">Manifest mit Quellen und Prüfsummen</a> · <a href="./data/4ph9/0.2a/ibuprofen-A601.sdf" download>SDF-Export A601 mit Originalkoordinaten</a></p>
@@ -181,9 +185,10 @@ function fallback(message) {
     ['reset-view', 'rotate-left', 'rotate-right', 'rotate-up', 'rotate-down', 'zoom-in', 'zoom-out', 'show-partner', 'show-water', 'show-labels'].forEach((id) => { $(id).disabled = true; });
   }
   announce(reference ? '3D-Ansicht nicht verfügbar. Die Referenzdaten und Abstände sind als Tabelle lesbar.' : 'Die Referenzdaten konnten nicht geladen werden.');
+  workspace?.refresh();
 }
 
-function updateView({ announceChange = true } = {}) {
+function updateView({ announceChange = true, renderModel = true } = {}) {
   if (!reference) return;
   const lesson = lessons[state.view];
   $('view-title').textContent = lesson.title;
@@ -200,7 +205,7 @@ function updateView({ announceChange = true } = {}) {
   updateInformation();
   if (viewer) {
     try {
-      viewer.renderState({ ...state });
+      if (renderModel) viewer.renderState({ ...state });
       const diagnostics = viewer.getDiagnostics();
       const count = diagnostics?.displayedAtomCount ?? diagnostics?.visibleAtomCount ?? diagnostics?.atomCount;
       $('atom-count').textContent = Number.isFinite(count)
@@ -213,6 +218,7 @@ function updateView({ announceChange = true } = {}) {
       return;
     }
   }
+  workspace?.refresh();
   if (announceChange) {
     const selected = measurements().find((measurement) => measurement.id === state.contactId);
     const message = state.view === 'contacts'
@@ -334,5 +340,37 @@ if (typeof ResizeObserver !== 'undefined') {
   window.addEventListener('resize', () => viewer?.resize());
 }
 window.addEventListener('pagehide', () => { controller?.abort(); viewer?.destroy(); });
+
+workspace = createWorkspace({
+  getReference: () => reference,
+  getState: () => ({ ...state }),
+  getViewer: () => viewer,
+  transition,
+  announce,
+  applySnapshot(snapshot) {
+    if (!viewer) throw new Error('Die 3D-Ansicht ist nicht verfügbar.');
+    const activeViewer = viewer;
+    const previous = activeViewer.getViewSnapshot();
+    try {
+      activeViewer.restoreViewSnapshot(snapshot);
+      Object.assign(state, snapshot.state);
+      clearSelection();
+      updateView({ renderModel: false });
+    } catch (error) {
+      Object.assign(state, previous.state);
+      if (viewer === activeViewer) {
+        try {
+          activeViewer.restoreViewSnapshot(previous);
+          updateView({ renderModel: false, announceChange: false });
+        } catch {
+          activeViewer.destroy();
+          viewer = undefined;
+          fallback('Die Ansicht konnte nicht wiederhergestellt werden. Bitte die Referenz erneut laden.');
+        }
+      }
+      throw error;
+    }
+  },
+});
 
 load();

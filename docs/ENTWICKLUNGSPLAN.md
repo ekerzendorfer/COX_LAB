@@ -40,7 +40,7 @@ Die genaue sprachliche Tiefe wird bei der Autorenabnahme an die konkrete Lerngru
 
 ## Verbindung zu Artikel Teil 3
 
-V0.2a schafft die überprüfbare Grundlage für Herkunft, Originalgeometrie, chemische Identität und Restbeschriftung. Die Anforderungen CX-01 bis CX-06 bleiben eine gemeinsame Prüfliste für App und Artikel. Ein Abgleich dieser Anforderungen ist mit V0.2a noch nicht vollständig erfüllt: Sichtbare Bedienung, Abbildungen, Bildlegenden und der Unterrichtsweg müssen in V0.2b/V0.3 tatsächlich umgesetzt und geprüft werden.
+V0.2a schafft die überprüfbare Grundlage für Herkunft, Originalgeometrie, chemische Identität und Restbeschriftung. Die Anforderungen CX-01 bis CX-06 bleiben eine gemeinsame Prüfliste für App und Artikel. Die Referenzansicht V0.2b ist inzwischen vom Autor vollständig abgenommen. V0.3 ergänzt Forschungsweg, Protokoll, reproduzierbaren Abbildungszustand, Export und ein direkt nutzbares Abbildungspaket. Der aktuelle Abgleich steht in der [Artikelübergabe](V0.3_ARTIKEL_UEBERGABE.md).
 
 Für den Artikel ist die experimentelle Referenz bereits ein sinnvoller Ausgangspunkt. Ein kompletter Satz neuer KI-Komplexe ist keine Voraussetzung für den ersten belastbaren Unterrichtsweg. Der Boltz-Pilot folgt als eigene, nachvollziehbare Erweiterung.
 
@@ -48,6 +48,14 @@ Für den Artikel ist die experimentelle Referenz bereits ein sinnvoller Ausgangs
 
 V0.2b liest das Manifest und die daraus referenzierten Dateien ein. Die Startansicht verwendet Proteinuntereinheit A mit originalem S-Ibuprofen und Häm; die zweite Untereinheit bleibt zugänglich. Beschriftungen verwenden die geprüfte Resttabelle. Drei ausgewählte Abstandspaare mit Arg120, Tyr355 und Ser530 sind pro Untereinheit ausdrücklich dokumentiert. Ein Wechsel der Lernschritte führt vom Überblick über die Bindungstasche zu den Messpunkten.
 
-Der Autor hat nach der Durchsicht über GitHub Pages eine funktionierende 3D-Darstellung einschließlich Drehen, Zoomen und beider Untereinheiten sowie verständliche und umsetzbare Lernschritte bestätigt. Die noch nicht ausdrücklich bestätigten Detailprüfungen betreffen die sichtbaren Messlinien beim A/B-Wechsel sowie Kamera-Reset und Kameraerhalt beim Ebenenwechsel. V0.3 kann den Artikelpfad und eine reproduzierbare Abbildung bereits auf dieser Referenzansicht aufbauen. Die vollständige visuelle Abnahme und eine spätere Erprobung mit Lernenden bleiben im [Abnahmeprotokoll](V0.2b_ABNAHME.md) getrennt dokumentiert.
+Der Autor hat die vollständige Durchsicht über GitHub Pages einschließlich Messlinien, A/B-Wechsel, Kamera-Reset und Kameraerhalt bestätigt. V0.2b wurde mit PR #2 auf main übernommen. Die positive Autorenabnahme und eine spätere Erprobung mit Lernenden bleiben im [Abnahmeprotokoll](V0.2b_ABNAHME.md) getrennt dokumentiert.
+
+## Konkreter Stand V0.3
+
+Fünf Stationen ergänzen die freie Referenzansicht: Vermuten, Beobachten, Erklären, Gegenprüfen und Schlussfolgern. Eigene Notizen bleiben lokal im Browser erhalten und lassen sich zusammen mit bewusst übernommenen A/B-Messwerten als Markdown-Protokoll sichern. Eine Quellenkarte unterscheidet den Strukturbeobachtungsbefund vom ergänzenden Aktivitätstest der Originalpublikation.
+
+Die Abbildungsfunktion speichert die tatsächliche Kamera und Auswahl zusammen mit dem Referenzbestand. PNG, Legende und Ansichtsdatei gehören zum selben Zustand; importierte wissenschaftliche Werte werden aus den geprüften Daten neu abgeleitet. Ein zusätzliches PNG/SVG-Abbildungspaket entsteht deterministisch aus den Originalkoordinaten über ein Plot-Skript. Es ist als koordinatenbasierte Projektion gekennzeichnet.
+
+V0.3 wird als neuer Stand zur Autorenprüfung geführt. Der [Prüfstand](V0.3_ABNAHME.md), der [Forschungsweg](V0.3_FORSCHUNGSWEG.md) und die [Übergabe an den getrennten Artikelchat](V0.3_ARTIKEL_UEBERGABE.md) dokumentieren Umsetzung und verbleibende Abnahme.
 
 Technische Grundlage: [Datenformat V0.2a](DATENFORMAT_V0.2a.md). Fachliche Referenz: [4PH9-Datenkarte](../data/4ph9/0.2a/README.md).

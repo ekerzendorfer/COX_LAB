@@ -1,0 +1,51 @@
+{
+  "app_version": "0.3",
+  "dataset_version": "0.2a",
+  "date": "2026-11-30",
+  "environment": "Available Chrome cloud browser through the managed local preview",
+  "result": "research_workflow_verified_webgl_export_visual_review_pending",
+  "verified": [
+    "All five research stations can be selected without required answers",
+    "Own hypothesis and observation notes survive station changes and a page reload",
+    "Explicit capture retains both A and B measurement groups with original O2/O1 names",
+    "The source evidence card appears only at the crosscheck station",
+    "The requested model view changes when explicitly selected from the research station",
+    "An actual Markdown download contains both test notes, six distances and original atom IDs",
+    "Test notes can be cleared through the UI confirmation and progress returns to zero",
+    "The figure dialog opens and closes, including Escape",
+    "Viewer-dependent export controls remain disabled without WebGL",
+    "The standalone article PNG downloads and matches the repository file byte for byte"
+  ],
+  "responsive_layout": [
+    { "frame_outer_width_css_px": 320, "document_client_width_css_px": 305, "document_scroll_width_css_px": 305, "research_panel_client_width_css_px": 279, "research_panel_scroll_width_css_px": 279, "figure_dialog_client_width_css_px": 250, "figure_dialog_scroll_width_css_px": 250 },
+    { "frame_outer_width_css_px": 390, "document_client_width_css_px": 375, "document_scroll_width_css_px": 375, "research_panel_client_width_css_px": 341, "research_panel_scroll_width_css_px": 341 },
+    { "frame_outer_width_css_px": 768, "document_client_width_css_px": 753, "document_scroll_width_css_px": 753, "research_panel_client_width_css_px": 703, "research_panel_scroll_width_css_px": 703 }
+  ],
+  "responsive_method": "Actual iframe viewports; not mobile-device or touch emulation",
+  "graphics": {
+    "visual_verification": "blocked_by_missing_context_in_test_environment",
+    "observed_error": "error creating viewer grid: error creating viewer: TypeError: Cannot read properties of null (reading 'clearDepth')",
+    "baseline_author_acceptance": "V0.2b was separately and fully confirmed by the author through GitHub Pages",
+    "new_webgl_png_and_import_visual_review": "pending"
+  },
+  "standalone_article_figure": {
+    "method": "Orthographic projection of original coordinates using Python/Matplotlib; not an app screenshot",
+    "png": "../figures/COX_LAB_V03_4PH9_Artikel.png",
+    "svg": "../figures/COX_LAB_V03_4PH9_Artikel.svg",
+    "size_pixels": [3600, 2000],
+    "visual_review": "completed_for_readability_and_label_placement",
+    "same_environment_reproduction": "all_four_output_files_byte_identical",
+    "browser_download_bytes": 874346,
+    "browser_download_matches_generated_file": true
+  },
+  "automated_tests": {
+    "reference_javascript": 8,
+    "adapter_javascript": 7,
+    "workspace_javascript": 8,
+    "scientific_python": 17,
+    "all_passed": true,
+    "limitation": "Canvas and camera behavior uses narrow stubs; these tests are not evidence of actual WebGL pixels"
+  },
+  "v03_author_acceptance": "pending",
+  "learner_evaluation": "not_performed"
+}

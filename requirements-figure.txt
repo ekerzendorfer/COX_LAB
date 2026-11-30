@@ -1,0 +1,4 @@
+# Optional tooling for the standalone scientific article figure.
+# The browser application has no dependency on these Python packages.
+numpy==2.3.5
+matplotlib==3.10.8
