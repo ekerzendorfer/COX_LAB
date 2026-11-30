@@ -14,7 +14,7 @@ COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bi
 | **V0.4 – KI-Pilot** | Ein vollständig dokumentierter Boltz-Lauf und Vergleich mit der Referenz | Originaleingaben und -ausgaben, Softwarestand, Laufparameter, Sequenzidentität, Unsicherheiten und Transformationen nachweisbar |
 | **V0.5 – Selektivität** | Belastbarer Vergleich mit Celecoxib und geeigneten COX-1-/COX-2-Referenzen | Vergleichbare Daten und korrekt zugeordnete Reste; keine aus Form allein behauptete Wirksamkeit |
 
-V0.2a stellt die Datengrundlage bereit. Die vorhandene Oberfläche ist noch der frühere Prototyp und ist durch diese Datenprüfung nicht freigegeben. Ein neuer Browserstand und die Autorenabnahme sind ausdrücklich separate Schritte.
+V0.2a stellt die Datengrundlage bereit. Der Entwicklungszweig V0.2b ersetzt die frühere Oberfläche durch die experimentelle Referenzansicht. Browserprüfung, automatisierte Prüfungen und fachlich-didaktische Autorenabnahme werden getrennt in [V0.2b_ABNAHME.md](V0.2b_ABNAHME.md) dokumentiert.
 
 ## Lernweg für V0.2b/V0.3
 
@@ -44,8 +44,10 @@ V0.2a schafft die überprüfbare Grundlage für Herkunft, Originalgeometrie, che
 
 Für den Artikel ist die experimentelle Referenz bereits ein sinnvoller Ausgangspunkt. Ein kompletter Satz neuer KI-Komplexe ist keine Voraussetzung für den ersten belastbaren Unterrichtsweg. Der Boltz-Pilot folgt als eigene, nachvollziehbare Erweiterung.
 
-## Nächster konkreter Schritt
+## Konkreter Stand V0.2b
 
-V0.2b liest das Manifest und die daraus referenzierten Dateien ein. Die Startansicht zeigt Proteinuntereinheit A mit originalem S-Ibuprofen und Häm; die zweite Untereinheit bleibt zugänglich. Die ersten Beschriftungen verwenden die geprüfte Resttabelle. Erst danach folgen ausgewählte Abstandsmessungen und die Browserabnahme.
+V0.2b liest das Manifest und die daraus referenzierten Dateien ein. Die Startansicht verwendet Proteinuntereinheit A mit originalem S-Ibuprofen und Häm; die zweite Untereinheit bleibt zugänglich. Beschriftungen verwenden die geprüfte Resttabelle. Drei ausgewählte Abstandspaare mit Arg120, Tyr355 und Ser530 sind pro Untereinheit ausdrücklich dokumentiert. Ein Wechsel der Lernschritte führt vom Überblick über die Bindungstasche zu den Messpunkten.
+
+Der nächste fachliche Abnahmeschritt prüft Sichtbarkeit, Lesbarkeit und Eignung für die konkrete Lerngruppe. Danach kann V0.3 den Artikelpfad und eine reproduzierbare Abbildung auf dieser Referenzansicht aufbauen.
 
 Technische Grundlage: [Datenformat V0.2a](DATENFORMAT_V0.2a.md). Fachliche Referenz: [4PH9-Datenkarte](../data/4ph9/0.2a/README.md).
