@@ -11,6 +11,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -26,6 +27,9 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+_profile_spec = importlib.util.spec_from_file_location("cox_pilot_profiles", Path(__file__).with_name("pilot_profiles.py"))
+profiles = importlib.util.module_from_spec(_profile_spec)
+_profile_spec.loader.exec_module(profiles)
 PACKAGE = ROOT / "data/pilots/4ph9-boltz2/v0.4a"
 BOLTZ_COMMIT = "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc"
 WEIGHTS_REVISION = "6fdef46d763fee7fbb83ca5501ccceff43b85607"
@@ -80,7 +84,9 @@ def asset_url(name):
     return f"https://huggingface.co/boltz-community/boltz-2/resolve/{WEIGHTS_REVISION}/{name}"
 
 
-def preflight(workdir):
+def preflight(workdir, profile=profiles.BASELINE):
+    # Check the small frozen profile before installing or downloading anything.
+    profiles.verify(profile)
     existing = workdir
     while not existing.exists():
         existing = existing.parent
@@ -99,7 +105,7 @@ def preflight(workdir):
     free = shutil.disk_usage(existing).free
     if free < 25 * GIB:
         reasons.append("Less than 25 GiB free disk space. This is the preparation reserve for weights, extracted molecules and a separate environment, not a guarantee of inference memory needs.")
-    return {"checked_at": now(), "python": sys.version.split()[0], "gpu": gpu_result, "free_disk_bytes": free,
+    return {"checked_at": now(), "profile": profile, "python": sys.version.split()[0], "gpu": gpu_result, "free_disk_bytes": free,
             "setup_ready": not reasons, "status": "not_run", "model_download_bytes": sum(x["bytes"] for x in ASSETS.values()),
             "return_archive_limit_bytes": MAX_BUNDLE_BYTES, "blockers": reasons}
 
@@ -224,13 +230,14 @@ def verify_molecule_members(archive, mol_dir, names):
     return checked
 
 
-def inspect_runtime(output):
+def inspect_runtime(output, profile=profiles.BASELINE):
     import torch
     import boltz
     dist = importlib.metadata.distribution("boltz")
     direct = json.loads(dist.read_text("direct_url.json") or "{}")
     code_dir = Path(next(iter(boltz.__path__)))
-    source_hashes = {name: sha256(code_dir / name) for name in SOURCE_HASHES}
+    expected_sources = profiles.expected_sources(SOURCE_HASHES, profile)
+    source_hashes = {name: sha256(code_dir / name) for name in expected_sources}
     data = {"python": sys.version.split()[0], "boltz_version": dist.version,
             "boltz_commit": direct.get("vcs_info", {}).get("commit_id"), "boltz_direct_url": direct,
             "source_hashes": source_hashes, "torch_version": torch.__version__, "cuda_version": torch.version.cuda,
@@ -241,12 +248,12 @@ def inspect_runtime(output):
         data["devices"] = [{"name": torch.cuda.get_device_name(i), "total_memory": torch.cuda.get_device_properties(i).total_memory,
                             "capability": list(torch.cuda.get_device_capability(i))} for i in range(torch.cuda.device_count())]
     dump(output, data)
-    if data["boltz_commit"] != BOLTZ_COMMIT or data["boltz_version"] != "2.2.1" or source_hashes != SOURCE_HASHES or not data["cuda_available"] or not data.get("bf16_supported", False):
+    if data["boltz_commit"] != BOLTZ_COMMIT or data["boltz_version"] != "2.2.1" or source_hashes != expected_sources or not data["cuda_available"] or not data.get("bf16_supported", False):
         raise ValueError("Installed code or CUDA/BF16 runtime does not support the pinned calculation; see runtime.json. No precision change is made.")
 
 
-def setup(workdir):
-    report = preflight(workdir)
+def setup(workdir, profile=profiles.BASELINE):
+    report = preflight(workdir, profile)
     print(json.dumps(report, indent=2, ensure_ascii=False), flush=True)
     if not report["setup_ready"]:
         return 2
@@ -260,20 +267,20 @@ def setup(workdir):
     elif not python.is_file():
         raise ValueError("Existing environment is incomplete; choose a fresh work directory.")
     checked_command([python, "-m", "pip", "check"], workdir / "setup-logs/pip-check.log")
-    checked_command([python, __file__, "_runtime", "--output", workdir / "runtime.json"], workdir / "setup-logs/runtime.log")
+    checked_command([python, __file__, "_runtime", "--profile", profile, "--output", workdir / "runtime.json"], workdir / "setup-logs/runtime.log")
     checked_command([python, ROOT / "scripts/validate_pilot_4ph9.py"], workdir / "setup-logs/input-validation.log")
     cache = workdir / "cache"
     for name in ASSETS:
         print(f"Checking/downloading {name}: {ASSETS[name]['bytes'] / 1e9:.2f} GB", flush=True)
         download_asset(name, cache / name)
     extract_molecules(cache / "mols.tar", cache)
-    dump(workdir / "setup.json", {"status": "prepared_not_run", "prepared_at": now(), "boltz_commit": BOLTZ_COMMIT,
+    dump(workdir / "setup.json", {"status": "prepared_not_run", "profile": profile, "prepared_at": now(), "boltz_commit": BOLTZ_COMMIT,
                                   "weights_revision": WEIGHTS_REVISION, "assets": [{"name": n, "url": asset_url(n), **v} for n, v in ASSETS.items()]})
     print("Preparation complete. No structure prediction has run. Execute the run cell next.")
     return 0
 
 
-def parser_check(cache, output):
+def parser_check(cache, output, profile=profiles.BASELINE):
     """Real pinned parser + real pinned molecules, only in the prepared venv."""
     import random
     import numpy as np
@@ -282,7 +289,7 @@ def parser_check(cache, output):
     from boltz.data import const
     from boltz.data.mol import load_canonicals, load_molecules
     from boltz.data.parse.yaml import parse_yaml
-    seed = load(PACKAGE / "run-plan.json")["parameters"]["seed"]
+    seed = load(profiles.verify(profile)["package"] / "run-plan.json")["parameters"]["seed"]
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -330,9 +337,10 @@ def parser_check(cache, output):
                   "note": "These conformers and SDFs are parser/input evidence, not predicted structures."})
 
 
-def command_argv(executable, cache):
-    plan = load(PACKAGE / "run-plan.json")
-    if sha256(PACKAGE / "input.yaml") != INPUT_SHA256 or plan["software"]["commit"] != BOLTZ_COMMIT:
+def command_argv(executable, cache, profile=profiles.BASELINE):
+    spec = profiles.verify(profile)
+    plan = load(spec["package"] / "run-plan.json")
+    if sha256(spec["package"] / "input.yaml") != spec["input_sha256"] or plan["software"]["commit"] != BOLTZ_COMMIT:
         raise ValueError("Frozen pilot input or run plan changed")
     argv = list(plan["command_argv"])
     argv[0] = str(executable)
@@ -358,11 +366,75 @@ def make_bundle(run_dir, destination, limit=MAX_BUNDLE_BYTES):
     return {"created": True, "path": str(destination), "bytes": destination.stat().st_size, "sha256": sha256(destination), "contains_model_weights": False}
 
 
-def run(workdir, source_commit):
+def finalize_evidence(run_dir, record, python, profile=profiles.BASELINE):
+    """Keep chemistry screening separate and hash its outputs before archiving."""
+    manifest = run_dir / "run-manifest.json"
+    validation_path = run_dir / "validation.json"
+
+    def validate_current_inventory(preserved_files=None):
+        files = {f["path"]: f for f in inventory(run_dir) if f["path"] not in {"run-manifest.json", "validation.json"}}
+        # A checker may add its report/log, but must never redefine the identity
+        # of inference evidence which passed the first technical validation.
+        if preserved_files is not None:
+            files.update({f["path"]: f for f in preserved_files})
+        record["files"] = [files[name] for name in sorted(files)]
+        dump(manifest, record)
+        command = [python, ROOT / "scripts/validate_pilot_run.py", run_dir,
+                   "--profile", profile, "--output", validation_path]
+        completed = subprocess.run([str(x) for x in command], env=clean_environment(), check=False)
+        record["technical_success"] = bool(completed.returncode == 0 and validation_path.is_file()
+                                           and load(validation_path).get("technical_success") is True)
+        return completed.returncode
+
+    validator_exit_code = validate_current_inventory()
+    details = {"validator_exit_code": validator_exit_code}
+    if profile == profiles.GUIDED:
+        original_files = list(record["files"])
+        pose_path = run_dir / "pose-check.json"
+        pose_exit_code = None
+        if record["technical_success"]:
+            try:
+                pose_exit_code = logged_command(
+                    [python, ROOT / "scripts/check_pilot_pose.py", run_dir, "--output", pose_path],
+                    run_dir / "logs/pose-check.log")
+                if not pose_path.is_file():
+                    raise ValueError("Pose checker produced no JSON report")
+                pose = load(pose_path)
+                if pose.get("status") not in {"passed", "blocked", "error"}:
+                    raise ValueError("Pose checker returned an unrecognized status")
+                expected_exit = {"passed": 0, "blocked": 2, "error": 1}[pose["status"]]
+                if pose_exit_code != expected_exit or (pose.get("basic_pose_checks_passed") is True) != (pose["status"] == "passed"):
+                    raise ValueError("Pose checker status and exit code disagree")
+            except (Exception, KeyboardInterrupt) as exc:
+                pose = {"schema": "cox-pilot-pose-check", "schema_version": "0.4c", "status": "error", "basic_pose_checks_passed": False,
+                        "issues": [f"{type(exc).__name__}: {exc}"], "scientific_review": "pending",
+                        "result_ready": False, "app_import_ready": False,
+                        "summary_de": "Die technische Rückgabe liegt vor; die chemische Kurzprüfung konnte nicht abgeschlossen werden."}
+                pose_exit_code = 1
+                dump(pose_path, pose)
+        else:
+            pose = {"schema": "cox-pilot-pose-check", "schema_version": "0.4c", "status": "skipped", "basic_pose_checks_passed": False,
+                    "issues": ["Technical evidence is incomplete or invalid; coordinate screening was not run."],
+                    "scientific_review": "pending", "result_ready": False, "app_import_ready": False,
+                    "summary_de": "Die chemische Kurzprüfung wartet auf eine technisch vollständige Rückgabe."}
+            dump(pose_path, pose)
+        record.update(pose_check_status=pose["status"], basic_pose_checks_passed=pose.get("basic_pose_checks_passed") is True,
+                      pose_checker_exit_code=pose_exit_code)
+        # The report/log now exist. Bind both into the complete inventory and
+        # validate again; validation.json and the manifest never hash themselves.
+        validator_exit_code = validate_current_inventory(original_files)
+        details.update(validator_exit_code=validator_exit_code, pose_check=str(pose_path),
+                       pose_check_status=pose["status"], basic_pose_checks_passed=record["basic_pose_checks_passed"],
+                       pose_checker_exit_code=pose_exit_code)
+    dump(manifest, record)
+    return details
+
+
+def run(workdir, source_commit, profile=profiles.BASELINE):
     # Invalidate only the convenience pointer, never a previous run/archive.
     # An early failure must not make the notebook offer an older run as new.
     (workdir / "last-run.json").unlink(missing_ok=True)
-    report = preflight(workdir)
+    report = preflight(workdir, profile)
     if not report["setup_ready"]:
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 2
@@ -379,26 +451,30 @@ def run(workdir, source_commit):
     identifier = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     run_dir = workdir / "runs" / identifier
     run_dir.mkdir(parents=True, exist_ok=False)
-    shutil.copyfile(PACKAGE / "input.yaml", run_dir / "input.yaml")
-    shutil.copytree(PACKAGE, run_dir / "input-package")
+    spec = profiles.stage_inputs(run_dir, profile)
     shutil.copyfile(cache / "molecules-inventory.json", run_dir / "molecules-inventory.json")
-    argv = command_argv(workdir / "environment/bin/boltz", cache)
-    record = {"schema": "cox-boltz-run", "schema_version": "0.4b", "run_id": identifier,
+    argv = command_argv(workdir / "environment/bin/boltz", cache, profile)
+    record = {"schema": "cox-boltz-run", "schema_version": spec["schema_version"], "profile": profile, "run_id": identifier,
               "phase": "preparing", "started_at": now(), "finished_at": None, "exit_code": None,
               "cox_source_commit": source_commit, "boltz_commit": BOLTZ_COMMIT, "weights_revision": WEIGHTS_REVISION,
-              "input_sha256": INPUT_SHA256, "command_argv": argv, "working_directory": str(run_dir),
-              "scientific_review": "pending", "result_ready": False, "technical_success": False,
+              "input_sha256": spec["input_sha256"], "command_argv": argv, "working_directory": str(run_dir),
+              "scientific_review": "pending", "result_ready": False, "app_import_ready": False, "technical_success": False,
               "assets": [{"name": n, "url": asset_url(n), **v, "included_in_return": False} for n, v in ASSETS.items()],
               "asset_retention": "Original assets remain in the execution workdir/cache. The return contains identity/inventory and all input-used molecule files, not a permanent full model archive.",
               "files": []}
+    if profile == profiles.GUIDED:
+        guided = load(spec["package"] / "profile.json")
+        record.update(baseline_run_id=guided["baseline_run_id"], baseline_input_sha256=guided["baseline_input_sha256"],
+                      profile_sha256=profiles.GUIDED_PROFILE_SHA256,
+                      effective_parameters=load(spec["package"] / "run-plan.json")["parameters"])
     manifest = run_dir / "run-manifest.json"
     dump(manifest, record)
     error = None
     try:
         checked_command([python, ROOT / "scripts/validate_pilot_4ph9.py"], run_dir / "logs/input-check.log")
-        checked_command([python, __file__, "_runtime", "--output", run_dir / "runtime.json"], run_dir / "logs/runtime.log")
+        checked_command([python, __file__, "_runtime", "--profile", profile, "--output", run_dir / "runtime.json"], run_dir / "logs/runtime.log")
         checked_command([python, "-m", "pip", "freeze", "--all"], run_dir / "logs/packages.txt")
-        checked_command([python, __file__, "_parser", "--cache", cache, "--output", run_dir / "parser-check.json"], run_dir / "logs/parser.log")
+        checked_command([python, __file__, "_parser", "--profile", profile, "--cache", cache, "--output", run_dir / "parser-check.json"], run_dir / "logs/parser.log", cwd=run_dir)
         record["phase"] = "running"
         dump(manifest, record)
         record["exit_code"] = logged_command(argv, run_dir / "logs/boltz.log", cwd=run_dir)
@@ -410,18 +486,12 @@ def run(workdir, source_commit):
         print(error, file=sys.stderr)
     finally:
         record["finished_at"] = now()
-        record["files"] = [f for f in inventory(run_dir) if f["path"] != "run-manifest.json"]
-        dump(manifest, record)
         validation_path = run_dir / "validation.json"
-        validation_command = [python, ROOT / "scripts/validate_pilot_run.py", run_dir, "--output", validation_path]
-        completed = subprocess.run([str(x) for x in validation_command], env=clean_environment(), check=False)
-        if validation_path.is_file():
-            record["technical_success"] = load(validation_path).get("technical_success", False)
-        dump(manifest, record)
+        final_checks = finalize_evidence(run_dir, record, python, profile)
         archive = make_bundle(run_dir, workdir / "returns" / f"COX_Pilot_{identifier}.zip")
-        result = {"run_directory": str(run_dir), "manifest": str(manifest), "validation": str(validation_path),
+        result = {"profile": profile, "run_directory": str(run_dir), "manifest": str(manifest), "validation": str(validation_path),
                   "technical_success": record["technical_success"], "scientific_review": "pending", "result_ready": False,
-                  "archive": archive, "validator_exit_code": completed.returncode}
+                  "app_import_ready": False, "archive": archive, **final_checks}
         dump(workdir / "last-run.json", result)
         print(json.dumps(result, indent=2, ensure_ascii=False), flush=True)
     return 0 if record["technical_success"] else 2
@@ -434,13 +504,14 @@ def main():
     parser.add_argument("--source-commit")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--cache", type=Path)
+    parser.add_argument("--profile", choices=profiles.PROFILES, default=profiles.BASELINE)
     args = parser.parse_args()
     try:
         if args.action == "_runtime":
-            inspect_runtime(args.output)
+            inspect_runtime(args.output, args.profile)
             code = 0
         elif args.action == "_parser":
-            parser_check(args.cache, args.output)
+            parser_check(args.cache, args.output, args.profile)
             code = 0
         else:
             if args.workdir is None:
@@ -449,13 +520,13 @@ def main():
             if workdir == ROOT or ROOT in workdir.parents:
                 raise ValueError("Use a separate work directory outside the COX repository")
             if args.action == "preflight":
-                report = preflight(workdir)
+                report = preflight(workdir, args.profile)
                 print(json.dumps(report, indent=2, ensure_ascii=False))
                 code = 0 if report["setup_ready"] else 2
             elif args.action == "setup":
-                code = setup(workdir)
+                code = setup(workdir, args.profile)
             else:
-                code = run(workdir, args.source_commit)
+                code = run(workdir, args.source_commit, args.profile)
     except Exception as exc:
         print(f"Stopped: {type(exc).__name__}: {exc}", file=sys.stderr)
         code = 1

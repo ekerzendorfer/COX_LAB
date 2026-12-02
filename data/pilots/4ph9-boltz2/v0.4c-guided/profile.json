@@ -1,0 +1,34 @@
+{
+  "app_import_ready": false,
+  "baseline_archive_sha256": "4b3ab4957593c27be5cc6f431ae60bd323800227e86b31561cf698d4c070c2cc",
+  "baseline_input_sha256": "3d6ea566747b74b121fb3cb8fbf6d32e982023f85215d8c89b2a80db2cc0ceaa",
+  "baseline_profile": "baseline-v04a",
+  "baseline_run_id": "20261202T211155Z-d6261d9c",
+  "files": [
+    {
+      "bytes": 2007,
+      "path": "baseline-msa.json",
+      "sha256": "b728d4508e73cc9c89e3aad28ae44bdaa446bb7343a9316a9cfa18fdd287441f"
+    },
+    {
+      "bytes": 898,
+      "path": "input.yaml",
+      "sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669"
+    },
+    {
+      "bytes": 726933,
+      "path": "msa/input_0.csv.gz",
+      "sha256": "5c9127f27473fe50101482eae5b733471a28a6eb77231ea931eaf462d00c3f8c"
+    },
+    {
+      "bytes": 3709,
+      "path": "run-plan.json",
+      "sha256": "f4994a1c1532f3241bd9236465927526a74bc9f0219a1b39200ce59a82f86f18"
+    }
+  ],
+  "input_sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669",
+  "profile": "guided-v04c",
+  "result_ready": false,
+  "schema": "cox-pilot-profile",
+  "schema_version": "0.4c"
+}

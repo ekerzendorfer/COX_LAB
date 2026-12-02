@@ -1,0 +1,82 @@
+{
+  "comparison": "Exact typed array shapes, dtype descriptors and C-order byte hashes; no pickle and no reuse of prior prediction outputs.",
+  "compressed_csv": {
+    "bytes": 726933,
+    "encoding": "gzip, empty filename, mtime=0, compresslevel=9",
+    "path": "msa/input_0.csv.gz",
+    "sha256": "5c9127f27473fe50101482eae5b733471a28a6eb77231ea931eaf462d00c3f8c"
+  },
+  "csv": {
+    "bytes": 8308810,
+    "path": "msa/input_0.csv",
+    "sha256": "9b03b4632ca295637efd15c85b6b78e7e91dddf792c4be7a689f64111be22a40"
+  },
+  "processed_arrays": {
+    "deletions": {
+      "dtype": [
+        [
+          "res_idx",
+          "<i2"
+        ],
+        [
+          "deletion",
+          "<i2"
+        ]
+      ],
+      "sha256_c_order_bytes": "cab1b307ba8c4e18aff64c94443b057d8ed65a496e6ddcfa9d24729a14cc6d3a",
+      "shape": [
+        6435
+      ]
+    },
+    "residues": {
+      "dtype": [
+        [
+          "res_type",
+          "|i1"
+        ]
+      ],
+      "sha256_c_order_bytes": "8a9130b359e73b0bbfc8cf97683a60898215d3120288035c0eb129ba71643bb8",
+      "shape": [
+        4513792
+      ]
+    },
+    "sequences": {
+      "dtype": [
+        [
+          "seq_idx",
+          "<i2"
+        ],
+        [
+          "taxonomy",
+          "<i4"
+        ],
+        [
+          "res_start",
+          "<i4"
+        ],
+        [
+          "res_end",
+          "<i4"
+        ],
+        [
+          "del_start",
+          "<i4"
+        ],
+        [
+          "del_end",
+          "<i4"
+        ]
+      ],
+      "sha256_c_order_bytes": "7e32e5681d1c5dbc190a9def7a22bc92185d587030d5889f3f07f3dc968f4df7",
+      "shape": [
+        8192
+      ]
+    }
+  },
+  "processed_npz_sha256": "c33ef85a659619ddcff36599309e82d4c18f82e7bf2ffe8a24e213c03334e280",
+  "schema": "cox-frozen-pilot-msa",
+  "schema_version": "0.4c",
+  "source_archive_sha256": "4b3ab4957593c27be5cc6f431ae60bd323800227e86b31561cf698d4c070c2cc",
+  "source_csv_path": "run/boltz_results_input/msa/input_0.csv",
+  "source_run_id": "20261202T211155Z-d6261d9c"
+}
