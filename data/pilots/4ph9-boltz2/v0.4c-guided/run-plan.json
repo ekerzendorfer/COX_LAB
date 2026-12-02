@@ -1,0 +1,108 @@
+{
+  "checkpoint": {
+    "actual_sha256": null,
+    "expected_model": "boltz2_conf.ckpt",
+    "status": "not_acquired"
+  },
+  "command_argv": [
+    "boltz",
+    "predict",
+    "input.yaml",
+    "--out_dir",
+    "run",
+    "--model",
+    "boltz2",
+    "--accelerator",
+    "gpu",
+    "--devices",
+    "1",
+    "--seed",
+    "20261202",
+    "--recycling_steps",
+    "3",
+    "--sampling_steps",
+    "200",
+    "--diffusion_samples",
+    "1",
+    "--output_format",
+    "mmcif",
+    "--num_workers",
+    "0",
+    "--preprocessing-threads",
+    "1",
+    "--write_full_pae",
+    "--write_full_pde",
+    "--use_potentials",
+    "--cache",
+    "cache"
+  ],
+  "command_working_directory": "directory containing input.yaml",
+  "evaluation": "comparison.json is evaluation-only and is never passed to boltz predict; no reference coordinates or pocket labels occur in input.yaml",
+  "followup_scope": {
+    "app_import_ready": false,
+    "automatic_retries": 0,
+    "fixed_chemistry": "Same S-ibuprofen carboxylate, protein sequence and HEM as the baseline input.",
+    "max_requested_output_models": 1,
+    "reference_coordinates_used_for_inference": false,
+    "result_ready": false,
+    "scientific_change": "Enable inference-time physical potentials including chirality support; no guarantee of S geometry."
+  },
+  "input_format": "JSON representation of valid YAML; official Boltz yaml.safe_load accepts this subset",
+  "memory_profile": {
+    "cli_max_parallel_samples_override": null,
+    "code_behavior": "Pinned diffusionv2.py requests multiplicity % max_parallel_samples + 1 chunks: 3 % 5 + 1 = 4 requested chunks yields 3 one-particle chunks. Guidance/state still retain three particles.",
+    "effective_cli_default": 5,
+    "gpu_followup_status": "not_tested",
+    "guaranteed_t4_fit": false,
+    "internal_particles": 3
+  },
+  "msa": {
+    "bytes": 8308810,
+    "mode": "frozen_local_csv",
+    "path": "msa/input_0.csv",
+    "processed_arrays_identity_file": "baseline-msa.json",
+    "server": null,
+    "sha256": "9b03b4632ca295637efd15c85b6b78e7e91dddf792c4be7a689f64111be22a40",
+    "single_sequence_mode": false,
+    "source_run_id": "20261202T211155Z-d6261d9c"
+  },
+  "output_expectations": [
+    "original unaligned model_0.cif",
+    "confidence JSON",
+    "pLDDT NPZ",
+    "full PAE NPZ",
+    "full PDE NPZ",
+    "raw and processed MSAs",
+    "processed inputs/molecule data",
+    "stdout/stderr and full command",
+    "runtime/package/GPU inventory",
+    "checkpoint and cache hashes"
+  ],
+  "output_precondition": "Use a fresh run directory. Existing preprocessed data or predictions must not be silently reused as a new calculation.",
+  "parameters": {
+    "affinity": false,
+    "diffusion_samples": 1,
+    "max_parallel_samples": 5,
+    "recycling_steps": 3,
+    "sampling_steps": 200,
+    "seed": 20261202,
+    "target_pocket_or_contact_constraints": false,
+    "templates": false,
+    "use_potentials": true
+  },
+  "pilot_id": "cox-pilot-4ph9-boltz2-0.4c-guided",
+  "processed_chemistry": {
+    "actual_molecule_cache_sha256": null,
+    "requirement": "Retain the actual Boltz molecule/CCD cache and processed ligand representation; hash a sorted inventory of relative paths and SHA-256 file hashes for a cache directory. The requested HEM code alone does not establish cache chemistry identity.",
+    "status": "not_acquired"
+  },
+  "profile": "guided-v04c",
+  "software": {
+    "commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+    "environment": "separate GPU environment; do not modify the reference-data environment",
+    "package_version": "2.2.1",
+    "python_constraint": ">=3.10,<3.13",
+    "repository": "https://github.com/jwohlwend/boltz"
+  },
+  "status": "prepared_not_run"
+}

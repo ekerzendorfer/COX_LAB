@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path, PurePosixPath
@@ -19,6 +20,9 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+_profile_spec = importlib.util.spec_from_file_location("cox_pilot_profiles", Path(__file__).with_name("pilot_profiles.py"))
+profiles = importlib.util.module_from_spec(_profile_spec)
+_profile_spec.loader.exec_module(profiles)
 PACKAGE = ROOT / "data/pilots/4ph9-boltz2/v0.4a"
 COMMIT = "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc"
 WEIGHTS_REVISION = "6fdef46d763fee7fbb83ca5501ccceff43b85607"
@@ -145,7 +149,7 @@ def inspect_model(path, expected_sequence, processed):
     return {"protein_ca_atoms": len(residues), "drug_heavy_atoms": len(drug), "heme_heavy_atoms": len(heme)}
 
 
-def validate(run_dir):
+def validate(run_dir, profile=profiles.BASELINE):
     """Recompute gates. Never trust a stored 'technical_success' or review flag."""
     report = {"schema": "cox-pilot-return-validation", "schema_version": "0.4b", "status": "not_run",
               "technical_success": False, "scientific_review": "pending", "result_ready": False, "app_import_ready": False,
@@ -155,12 +159,26 @@ def validate(run_dir):
                   "Map ligand atoms with chirality/resonance-aware symmetry; calculate pose RMSD and inspect local confidence.",
                   "Review monomer/protonation assumptions and possible training exposure before educational publication."]}
     try:
+        spec = profiles.verify(profile)
+        package = spec["package"]
+        input_hash = spec["input_sha256"]
+        if profile == profiles.GUIDED:
+            report.update(schema_version="0.4c", profile=profile)
         manifest_path = run_dir / "run-manifest.json"
         if not manifest_path.is_file():
             raise IncompleteRun("No run manifest is present; no calculation is evidenced.")
         manifest = read(manifest_path)
-        require(manifest.get("schema") == "cox-boltz-run" and manifest.get("schema_version") == "0.4b", "Unknown run schema")
+        require(manifest.get("schema") == "cox-boltz-run" and manifest.get("schema_version") == spec["schema_version"], "Unknown run schema for the selected profile")
+        require(manifest.get("profile", profiles.BASELINE) == profile, "Run profile differs from the explicitly selected profile")
         require(manifest.get("result_ready") is False and manifest.get("scientific_review") == "pending", "This workflow cannot assert scientific acceptance")
+        if profile == profiles.GUIDED:
+            require(manifest.get("app_import_ready") is False, "Guided run cannot assert app import approval")
+            guided = read(package / "profile.json")
+            require(manifest.get("profile_sha256") == profiles.GUIDED_PROFILE_SHA256 and
+                    manifest.get("baseline_run_id") == guided["baseline_run_id"] and
+                    manifest.get("baseline_input_sha256") == guided["baseline_input_sha256"], "Guided profile/baseline provenance differs")
+            require(manifest.get("effective_parameters") == read(package / "run-plan.json")["parameters"],
+                    "Effective guided model parameters differ from the frozen profile")
         if manifest.get("phase") != "finished" or type(manifest.get("exit_code")) is not int or manifest["exit_code"] != 0:
             raise IncompleteRun(f"Run is not successfully finished: phase={manifest.get('phase')}, exit={manifest.get('exit_code')}")
         for key in ("started_at", "finished_at"):
@@ -176,14 +194,21 @@ def validate(run_dir):
             require(path.stat().st_size == entry["bytes"] and sha256(path) == entry["sha256"], "Evidence hash mismatch: " + entry["path"])
         actual_paths = {p.relative_to(run_dir).as_posix() for p in run_dir.rglob("*") if p.is_file()} - {"run-manifest.json", "validation.json"}
         require({e["path"] for e in entries} == actual_paths, "Evidence files are missing from the inventory or an extra file was introduced")
-        require(sha256(require_file(run_dir, "input.yaml")) == INPUT_HASH == manifest.get("input_sha256"), "Actual input is not the unchanged V0.4a input")
-        for original in PACKAGE.iterdir():
+        require(sha256(require_file(run_dir, "input.yaml")) == input_hash == manifest.get("input_sha256"),
+                "Actual input is not the unchanged V0.4a input" if profile == profiles.BASELINE else "Actual input differs from the frozen guided input")
+        for original in package.rglob("*"):
             if original.is_file():
-                require(sha256(require_file(run_dir, "input-package/" + original.name)) == sha256(original), "Frozen input package changed: " + original.name)
+                relative = original.relative_to(package).as_posix()
+                require(sha256(require_file(run_dir, "input-package/" + relative)) == sha256(original), "Frozen input package changed: " + relative)
+        if profile == profiles.GUIDED:
+            for original in PACKAGE.rglob("*"):
+                if original.is_file():
+                    relative = original.relative_to(PACKAGE).as_posix()
+                    require(sha256(require_file(run_dir, "baseline-input-package/" + relative)) == sha256(original), "Baseline input provenance changed: " + relative)
         inp = read(run_dir / "input.yaml")
         sequence = inp["sequences"][0]["protein"]["sequence"]
         argv = manifest["command_argv"]
-        base = read(PACKAGE / "run-plan.json")["command_argv"]
+        base = read(package / "run-plan.json")["command_argv"]
         require(len(argv) == len(base) + 2 and argv[-2] == "--checkpoint", "Actual invocation differs from planned flags")
         normalized = list(argv[:-2])
         normalized[0] = "boltz"
@@ -198,7 +223,7 @@ def validate(run_dir):
             require((asset["bytes"], asset["sha256"]) == ASSETS[name] and asset["included_in_return"] is False, "Model/cache identity or return scope differs")
             require(asset["url"] == f"https://huggingface.co/boltz-community/boltz-2/resolve/{WEIGHTS_REVISION}/{name}", "Mutable or unrecognized asset source")
         runtime = read(require_file(run_dir, "runtime.json"))
-        require(runtime["boltz_version"] == "2.2.1" and runtime["boltz_commit"] == COMMIT and runtime["source_hashes"] == SOURCES, "Actual runtime code identity differs")
+        require(runtime["boltz_version"] == "2.2.1" and runtime["boltz_commit"] == COMMIT and runtime["source_hashes"] == profiles.expected_sources(SOURCES, profile), "Actual runtime code identity differs")
         require(runtime["cuda_available"] is True and runtime.get("bf16_supported") is True and runtime["devices"] and runtime["torch_version"] and runtime["cuda_version"], "Actual compatible GPU/runtime evidence is missing")
         require(runtime["boltz_direct_url"].get("vcs_info", {}).get("commit_id") == COMMIT and runtime["packages"], "Installation/package provenance missing")
         for name in ("input-check.log", "parser.log", "runtime.log", "packages.txt", "boltz.log"):
@@ -211,7 +236,7 @@ def validate(run_dir):
         import numpy as np
         from rdkit import Chem
         parser = read(require_file(run_dir, "parser-check.json"))
-        require(parser["status"] == "parsed_not_predicted" and parser["input_sha256"] == INPUT_HASH and parser["chains"] == ["A", "H", "L"], "Missing real input-parser evidence")
+        require(parser["status"] == "parsed_not_predicted" and parser["input_sha256"] == input_hash and parser["chains"] == ["A", "H", "L"], "Missing real input-parser evidence")
         require(parser["heme"]["iron_oxidation_state"] is None, "Input parser must not invent an iron oxidation state")
         cache_inventory = read(require_file(run_dir, "molecules-inventory.json"))
         require(cache_inventory["archive_sha256"] == ASSETS["mols.tar"][1], "Molecule inventory is not tied to the pinned original archive")
@@ -246,17 +271,27 @@ def validate(run_dir):
         report["checks"].append("Actual parser/input chemistry and all processed component names are covered; returned pickles were not executed")
 
         msa_root = run_dir / RESULT / "msa"
-        csv_path = require_file(run_dir, RESULT / "msa/input_0.csv")
+        csv_path = require_file(run_dir, RESULT / "msa/input_0.csv" if profile == profiles.BASELINE else "msa/input_0.csv")
         with csv_path.open(encoding="utf-8") as stream:
             msa_rows = list(csv.DictReader(stream))
         require(len(msa_rows) >= 2, "Only a query sequence was returned; usable MSA evidence is still pending")
         aligned_query = re.sub(r"[a-z.\-]", "", msa_rows[0]["sequence"])
         require(aligned_query == sequence, "MSA query does not match the unchanged input protein")
-        require(any(p.stat().st_size > 0 for p in msa_root.rglob("*.a3m")), "Original server A3M files are missing")
-        require(any(p.stat().st_size > 0 for p in msa_root.rglob("out.tar.gz")), "Original server response archive is missing")
-        msa = npz_arrays(require_file(run_dir, RESULT / "processed/msa/input_0.npz"), ("sequences", "residues"))
+        if profile == profiles.BASELINE:
+            require(any(p.stat().st_size > 0 for p in msa_root.rglob("*.a3m")), "Original server A3M files are missing")
+            require(any(p.stat().st_size > 0 for p in msa_root.rglob("out.tar.gz")), "Original server response archive is missing")
+            msa = npz_arrays(require_file(run_dir, RESULT / "processed/msa/input_0.npz"), ("sequences", "residues"))
+        else:
+            frozen_msa = read(package / "baseline-msa.json")
+            require(csv_path.stat().st_size == frozen_msa["csv"]["bytes"] and sha256(csv_path) == frozen_msa["csv"]["sha256"], "Guided input MSA differs from the archived first-run CSV")
+            msa = npz_arrays(require_file(run_dir, RESULT / "processed/msa/input_0.npz"), ("sequences", "residues", "deletions"), exact_keys=True)
+            actual_signatures = {name: profiles.array_signature(array) for name, array in msa.items()}
+            require(actual_signatures == frozen_msa["processed_arrays"], "Processed guided MSA arrays differ from the actual first run")
+            report["msa_comparison"] = {"source_run_id": frozen_msa["source_run_id"], "csv_sha256": frozen_msa["csv"]["sha256"],
+                                        "processed_arrays_match": True, "processed_arrays": actual_signatures}
         require("sequences" in msa and len(msa["sequences"]) >= 2 and "residues" in msa and len(msa["residues"]) >= len(sequence), "Processed MSA arrays are incomplete")
-        report["checks"].append("Raw server response/A3M, query-matched CSV and processed multi-sequence MSA retained")
+        report["checks"].append("Raw server response/A3M, query-matched CSV and processed multi-sequence MSA retained" if profile == profiles.BASELINE else
+                                "Archived first-run CSV retained; typed processed sequences/residues/deletions exactly match the baseline")
 
         summary = read(require_file(run_dir, PREDICTIONS / "confidence_input_model_0.json"))
         require(all(k in summary and finite_number(summary[k]) for k in CONFIDENCE_KEYS), "Confidence summary is missing or non-finite")
@@ -288,8 +323,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_directory", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--profile", choices=profiles.PROFILES, default=profiles.BASELINE)
     args = parser.parse_args()
-    result = validate(args.run_directory.resolve())
+    result = validate(args.run_directory.resolve(), args.profile)
     rendered = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     print(rendered, end="")
     if args.output:
