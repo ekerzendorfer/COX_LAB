@@ -2,8 +2,11 @@
 import { getContactMeasurements, formatDistance } from './reference.mjs';
 import { ARTICLE_QUESTION, RESEARCH_STEPS, EVIDENCE } from './research-content.mjs';
 
-export const APP_VERSION = '0.3';
+export const APP_VERSION = '0.4a';
+// V0.4a keeps the accepted V0.3 reference, view schema and camera conventions.
+const COMPATIBLE_VIEW_VERSIONS = new Set(['0.3', APP_VERSION]);
 export const DATASET_ID = 'cox-reference-4ph9-0.2a';
+// Keep existing notes: the notebook schema and scientific reference did not change.
 export const STORAGE_KEY = 'cox-lab:research:0.3';
 export const FIGURE_SIZE = Object.freeze({ width: 2400, height: 1800 });
 const STEP_IDS = RESEARCH_STEPS.map((step) => step.id);
@@ -211,7 +214,7 @@ export function parseViewFile(text, reference) {
   try { value = JSON.parse(text); } catch { throw new Error('Die Datei enthält kein lesbares JSON.'); }
   const expected = referenceIdentity(reference);
   if (!isObject(value) || value.schema !== 'cox-lab-view' || value.schema_version !== 1
-    || value.app_version !== APP_VERSION || !validDate(value.created_at)
+    || !COMPATIBLE_VIEW_VERSIONS.has(value.app_version) || !validDate(value.created_at)
     || !isObject(value.dataset) || value.dataset.id !== expected.id
     || value.dataset.source_frame_id !== expected.source_frame_id || !isObject(value.dataset.sha256)
     || Object.entries(expected.sha256).some(([key, hash]) => value.dataset.sha256[key] !== hash)) {

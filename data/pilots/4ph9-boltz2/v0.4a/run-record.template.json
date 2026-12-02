@@ -1,0 +1,29 @@
+{
+  "actual_command_argv": null,
+  "actual_runtime": {
+    "boltz_commit": null,
+    "boltz_version": null,
+    "cuda": null,
+    "gpu": null,
+    "package_inventory_file": null,
+    "python": null,
+    "rdkit": null,
+    "torch": null
+  },
+  "alignment_transform": null,
+  "checkpoint_sha256": null,
+  "exit_code": null,
+  "finished_at": null,
+  "input_yaml_sha256": null,
+  "instruction": "Copy this template when a real run begins. Fill from the actual execution and hash archived bytes. This template is not proof of a calculation and V0.4a does not accept or publish prediction results.",
+  "log_files": [],
+  "molecule_cache_sha256": null,
+  "msa_files": [],
+  "original_output_files": [],
+  "pilot_id": "cox-pilot-4ph9-boltz2-0.4a",
+  "schema": "cox-boltz-run-record",
+  "schema_version": 1,
+  "scientific_validation": "not_started",
+  "started_at": null,
+  "status": "not_run"
+}

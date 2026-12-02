@@ -1,0 +1,115 @@
+{
+  "contains_prediction": false,
+  "generated_files": [
+    {
+      "bytes": 130401,
+      "path": "comparison.json",
+      "sha256": "7a2c92d0038d11ae955d36c0cf0ebae30ea742c3c2e8b305b3511a476d8f666c"
+    },
+    {
+      "bytes": 864,
+      "path": "input.yaml",
+      "sha256": "3d6ea566747b74b121fb3cb8fbf6d32e982023f85215d8c89b2a80db2cc0ceaa"
+    },
+    {
+      "bytes": 620,
+      "path": "protein.fasta",
+      "sha256": "c5c6e5f6aadf6b2fec35ce0556689fee73917838fd2491c5ecc256e0fb799397"
+    },
+    {
+      "bytes": 239739,
+      "path": "residue-map.json",
+      "sha256": "f4217c04fcb09b34756645cbc4897026d6d521b6453c8a9134a5add5c12d9cb8"
+    },
+    {
+      "bytes": 3101,
+      "path": "run-plan.json",
+      "sha256": "6cb4da729c7e9cf2d12aac20b56289ca213e0dcf48dedb3ebc3ac168e938ffba"
+    },
+    {
+      "bytes": 887,
+      "path": "run-record.template.json",
+      "sha256": "7a92eb7f98f998632c0b8ab7b657dafdab43eba758899d27dd2b7e0f641eb92a"
+    }
+  ],
+  "method_limits": [
+    "Monomer simplification cannot describe dimer communication/allostery.",
+    "No predicted pose, confidence, affinity or inhibition value exists yet.",
+    "A small protein RMSD does not establish a correct ligand pose.",
+    "4PH9 existed before Boltz-2 was released and may have been represented in training; exact training membership is unknown. This is a retrospective teaching/plausibility example, not an independent benchmark.",
+    "Pinned code and seed do not guarantee bitwise-identical GPU outputs across environments."
+  ],
+  "omitted_components": [
+    "partner protein subunit",
+    "second ibuprofen",
+    "second heme",
+    "waters",
+    "glycans",
+    "other crystallographic components"
+  ],
+  "pilot_id": "cox-pilot-4ph9-boltz2-0.4a",
+  "schema": "cox-boltz-pilot-input",
+  "schema_version": "0.4a",
+  "source_files": [
+    {
+      "bytes": 1992956,
+      "path": "data/4ph9/0.2a/source/4PH9.cif",
+      "sha256": "07ed04f5f0fb7248131c2158deb53afdbc091d7ed9db9ba696b858b35be48d34"
+    },
+    {
+      "bytes": 710,
+      "path": "data/4ph9/0.2a/source/Q05769.fasta",
+      "sha256": "a561aa47fb9fd0d6f25b4e76bdf0f8ffd39e52088e4ac8bdea63cfa50a4170db"
+    },
+    {
+      "bytes": 8293,
+      "path": "data/4ph9/0.2a/source/IBP.cif",
+      "sha256": "dcf9fa8c27bbbd901c92ae4f1208d3f4a19d72bf6cf14591daf39e5dc42abdef"
+    },
+    {
+      "bytes": 20740,
+      "path": "data/4ph9/0.2a/source/HEM.cif",
+      "sha256": "80f4134bdc5b18dff8c31477ad8aabad7553a84fa4a5a1960677c733939d1429"
+    }
+  ],
+  "species": {
+    "scientific_name": "Mus musculus",
+    "uniprot": "Q05769"
+  },
+  "status": "not_run",
+  "system": {
+    "cofactor": {
+      "ccd": "HEM",
+      "iron_oxidation_state": null,
+      "requested_count": 1,
+      "source_ccd_formal_charge": null
+    },
+    "expression_tag_residues": 2,
+    "ligand": {
+      "cip": "S",
+      "formal_charge": -1,
+      "heavy_atoms": 15,
+      "name": "S-ibuprofen carboxylate",
+      "protonation_status": "explicit modelling assumption, not experimentally inferred from 4PH9",
+      "smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1"
+    },
+    "natural_residues": 549,
+    "protein_chains": 1,
+    "reference": "4PH9/A",
+    "residues": 551
+  },
+  "upstream_sources": [
+    {
+      "role": "input/output schema and MSA options",
+      "url": "https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/docs/prediction.md"
+    },
+    {
+      "role": "actual CLI/model/seed defaults",
+      "url": "https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/src/boltz/main.py"
+    },
+    {
+      "role": "package and Python/dependency constraints",
+      "url": "https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/pyproject.toml"
+    }
+  ]
+}

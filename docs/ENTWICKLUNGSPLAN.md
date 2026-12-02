@@ -11,6 +11,7 @@ COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bi
 | **V0.2a – Referenzdaten** | Originalkoordinaten von Maus-COX-2 mit S-Ibuprofen (4PH9), Ligandenchemie, Restzuordnung, Quellen und Prüfbericht | Reproduzierbarer Bau; unabhängige Tests gegen Originalquellen; Befunde und Grenzen dokumentiert |
 | **V0.2b – Referenzansicht** | Bedienbare 3D-Ansicht der Referenz; korrekte Restbeschriftung; ausgewählte Abstände; verständliche Herkunftsanzeige | Browserprüfung, nachvollziehbare Atomselektion, Rücksetzen der Ansicht und fachliche Autorenabnahme |
 | **V0.3 – Artikelpfad** | Kompakter Unterrichtsweg und reproduzierbare Abbildung für Teil 3 | Text, Bild, Legende, Quellen und tatsächliche App-Funktionen passen zusammen |
+| **V0.4a – Lernbegleitung und Pilotvorbereitung** | SEK2-Skriptum als MD/PDF/HTML, direkte Hilfen je Station, ein überprüftes Boltz-Eingabe- und Provenienzpaket | Fachliche und visuelle Prüfung der Begleitmaterialien; Eingabeprüfung getrennt von noch ausstehender Berechnung |
 | **V0.4 – KI-Pilot** | Ein vollständig dokumentierter Boltz-Lauf und Vergleich mit der Referenz | Originaleingaben und -ausgaben, Softwarestand, Laufparameter, Sequenzidentität, Unsicherheiten und Transformationen nachweisbar |
 | **V0.5 – Selektivität** | Belastbarer Vergleich mit Celecoxib und geeigneten COX-1-/COX-2-Referenzen | Vergleichbare Daten und korrekt zugeordnete Reste; keine aus Form allein behauptete Wirksamkeit |
 
@@ -61,3 +62,11 @@ V0.3 hat am 02.12.2026 alle drei Autoren-Prüfgruppen bestanden. Der Autor best�
 Der [Prüfstand](V0.3_ABNAHME.md), der [Forschungsweg](V0.3_FORSCHUNGSWEG.md) und die [Übergabe an den getrennten Artikelchat](V0.3_ARTIKEL_UEBERGABE.md) dokumentieren Umsetzung und Autorenprüfung. Der folgende Schritt verbindet die schriftliche Lernbegleitung mit der Vorbereitung des vereinbarten KI-Piloten.
 
 Technische Grundlage: [Datenformat V0.2a](DATENFORMAT_V0.2a.md). Fachliche Referenz: [4PH9-Datenkarte](../data/4ph9/0.2a/README.md).
+
+## Konkreter Schritt V0.4a
+
+Die Autorenrückmeldung zu V0.3 führt zu einer ausführlicheren schriftlichen Lernbegleitung. Grundlegender Proteinaufbau und vorgestellte Wirkstoffe werden vorausgesetzt; Enzym/Substrat/Hemmstoff, Modelllesen, Ångström, Rest- und Atomnamen sowie die Bedeutung ergänzender Versuche werden erläutert. Das [Forschungsskriptum](unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.md) enthält eigene Schreibaufträge und Hilfen. Sein Pflichtweg bleibt auf Untereinheit A begrenzt; B und Bildexport dienen der Vertiefung. Die App öffnet die passenden Abschnitte zusätzlich zur freien Modellarbeit.
+
+Der KI-Pilot beginnt mit einem nachprüfbaren Eingabepaket. Die älteren ausgerichteten PDB-Dateien und ihre zusammenfassende JSON-Datei dokumentieren keinen vollständigen ursprünglichen Rechenlauf. Sie werden deshalb nicht als nachträglich verifizierte KI-Vorhersagen eingesetzt. V0.4a legt Proteinsequenz, Stereochemie, deklarierte Protonierungsannahme, Hämkonvention, MSA-Strategie, Softwarestand, Parameter und Vergleichsregeln für genau einen neuen Lauf fest.
+
+Die Eingabevorbereitung ist ein eigener abgeschlossener Arbeitsschritt; der GPU-Lauf und die Ergebnisprüfung stehen aus. Der [Pilotbericht](V0.4a_KI_PILOT.md) dokumentiert dies mit getrennten Zuständen für gültige Eingabe, ausführbare Umgebung und vorhandene Ergebnisse. Eine spätere Überlagerung soll die passende Proteinatomzuordnung verwenden und den Liganden nicht als Fit-Ziel einbeziehen. Der Vergleich dient dem Unterricht und ist wegen möglicher Trainingsdatenexposition kein unabhängiger Leistungsnachweis für das KI-Modell.

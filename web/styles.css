@@ -74,6 +74,10 @@ strong { font-weight: 680; }
 .workbench-question > p:last-child { margin: 0; font-size: 1rem; font-weight: 560; color: #365769; }
 .workbench-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; flex-shrink: 0; }
 .workbench-buttons .button { min-height: 46px; }
+.guide-entry { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 7px 20px; margin: -5px 3px 21px; color: #496575; font-size: .9375rem; line-height: 1.6; }
+.guide-entry p { margin: 0; }
+.guide-entry a, .research-guide a { color: #146a7e; font-weight: 650; text-underline-offset: 3px; }
+.guide-entry a:focus-visible, .research-guide a:focus-visible { outline: 3px solid #ca8c28; outline-offset: 4px; }
 .learning-path { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: 1px solid #d4e0e7; background: #fff; border-radius: 13px; margin-bottom: 22px; padding: 5px; gap: 5px; }
 .learning-path button { display: flex; align-items: center; justify-content: center; gap: 13px; text-align: left; border: 1px solid transparent; color: var(--muted); background: transparent; border-radius: 9px; padding: 13px 18px; line-height: 1.3; }
 .learning-path button strong { display: block; font-size: .9375rem; }
@@ -185,6 +189,7 @@ select:disabled { color: #6d7b86; opacity: .8; }
 .research-station h3 { font-size: 1.2rem; margin-bottom: 12px; }
 #research-prompt { color: #415f72; max-width: 84ch; line-height: 1.7; font-size: 1rem; }
 .research-station-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 23px; }
+.research-guide { display: flex; flex-wrap: wrap; gap: 3px 10px; margin: -9px 0 22px; color: #526e7f; font-size: .9375rem; line-height: 1.6; }
 .research-panel button:disabled, .figure-dialog button:disabled, .figure-dialog input:disabled { cursor: not-allowed; }
 textarea { display: block; width: 100%; min-width: 0; border: 1px solid #bbceda; border-radius: 9px; padding: 13px 15px; background: #fcfdfe; color: var(--ink); line-height: 1.65; font-size: 1rem; resize: vertical; }
 textarea::placeholder { color: #697f90; opacity: 1; }
