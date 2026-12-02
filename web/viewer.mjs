@@ -19,6 +19,43 @@ const INITIAL_STATE = Object.freeze({
   showPartner: false, showWater: false, showLabels: true,
 });
 
+function checkedViewport(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)
+    || Object.keys(value).some((key) => !['width', 'height'].includes(key))
+    || !['width', 'height'].every((key) => typeof value[key] === 'number'
+      && Number.isFinite(value[key]) && value[key] > 0 && value[key] <= 32768)) {
+    throw new Error('Die gespeicherte Ansichtsgröße ist ungültig.');
+  }
+  return { width: value.width, height: value.height };
+}
+
+function checkedState(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)
+    || Object.keys(value).some((key) => !Object.hasOwn(INITIAL_STATE, key))
+    || !['A', 'B'].includes(value.chain)
+    || !['overview', 'pocket', 'contacts'].includes(value.view)
+    || !['arg120', 'tyr355', 'ser530'].includes(value.contactId)
+    || !['showPartner', 'showWater', 'showLabels'].every((key) => typeof value[key] === 'boolean')) {
+    throw new Error('Die gespeicherte Auswahl ist ungültig.');
+  }
+  return Object.fromEntries(Object.keys(INITIAL_STATE).map((key) => [key, value[key]]));
+}
+
+/** Validate a camera-only snapshot before it can change the live reference view. */
+export function validateViewSnapshot(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)
+    || Object.keys(value).some((key) => !['camera', 'state', 'viewport'].includes(key))) {
+    throw new Error('Die gespeicherte Ansicht hat ein unbekanntes Format.');
+  }
+  const camera = value.camera;
+  if (!Array.isArray(camera) || camera.length !== 8
+    || !camera.every((number) => typeof number === 'number' && Number.isFinite(number) && Math.abs(number) <= 1e6)
+    || Math.abs(Math.hypot(...camera.slice(4)) - 1) > 0.001) {
+    throw new Error('Die gespeicherte Kameraperspektive ist ungültig.');
+  }
+  return { camera: [...camera], state: checkedState(value.state), viewport: checkedViewport(value.viewport) };
+}
+
 function elementName(symbol) {
   return symbol.slice(0, 1).toUpperCase() + symbol.slice(1).toLowerCase();
 }
@@ -189,6 +226,9 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
   let maxCoordinateDelta = 0;
   let destroyed = false;
   let contextLost = false;
+  let labelScale = 1;
+  let restoredViewport = null;
+  let exportInProgress = false;
 
   const canvas = element.querySelector('canvas');
   const handleContextLost = (event) => {
@@ -205,10 +245,11 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
 
   function label(text, position, offset = { x: 12, y: -12 }, emphasis = false) {
     viewer.addLabel(text, {
-      position, screenOffset: offset, font: 'sans-serif', fontSize: emphasis ? 17 : 14,
+      position, screenOffset: { x: offset.x * labelScale, y: offset.y * labelScale },
+      font: 'sans-serif', fontSize: (emphasis ? 17 : 14) * labelScale,
       bold: emphasis, fontColor: emphasis ? COLORS.measure : '#f0f5fa',
       backgroundColor: COLORS.background, backgroundOpacity: 0.91,
-      borderThickness: 0, padding: 5, inFront: true, alignment: 'centerLeft',
+      borderThickness: 0, padding: 5 * labelScale, inFront: true, alignment: 'centerLeft',
     }, undefined, true);
   }
 
@@ -283,7 +324,7 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
       if (!loadedIds.has(connection.a) || !loadedIds.has(connection.b)) continue;
       viewer.addLine({
         start: point(rawById.get(connection.a)), end: point(rawById.get(connection.b)),
-        color: COLORS.heme, dashed: true, linewidth: 1,
+        color: COLORS.heme, dashed: true, linewidth: labelScale,
       });
     }
   }
@@ -304,7 +345,7 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
         if (primary && !overview) {
           const pocket = pocketAtoms();
           item.model.setStyle(byIds(pocket.map((atom) => atom.id)), {
-            line: { color: COLORS.context, linewidth: 1.2 },
+            line: { color: COLORS.context, linewidth: 1.2 * labelScale },
           }, true);
           const visibleHotspots = state.view === 'contacts'
             ? hotspots.filter((h) => h.historical_id === activeMeasurement.historicalId)
@@ -400,14 +441,12 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
     }));
     modelKey = '';
     state = null;
+    restoredViewport = null;
   }
 
   function renderState(nextState) {
     requireReady();
-    const next = { ...INITIAL_STATE, ...nextState };
-    if (!['A', 'B'].includes(next.chain) || !['overview', 'pocket', 'contacts'].includes(next.view)) {
-      throw new Error('Unbekannte Auswahl für die Referenzansicht.');
-    }
+    const next = checkedState({ ...INITIAL_STATE, ...nextState });
     const nextCameraKey = next.chain + ':' + next.view + ':' + (next.view === 'contacts' ? next.contactId : '');
     const oldCameraKey = state && state.chain + ':' + state.view + ':' + (state.view === 'contacts' ? state.contactId : '');
     const previousView = state ? [...viewer.getView()] : null;
@@ -421,7 +460,10 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
       modelKey = nextModelKey;
     }
     applyStyles();
-    if (nextCameraKey !== oldCameraKey) applyDefaultCamera();
+    if (nextCameraKey !== oldCameraKey) {
+      restoredViewport = null;
+      applyDefaultCamera();
+    }
     else if (previousView) viewer.setView(previousView);
     viewer.render();
     return getDiagnostics();
@@ -430,6 +472,7 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
   function resetView() {
     requireReady();
     if (!state) return;
+    restoredViewport = null;
     applyDefaultCamera();
     viewer.render();
     return [...defaultView];
@@ -439,6 +482,7 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
     requireReady();
     const rotation = { left: [-15, 'y'], right: [15, 'y'], up: [-15, 'x'], down: [15, 'x'] }[direction];
     if (!rotation) throw new Error('Unbekannte Drehrichtung.');
+    restoredViewport = null;
     viewer.rotate(...rotation);
     viewer.render();
   }
@@ -446,12 +490,133 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
   function zoom(factor) {
     requireReady();
     if (!Number.isFinite(factor) || factor <= 0) throw new Error('Ungültiger Zoomfaktor.');
+    restoredViewport = null;
     viewer.zoom(factor);
     viewer.render();
   }
 
   function resize() {
-    if (!destroyed && !contextLost) viewer.resize().render();
+    if (!destroyed && !contextLost && !exportInProgress) viewer.resize().render();
+  }
+
+  function liveViewport() {
+    // These are the same CSS dimensions used by the pinned GLViewer's resize().
+    return checkedViewport({ width: element.offsetWidth, height: element.offsetHeight });
+  }
+
+  function getViewSnapshot() {
+    requireReady();
+    if (!state) throw new Error('Es ist noch keine Referenzansicht ausgewählt.');
+    const camera = [...viewer.getView()];
+    // A restored camera carries its source frame across different browser sizes.
+    // Direct pointer interactions also invalidate that frame once the camera moves.
+    if (restoredViewport && camera.some((value, index) => value !== restoredViewport.camera[index])) {
+      restoredViewport = null;
+    }
+    return validateViewSnapshot({
+      camera, state,
+      viewport: restoredViewport ? restoredViewport.viewport : liveViewport(),
+    });
+  }
+
+  function restoreViewSnapshot(value) {
+    requireReady();
+    const snapshot = validateViewSnapshot(value);
+    renderState(snapshot.state);
+    viewer.setView(snapshot.camera);
+    viewer.render();
+    restoredViewport = { camera: [...snapshot.camera], viewport: { ...snapshot.viewport } };
+    return getViewSnapshot();
+  }
+
+  /**
+   * Render real 3Dmol pixels at a larger resolution and letterbox them into the
+   * requested PNG. Source viewport + camera determine the same molecular crop,
+   * including after restoration on a differently sized screen. GPU rasterization
+   * and fonts can differ across browsers; bit-identical pixels are not promised.
+   * No source atom, global DPR setting or camera orientation is changed.
+   */
+  function exportImage({ width = 2400, height = 1800, sourceViewport, background = COLORS.background } = {}) {
+    requireReady();
+    if (exportInProgress) throw new Error('Ein Bildexport läuft bereits.');
+    if (![width, height].every((value) => Number.isInteger(value) && value >= 64 && value <= 4096)
+      || width * height > 16777216 || typeof background !== 'string' || !/^#[0-9a-f]{6}$/i.test(background)) {
+      throw new Error('Die Bildgröße oder Hintergrundfarbe ist ungültig.');
+    }
+    const snapshot = getViewSnapshot();
+    const frame = sourceViewport === undefined ? snapshot.viewport : checkedViewport(sourceViewport);
+    const liveSize = liveViewport();
+    const sourceCanvas = viewer.getCanvas();
+    const context = viewer.getRenderer()?.getContext();
+    const requireContext = () => {
+      requireReady();
+      if (!context || context.isContextLost?.() || !sourceCanvas || !sourceCanvas.width || !sourceCanvas.height) {
+        throw new Error('Für den Bildexport ist ein aktiver WebGL-Kontext erforderlich.');
+      }
+    };
+    requireContext();
+    const ownerDocument = sourceCanvas.ownerDocument || element.ownerDocument;
+    const output = ownerDocument?.createElement('canvas');
+    const compose = output?.getContext('2d', { willReadFrequently: true });
+    if (!compose) throw new Error('Der Browser kann keine PNG-Abbildung erzeugen.');
+    output.width = width;
+    output.height = height;
+    const scale = Math.min(width / frame.width, height / frame.height);
+    const renderWidth = Math.max(1, Math.floor(frame.width * scale));
+    const renderHeight = Math.max(1, Math.floor(frame.height * scale));
+    const dpr = ownerDocument.defaultView?.devicePixelRatio || 1;
+    if (!Number.isFinite(dpr) || dpr <= 0 || dpr > 16) throw new Error('Die Bildschirmauflösung ist ungültig.');
+    const originalCss = sourceCanvas.style.cssText;
+    exportInProgress = true;
+    try {
+      viewer.setWidth(renderWidth / dpr);
+      viewer.setHeight(renderHeight / dpr);
+      viewer.setBackgroundColor(background);
+      labelScale = renderHeight / dpr / frame.height;
+      applyStyles();
+      viewer.setView(snapshot.camera);
+      viewer.render();
+      // The library flushes any pending pointer render before capturing pixels.
+      const capture = viewer.pngURI();
+      requireContext();
+      if (typeof capture !== 'string' || !capture.startsWith('data:image/png;base64,')
+        || Math.abs(sourceCanvas.width - renderWidth) > 1 || Math.abs(sourceCanvas.height - renderHeight) > 1) {
+        throw new Error('Die 3D-Ansicht konnte nicht in der angeforderten Auflösung ausgegeben werden.');
+      }
+      compose.fillStyle = background;
+      compose.fillRect(0, 0, width, height);
+      compose.drawImage(sourceCanvas, Math.floor((width - renderWidth) / 2), Math.floor((height - renderHeight) / 2),
+        renderWidth, renderHeight);
+      // Do not report a background-only or empty WebGL frame as a useful image.
+      const pixels = compose.getImageData(0, 0, width, height).data;
+      const rgb = [1, 3, 5].map((at) => parseInt(background.slice(at, at + 2), 16));
+      let visible = false;
+      for (let index = 0; index < pixels.length; index += 4) {
+        if (pixels[index + 3] > 0 && rgb.some((value, channel) => Math.abs(pixels[index + channel] - value) > 3)) {
+          visible = true;
+          break;
+        }
+      }
+      if (!visible) throw new Error('Der Bildausschnitt enthält keine sichtbare Struktur. Bitte die Ansicht zurücksetzen.');
+      const png = output.toDataURL('image/png');
+      if (!png.startsWith('data:image/png;base64,')) throw new Error('Der PNG-Export ist fehlgeschlagen.');
+      return png;
+    } finally {
+      labelScale = 1;
+      try {
+        if (!destroyed && !contextLost) {
+          viewer.setWidth(liveSize.width);
+          viewer.setHeight(liveSize.height);
+          viewer.setBackgroundColor(COLORS.background);
+          applyStyles();
+          viewer.setView(snapshot.camera);
+          viewer.render();
+        }
+      } finally {
+        sourceCanvas.style.cssText = originalCss;
+        exportInProgress = false;
+      }
+    }
   }
 
   function getDiagnostics() {
@@ -479,5 +644,8 @@ export function createMolecularViewer(element, { onAtomSelected, onError } = {})
     destroyed = true;
   }
 
-  return { setReference, renderState, resetView, rotate, zoom, resize, getDiagnostics, destroy };
+  return {
+    setReference, renderState, resetView, rotate, zoom, resize, getDiagnostics, destroy,
+    getViewSnapshot, restoreViewSnapshot, exportImage,
+  };
 }

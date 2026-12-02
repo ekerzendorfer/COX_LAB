@@ -2,20 +2,36 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
-## V0.2b – experimentelle Referenzansicht
+## V0.3 – Forschungsweg und Artikelabbildung
 
-**Prüfstand:** Im letzten Prüflauf bestanden 12 JavaScript-Tests und 17 Referenzdatentests. Oberfläche, Quellenprüfung und Datenbedienung wurden im Browser geprüft. Der Autor hat anschließend über GitHub Pages eine funktionierende 3D-Darstellung, Drehen und Zoomen, die Sichtbarkeit beider Untereinheiten sowie verständliche und umsetzbare Lernschritte bestätigt. Für die vollständige visuelle Abnahme sind die Messlinien beim A/B-Wechsel und das Rücksetzen beziehungsweise Beibehalten der Kamera noch nicht ausdrücklich bestätigt. Die Weiterentwicklung zu V0.3 kann auf diesem Stand aufbauen.
+**Autorenprüfung bestanden (02.12.2026):** Der Autor bestätigt „1-3 bestanden“ sowie sämtliche Bedienungsschritte und den vollständigen Forschungsablauf. Damit sind auch die neuen Export- und Importfunktionen auf einem WebGL-fähigen Gerät geprüft. Als nächste didaktische Ergänzung ist ein ausführlicheres SEK2-Forschungsskriptum beauftragt; eine Erprobung mit Lernenden liegt noch nicht vor.
 
-Die neue Oberfläche verwendet den geprüften **V0.2a-Datensatz von Maus-COX-2 mit S-Ibuprofen, PDB 4PH9**. Sie lädt ursprüngliche Atomkoordinaten, explizite Ligandenbindungen und geprüfte Restzuordnungen. Die Darstellung besteht aus drei Lernschritten:
+**Leitfrage:** Was zeigt die Lage von S-Ibuprofen in Maus-COX-2 – und welche Aussage über seine Wirkung braucht zusätzliche Experimente?
+
+Über **Forschungsprotokoll** führen die Stationen Vermuten, Beobachten, Erklären, Gegenprüfen und Schlussfolgern durch das Beispiel. Freitexte bleiben freiwillig; die Modellbedienung ist jederzeit zugänglich. Notizen werden im Browser gespeichert. Die Schaltfläche **Messwerte übernehmen** hält die aktuell gewählte Untereinheit ausdrücklich fest; A und B bleiben im Protokoll getrennt. **Protokoll als Markdown** sichert Notizen, gewählte Messwerte, Originalatom-IDs und Quellen.
+
+Über **Abbildung & Ansicht** lassen sich feste Ausgangsansichten wählen, eine PNG-Vorschau mit 2400 × 1800 Pixeln erzeugen und Bild, passende Legende sowie eine Ansichtsdatei herunterladen. Die JSON-Datei speichert Kamera, Auswahl, ursprünglichen Bildausschnitt und Referenzprüfsummen. Beim Import werden Messwerte und Legende wieder aus den geprüften Daten erzeugt.
+
+Ein direkt verwendbarer **Abbildungsentwurf mit 3600 × 2000 Pixeln und passendem SVG** liegt zusätzlich unter [docs/figures](docs/figures/COX_LAB_V03_4PH9_Artikel_Legende.md). Er zeigt beide Proteinuntereinheiten als Cα-Spuren und zwei ausgewählte Atomabstände. Ein dokumentiertes Plot-Skript erzeugt ihn aus den Originalkoordinaten; er ist eine orthogonale Projektion, kein Screenshot der App.
+
+Prüfungen und konkrete Grenzen stehen in [V0.3_ABNAHME.md](docs/V0.3_ABNAHME.md). Der Forschungsweg wurde im Browser einschließlich Notizen, Neuladen, A/B-Übernahme und tatsächlichem Markdown-Download geprüft. Die ergänzende Autorenprüfung bestätigt die interaktive PNG-Ausgabe und die Wiederherstellung gespeicherter Ansichten. Die separate Artikelabbildung wurde visuell geprüft und ist reproduzierbar.
+
+## Experimentelle Grundlage
+
+Die Oberfläche verwendet den geprüften **V0.2a-Datensatz von Maus-COX-2 mit S-Ibuprofen, PDB 4PH9**. Sie lädt ursprüngliche Atomkoordinaten, explizite Ligandenbindungen und geprüfte Restzuordnungen. Die freie Darstellung bietet drei Ansichten:
 
 1. **Orientieren:** Protein, S-Ibuprofen und Häm im Überblick erkennen.
 2. **Bindungstasche:** Die ursprüngliche Bindungslage mit benachbarten Proteinresten untersuchen.
 3. **Kontakte messen:** Drei ausdrücklich gewählte Atompaare vergleichen; die Messlinie und Beschriftungen folgen den tatsächlichen Originalatomen.
 
-Die Ansicht bietet einen Wechsel zwischen Untereinheit A/B, die zuschaltbare Partneruntereinheit, Wasser, Beschriftungen, Dreh- und Zoomschaltflächen sowie einen reproduzierbaren Kamera-Reset. Ein Informationsdialog erläutert Herkunft, Nummerierung und Aussagegrenzen. Prüfstand, Autorenrückmeldung und die zwei verbleibenden visuellen Detailprüfungen stehen in [V0.2b_ABNAHME.md](docs/V0.2b_ABNAHME.md).
+Die Ansicht bietet einen Wechsel zwischen Untereinheit A/B, die zuschaltbare Partneruntereinheit, Wasser, Beschriftungen, Dreh- und Zoomschaltflächen sowie einen reproduzierbaren Kamera-Reset. Ein Informationsdialog erläutert Herkunft, Nummerierung und Aussagegrenzen. Die vollständige Autorenfreigabe der Referenzansicht steht in [V0.2b_ABNAHME.md](docs/V0.2b_ABNAHME.md).
 
 | Einstieg | Zweck |
 |---|---|
+| [Forschungsweg V0.3](docs/V0.3_FORSCHUNGSWEG.md) | Arbeitsauftrag mit getrennten Hinweisen für die Lehrkraft |
+| [Artikelübergabe V0.3](docs/V0.3_ARTIKEL_UEBERGABE.md) | CX-01–CX-06, Kurzbefund, Dateien und Legende für den separaten Artikelchat |
+| [Prüfstand V0.3](docs/V0.3_ABNAHME.md) | Neue Funktionen, automatische Prüfungen und bestandene Autorenprüfung |
+| [Artikelabbildung PNG](docs/figures/COX_LAB_V03_4PH9_Artikel.png) · [SVG](docs/figures/COX_LAB_V03_4PH9_Artikel.svg) | Wissenschaftliche Koordinatendarstellung mit zwei Teilbildern |
 | [Abnahme V0.2b](docs/V0.2b_ABNAHME.md) | Implementierter Umfang, Prüfungen und kurze Anleitung zur Durchsicht |
 | [Messpunkte V0.2b](docs/V0.2b_MESSPUNKTE.md) | Exakte Atome, Abstände, Rundung und Anzeigeauswahl |
 | [4PH9-Datenkarte](data/4ph9/0.2a/README.md) | Experimentelle Referenz und ihre Grenzen |
@@ -56,7 +72,19 @@ npm run build
 
 Die Datentests verwenden Original-mmCIF, FASTAs, CCD-Dateien und den ursprünglichen wwPDB-Bericht als Vergleichsquellen. Ein vollständiger V0.2a-Neubau reproduziert alle sechs generierten Datendateien bytegenau. Die Oberfläche prüft Dateigrößen und bei verfügbarem Web-Crypto die SHA-256-Werte der vier geladenen Datendateien gegen das Manifest.
 
-Die [V0.2a-Quelldaten](data/4ph9/0.2a/manifest.json) bleiben unverändert. Die Statusfelder in diesem Datenmanifest beschreiben die damalige Datenversion; der Fortschritt der neuen Oberfläche wird getrennt in der V0.2b-Abnahmedokumentation geführt.
+Die [V0.2a-Quelldaten](data/4ph9/0.2a/manifest.json) bleiben unverändert. Die Statusfelder in diesem Datenmanifest beschreiben die damalige Datenversion; der Fortschritt der Oberfläche steht getrennt in den Abnahmeprotokollen von V0.2b und V0.3.
+
+### Artikelabbildung reproduzieren
+
+Die Browser-App benötigt diese Python-Bibliotheken nicht. Für den separat erzeugten Artikelentwurf:
+
+~~~bash
+python3 -m pip install -r requirements-figure.txt
+python3 scripts/build_article_figure.py
+python3 scripts/build_article_figure.py --check
+~~~
+
+Der zweite Lauf prüft in derselben Umgebung die byte-identische Reproduktion von PNG, SVG, Darstellungsprotokoll und Legende. Die konkrete wissenschaftliche Auswahl und Projektionsmatrizen stehen in der zugehörigen JSON-Datei.
 
 ## Quellen
 

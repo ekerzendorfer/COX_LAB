@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
-import { createMolecularViewer, proteinPdb, makeLigandSpecs } from '../web/viewer.mjs';
+import { createMolecularViewer, proteinPdb, makeLigandSpecs, validateViewSnapshot } from '../web/viewer.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -147,12 +147,36 @@ test('the pinned real GLModel retains the four CCD graphs, original coordinates 
   }
 });
 
-function harness({ failConstruction = false, existingCanvas = false } = {}) {
-  const canvases = [], errors = [], clicks = [], grids = [];
+function harness({ failConstruction = false, existingCanvas = false, dpr = 1,
+  width = 800, height = 600, failCapture = false, emptyCapture = false, nullContext = false } = {}) {
+  const canvases = [], errors = [], clicks = [], grids = [], captures = [], compositions = [];
+  const pngStub = 'data:image/png;base64,STUB_NOT_A_RENDERED_PNG';
+  // PNG composition is deliberately a narrow call-recording stub. It tests
+  // restoration and empty-frame error handling, not image pixels or legibility.
+  const ownerDocument = {
+    defaultView: { devicePixelRatio: dpr },
+    createElement(tag) {
+      assert.equal(tag, 'canvas');
+      const output = { width: 0, height: 0, toDataURL: () => pngStub };
+      const context = {
+        fillStyle: '',
+        fillRect(...args) { this.fill = args; },
+        drawImage(...args) { this.draw = args; },
+        getImageData() {
+          const rgb = [1, 3, 5].map((at) => parseInt(this.fillStyle.slice(at, at + 2), 16));
+          return { data: new Uint8ClampedArray([...(emptyCapture ? rgb : [255, 0, 0]), 255]) };
+        },
+      };
+      output.getContext = (kind) => { assert.equal(kind, '2d'); return context; };
+      compositions.push({ output, context });
+      return output;
+    },
+  };
   const makeCanvas = () => {
     const listeners = new Map();
     const canvas = {
-      listeners, removed: false,
+      listeners, removed: false, width: Math.floor(width * dpr), height: Math.floor(height * dpr),
+      style: { cssText: `width: ${width}px; height: ${height}px;` }, ownerDocument,
       addEventListener: (name, handler) => listeners.set(name, handler),
       removeEventListener: (name, handler) => { if (listeners.get(name) === handler) listeners.delete(name); },
       remove: () => { canvas.removed = true; canvases.splice(canvases.indexOf(canvas), 1); },
@@ -161,12 +185,13 @@ function harness({ failConstruction = false, existingCanvas = false } = {}) {
   };
   if (existingCanvas) canvases.push(makeCanvas());
   const element = {
+    offsetWidth: width, offsetHeight: height, ownerDocument,
     querySelectorAll: (selector) => { assert.equal(selector, 'canvas'); return [...canvases]; },
     querySelector: (selector) => { assert.equal(selector, 'canvas'); return canvases[0] || null; },
   };
   const scene = {
     models: [], shapes: [], labels: [], renderCalls: 0, resizeCalls: 0, destroyCalls: 0,
-    zoomToCalls: 0, view: [0, 0, 0, 1, 0, 0, 0, 1],
+    zoomToCalls: 0, view: [0, 0, 0, 1, 0, 0, 0, 1], width, height, background: '#101b2a',
     addModel() { const model = new realMol.GLModel(this.models.length); this.models.push(model); return model; },
     removeAllModels() { this.models = []; },
     selectedAtoms(selection) { return this.models.flatMap((model) => Array.from(model.selectedAtoms(selection))); },
@@ -186,9 +211,30 @@ function harness({ failConstruction = false, existingCanvas = false } = {}) {
       this.view = ['x', 'y', 'z'].map((axis) => atoms.reduce((sum, atom) => sum + atom[axis], 0) / atoms.length)
         .concat([atoms.length, 0, 0, 0, 1]);
     },
-    rotate(degrees, axis) { this.view[axis === 'x' ? 4 : 5] += degrees; },
+    rotate(degrees, axis) {
+      this.view[axis === 'x' ? 4 : 5] += degrees / 180;
+      const norm = Math.hypot(...this.view.slice(4));
+      this.view = this.view.slice(0, 4).concat(this.view.slice(4).map((number) => number / norm));
+    },
     zoom(factor) { this.view[3] *= factor; }, setSlab(near, far) { this.slab = [near, far]; },
-    render() { this.renderCalls += 1; return this; }, resize() { this.resizeCalls += 1; return this; },
+    updateCanvas() {
+      const canvas = this.getCanvas();
+      canvas.width = Math.floor(this.width * dpr); canvas.height = Math.floor(this.height * dpr);
+      canvas.style.cssText = `width: ${this.width}px; height: ${this.height}px;`;
+    },
+    setWidth(value) { this.width = value; this.updateCanvas(); return this; },
+    setHeight(value) { this.height = value; this.updateCanvas(); return this; },
+    setBackgroundColor(value) { this.background = value; return this; },
+    getCanvas() { return canvases.at(-1); },
+    getRenderer() { return { getContext: () => nullContext ? null : { isContextLost: () => false } }; },
+    pngURI() {
+      captures.push({ width: this.getCanvas().width, height: this.getCanvas().height,
+        camera: this.getView(), labels: structuredClone(this.labels), background: this.background });
+      if (failCapture) throw new Error('Test: PNG capture failed');
+      return pngStub;
+    },
+    render() { this.renderCalls += 1; return this; },
+    resize() { this.resizeCalls += 1; this.width = element.offsetWidth; this.height = element.offsetHeight; this.updateCanvas(); return this; },
     destroy() { this.destroyCalls += 1; },
   };
   const previous = globalThis.$3Dmol;
@@ -212,7 +258,7 @@ function harness({ failConstruction = false, existingCanvas = false } = {}) {
     return { error, scene, canvases, grids };
   }
   globalThis.$3Dmol = previous;
-  return { adapter, scene, canvases, grids, errors, clicks };
+  return { adapter, scene, canvases, grids, errors, clicks, element, captures, compositions, pngStub };
 }
 
 test('adapter passes exact A/B measurement endpoints to the viewer and preserves camera on layer changes', () => {
@@ -288,4 +334,107 @@ test('context loss, failed construction and repeated teardown do not retain an a
   assert.equal(scene.destroyCalls, 1);
   assert.equal(canvases[0].listeners.size, 0);
   assert.equal(adapter.getDiagnostics().destroyed, true);
+});
+
+test('camera snapshots reject malformed values before any selection or camera mutation', () => {
+  const { adapter, scene } = harness();
+  adapter.setReference(reference);
+  adapter.renderState({ chain: 'B', view: 'contacts', contactId: 'tyr355', showWater: true });
+  adapter.rotate('right');
+  const original = adapter.getViewSnapshot();
+  assert.deepEqual(original.viewport, { width: 800, height: 600 });
+  const validated = validateViewSnapshot(original);
+  assert.deepEqual(validated, original);
+  assert.notStrictEqual(validated.camera, original.camera);
+  assert.notStrictEqual(validated.state, original.state);
+  assert.notStrictEqual(validated.viewport, original.viewport);
+  const bad = [
+    null, {}, { ...original, extra: true },
+    { ...original, camera: original.camera.slice(0, 7) },
+    { ...original, camera: [NaN, ...original.camera.slice(1)] },
+    { ...original, camera: ['0', ...original.camera.slice(1)] },
+    { ...original, camera: [1e100, ...original.camera.slice(1)] },
+    { ...original, camera: original.camera.slice(0, 4).concat([0, 0, 0, 0]) },
+    { ...original, state: { ...original.state, chain: 'C' } },
+    { ...original, state: { ...original.state, contactId: 'unknown' } },
+    { ...original, state: { ...original.state, showWater: 'false' } },
+    { ...original, state: { ...original.state, unrelated: true } },
+    { ...original, viewport: { width: 0, height: 600 } },
+    { ...original, viewport: { width: 800, height: Infinity } },
+  ];
+  const renders = scene.renderCalls;
+  for (const candidate of bad) {
+    assert.throws(() => adapter.restoreViewSnapshot(candidate));
+    assert.deepEqual(adapter.getViewSnapshot(), original);
+    assert.equal(scene.renderCalls, renders);
+  }
+  adapter.renderState({ chain: 'A', view: 'overview' });
+  assert.deepEqual(adapter.restoreViewSnapshot(original), original);
+  assert.equal(adapter.getDiagnostics().activeMeasurement.atomBId, '4ph9:1:9284');
+  assert.equal(adapter.getDiagnostics().maxCoordinateDeltaAngstrom, 0);
+  adapter.destroy();
+});
+
+test('PNG export uses the saved crop across screen sizes and restores camera, labels, size and CSS', () => {
+  const { adapter, scene, element, captures, compositions, canvases, pngStub } = harness({ dpr: 2 });
+  adapter.setReference(reference);
+  adapter.renderState({ chain: 'A', view: 'contacts', contactId: 'arg120' });
+  adapter.rotate('left');
+  const saved = adapter.getViewSnapshot();
+  element.offsetWidth = 1200; element.offsetHeight = 500;
+  adapter.resize();
+  adapter.restoreViewSnapshot(saved);
+  const camera = scene.getView(), css = canvases[0].style.cssText;
+  const sourceLabels = structuredClone(scene.labels);
+  const coordinateFingerprint = scene.selectedAtoms({}).map((atom) => [atom.properties.coxAtomId, atom.x, atom.y, atom.z]);
+  assert.deepEqual(adapter.getViewSnapshot().viewport, saved.viewport);
+  assert.equal(adapter.exportImage({ width: 2400, height: 1800 }), pngStub);
+  assert.deepEqual(captures.at(-1).camera, camera);
+  assert.deepEqual([captures.at(-1).width, captures.at(-1).height], [2400, 1800]);
+  assert.equal(captures.at(-1).labels[0].style.fontSize, sourceLabels[0].style.fontSize * 1.5);
+  assert.deepEqual(compositions.at(-1).context.draw.slice(1), [0, 0, 2400, 1800]);
+  assert.deepEqual([scene.width, scene.height, canvases[0].width, canvases[0].height], [1200, 500, 2400, 1000]);
+  assert.deepEqual(scene.getView(), camera);
+  assert.deepEqual(scene.labels, sourceLabels);
+  assert.equal(canvases[0].style.cssText, css);
+  assert.equal(scene.background, '#101b2a');
+  assert.deepEqual(scene.selectedAtoms({}).map((atom) => [atom.properties.coxAtomId, atom.x, atom.y, atom.z]), coordinateFingerprint);
+  adapter.exportImage({ width: 2400, height: 1800, sourceViewport: { width: 1200, height: 500 } });
+  assert.deepEqual([captures.at(-1).width, captures.at(-1).height], [2400, 1000]);
+  assert.deepEqual(compositions.at(-1).context.draw.slice(1), [0, 400, 2400, 1000]);
+  assert.deepEqual(adapter.getViewSnapshot(), saved);
+  // A pointer camera change not routed through adapter.rotate must also retire
+  // the saved viewport, so subsequent exports match the newly observed view.
+  scene.rotate(15, 'y');
+  assert.deepEqual(adapter.getViewSnapshot().viewport, { width: 1200, height: 500 });
+  adapter.destroy();
+});
+
+test('failed or empty PNG captures restore the view, while absent contexts and invalid sizes fail early', () => {
+  for (const option of [{ failCapture: true }, { emptyCapture: true }, { nullContext: true }]) {
+    const { adapter, scene, canvases, captures } = harness(option);
+    adapter.setReference(reference);
+    adapter.renderState({ chain: 'B', view: 'pocket' });
+    adapter.zoom(1.1);
+    const before = adapter.getViewSnapshot(), css = canvases[0].style.cssText;
+    const labels = structuredClone(scene.labels);
+    assert.throws(() => adapter.exportImage({ width: 2400, height: 1800 }),
+      /PNG capture failed|keine sichtbare Struktur|WebGL/);
+    assert.deepEqual(adapter.getViewSnapshot(), before);
+    assert.deepEqual(scene.labels, labels);
+    assert.equal(canvases[0].style.cssText, css);
+    assert.deepEqual([scene.width, scene.height, canvases[0].width, canvases[0].height], [800, 600, 800, 600]);
+    assert.equal(scene.background, '#101b2a');
+    if (option.nullContext) assert.equal(captures.length, 0);
+    adapter.destroy();
+  }
+  const { adapter, captures } = harness();
+  adapter.setReference(reference);
+  adapter.renderState({ chain: 'A', view: 'overview' });
+  for (const options of [{ width: 0 }, { height: 5000 }, { width: 2400.5 },
+    { background: 'red' }, { sourceViewport: { width: 0, height: 600 } }]) {
+    assert.throws(() => adapter.exportImage(options));
+  }
+  assert.equal(captures.length, 0);
+  adapter.destroy();
 });

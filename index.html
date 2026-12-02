@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <meta name="description" content="Maus-COX-2 und S-Ibuprofen in einer experimentellen Proteinstruktur untersuchen. COX-LAB V0.2b mit geprüften Restzuordnungen und Atomabständen.">
+  <meta name="description" content="Maus-COX-2 und S-Ibuprofen in einer experimentellen Proteinstruktur untersuchen. COX-LAB V0.3 mit Forschungsprotokoll, geprüften Atomabständen und Abbildungsexport.">
   <title>COX-LAB · Die Bindungstasche untersuchen</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="stylesheet" href="./web/styles.css">
@@ -25,7 +25,7 @@
         <span class="brand-name">COX<span>-LAB</span></span>
       </a>
       <div class="header-context">
-        <span class="version-badge">V0.2b</span>
+        <span class="version-badge">V0.3</span>
         <span class="header-subtitle">Experimentelle Referenz</span>
       </div>
       <button class="button button-secondary info-button" id="info-open" type="button" aria-haspopup="dialog">
@@ -43,6 +43,17 @@
         <p class="provenance">Maus-COX-2 <span aria-hidden="true">·</span> S-Ibuprofen <span aria-hidden="true">·</span> PDB 4PH9</p>
       </div>
       <p class="reference-tag"><span class="reference-symbol" aria-hidden="true">◇</span> Röntgenstruktur · 1,81 Å</p>
+    </section>
+
+    <section class="workbench-actions" aria-label="Forschung und Abbildung">
+      <div class="workbench-question">
+        <p class="eyebrow">Beobachten und weiterdenken</p>
+        <p>Was zeigt eine Bindungslage – und was bleibt offen?</p>
+      </div>
+      <div class="workbench-buttons">
+        <button id="research-open" class="button button-primary" type="button" aria-expanded="false" aria-controls="research-panel">Forschungsprotokoll</button>
+        <button id="figure-open" class="button button-secondary" type="button" aria-haspopup="dialog" data-needs-data disabled>Abbildung &amp; Ansicht</button>
+      </div>
     </section>
 
     <nav class="learning-path" aria-label="Schritte im Labor">
@@ -157,6 +168,50 @@
       </aside>
     </div>
 
+    <section id="research-panel" class="research-panel" aria-labelledby="research-heading" hidden>
+      <div class="research-header">
+        <div>
+          <p class="eyebrow">Deine Gedanken festhalten</p>
+          <h2 id="research-heading" tabindex="-1">Forschungsprotokoll</h2>
+          <p>Von der eigenen Vermutung zu einer begründeten Aussage. Du kannst frei zwischen den Stationen und der Modellansicht wechseln.</p>
+        </div>
+        <button id="research-close" class="button button-secondary" type="button">Zuklappen</button>
+      </div>
+      <div class="research-workspace">
+        <div class="research-navigation">
+          <nav id="research-steps" aria-label="Stationen des Forschungswegs"></nav>
+          <p id="research-progress" class="research-progress" role="status" aria-live="polite">Fünf Stationen für deine Untersuchung.</p>
+        </div>
+        <div class="research-station">
+          <h3 id="research-title">Vermuten</h3>
+          <p id="research-prompt">Welche Eigenschaften könnten dafür wichtig sein, dass Ibuprofen in einer Bindungstasche liegt?</p>
+          <div class="research-station-actions">
+            <button id="research-show-view" class="button button-secondary" type="button" data-needs-data disabled>Passende Modellansicht zeigen</button>
+            <button id="research-capture" class="button button-secondary" type="button" data-needs-data disabled>Messwerte übernehmen</button>
+          </div>
+          <div id="research-evidence" class="research-evidence" hidden></div>
+          <label id="research-note-label" class="field-label" for="research-note">Deine Notiz zu dieser Station</label>
+          <textarea id="research-note" rows="6" maxlength="10000" aria-describedby="research-note-hint research-storage-status" placeholder="Halte deine eigene Vermutung fest."></textarea>
+          <p id="research-note-hint" class="field-hint">Stichworte genügen. Deine Einträge werden nicht automatisch bewertet.</p>
+          <div class="research-pagination" aria-label="Station wechseln">
+            <button id="research-prev" class="button button-secondary" type="button">Vorige Station</button>
+            <button id="research-next" class="button button-primary" type="button">Nächste Station</button>
+          </div>
+        </div>
+      </div>
+      <div id="research-measurements" class="research-measurements" aria-live="polite"></div>
+      <div class="research-savebar">
+        <div class="research-storage">
+          <p id="research-storage-status" role="status" aria-live="polite">Notizen werden auf diesem Gerät im Browser gespeichert.</p>
+          <p>Für eine dauerhafte Sicherung kannst du dein Protokoll als Markdown-Datei herunterladen.</p>
+        </div>
+        <div class="research-save-actions">
+          <button id="research-download" class="button button-primary" type="button">Protokoll als Markdown</button>
+          <button id="research-clear" class="button button-quiet" type="button">Notizen leeren</button>
+        </div>
+      </div>
+    </section>
+
     <section id="data-fallback" class="fallback-card" aria-labelledby="fallback-heading" hidden>
       <h2 id="fallback-heading">Die Referenz als Datenansicht</h2>
       <p>Die geprüften Atomabstände bleiben hier lesbar, auch wenn dein Browser das 3D-Modell nicht darstellen kann.</p>
@@ -170,7 +225,11 @@
 
     <footer class="app-footer">
       <p id="status-message" role="status" aria-live="polite">Referenz wird vorbereitet.</p>
-      <span>COX-LAB · V0.2b</span>
+      <nav class="footer-links" aria-label="Begleitmaterial">
+        <a href="./docs/V0.3_FORSCHUNGSWEG.md" target="_blank" rel="noopener">Forschungsweg</a>
+        <a href="./docs/V0.3_ARTIKEL_UEBERGABE.md" target="_blank" rel="noopener">Artikelübergabe</a>
+      </nav>
+      <span>COX-LAB · V0.3</span>
     </footer>
   </main>
 
@@ -202,7 +261,7 @@
       </section>
       <section aria-labelledby="limits-heading">
         <h3 id="limits-heading">Was lässt sich daraus ableiten?</h3>
-        <p>Wir können die räumliche Lage und Abstände zwischen Atomen untersuchen. Ob und wie stark ein Stoff ein Enzym hemmt, benötigt zusätzliche experimentelle oder rechnerische Evidenz.</p>
+        <p>Wir können die räumliche Lage und Abstände zwischen Atomen untersuchen. Ob und wie stark ein Stoff ein Enzym hemmt, muss mit passenden Aktivitätsmessungen untersucht werden. Modellrechnungen können dazu Hypothesen liefern.</p>
         <p>Abstände sind auf zwei Dezimalstellen gerundet. Das ist eine Anzeigekonvention und keine Angabe einer experimentellen Genauigkeit von 0,01 Å. 1 Å entspricht 0,1 nm.</p>
         <p>Für diese Referenz liegen keine KI-Konfidenz- oder Affinitätswerte vor. Experimentelle B-Faktoren sind keine KI-Konfidenz. Die chemische Wörterbuchform legt den Protonierungszustand im Experiment nicht fest.</p>
       </section>
@@ -211,6 +270,62 @@
         <div id="validation-summary"><p>Originalkoordinaten, Molekülidentität und Restzuordnungen werden aus dem versionierten Referenzdatensatz geladen.</p></div>
         <p>Quellenseitige Geometrieauffälligkeiten bleiben dokumentiert. Eine bestandene Datenprüfung bedeutet, dass die Quelle konsistent wiedergegeben wird.</p>
         <a href="./docs/DATENFORMAT_V0.2a.md" target="_blank" rel="noopener">Datenformat und Prüfverfahren</a>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="figure-dialog" class="figure-dialog" aria-labelledby="figure-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow">Ergebnisse teilen</p><h2 id="figure-title">Abbildung &amp; Ansicht</h2></div>
+      <button id="figure-close" class="button button-secondary" type="button" aria-label="Abbildung und Ansicht schließen">Schließen</button>
+    </div>
+    <div class="dialog-content">
+      <section aria-labelledby="figure-preset-heading">
+        <h3 id="figure-preset-heading">Einen Ausschnitt wählen</h3>
+        <p>Nutze deine aktuelle Ansicht oder wähle einen Ausgangsblick. Die Vorlagen verwenden feste Kameraeinstellungen und die ursprünglichen Strukturdaten.</p>
+        <div class="figure-presets" role="group" aria-labelledby="figure-preset-heading">
+          <button id="figure-preset-pocket" class="button button-secondary" type="button" data-needs-data disabled>Bindungstasche A</button>
+          <button id="figure-preset-contact" class="button button-secondary" type="button" data-needs-data disabled>Kontakt Arg120 · A</button>
+          <button id="figure-preset-overview" class="button button-secondary" type="button" data-needs-data disabled>Proteinübersicht A/B</button>
+        </div>
+        <p id="figure-summary" class="figure-summary">Die aktuelle Auswahl wird beim Öffnen übernommen.</p>
+      </section>
+      <section aria-labelledby="figure-prepared-heading">
+        <h3 id="figure-prepared-heading">Vorbereitete Artikelabbildung</h3>
+        <p>Proteinübersicht und zwei ausgewählte Atomabstände als koordinatenbasierte Projektion aus derselben Referenz. Diese Abbildung wurde mit einem dokumentierten Plot-Skript erzeugt.</p>
+        <div class="figure-file-actions">
+          <a class="button button-secondary" href="./docs/figures/COX_LAB_V03_4PH9_Artikel.png" download>Artikelabbildung als PNG</a>
+          <a class="button button-secondary" href="./docs/figures/COX_LAB_V03_4PH9_Artikel.svg" download>Artikelabbildung als SVG</a>
+          <a class="button button-secondary" href="./docs/figures/COX_LAB_V03_4PH9_Artikel_Legende.md" download>Legende zur Artikelabbildung</a>
+        </div>
+      </section>
+      <section aria-labelledby="figure-preview-heading">
+        <div class="figure-section-heading">
+          <h3 id="figure-preview-heading">Abbildung prüfen</h3>
+          <span id="figure-export-size" class="export-size">2400 × 1800 Pixel</span>
+        </div>
+        <p>Die Vorschau wird aus der tatsächlichen 3D-Ansicht erzeugt. Prüfe darin den Bildausschnitt und die Lesbarkeit der Beschriftungen.</p>
+        <button id="figure-generate" class="button button-primary" type="button" data-needs-data disabled>Vorschau erstellen</button>
+        <div class="figure-preview-frame">
+          <img id="figure-preview" alt="Exportvorschau der ausgewählten experimentellen COX-2-Struktur mit S-Ibuprofen." hidden>
+        </div>
+        <p id="figure-status" class="figure-status" role="status" aria-live="polite">Noch keine Vorschau erstellt.</p>
+        <button id="figure-download-png" class="button button-primary" type="button" disabled>PNG herunterladen</button>
+      </section>
+      <section aria-labelledby="figure-caption-heading">
+        <h3 id="figure-caption-heading">Legende und Quellen mitnehmen</h3>
+        <label class="field-label" for="figure-caption">Bildlegende zur gewählten Ansicht</label>
+        <textarea id="figure-caption" rows="7" readonly aria-describedby="figure-caption-hint" placeholder="Die Legende erscheint, sobald die Ansicht bereit ist."></textarea>
+        <p id="figure-caption-hint" class="field-hint">Die Legende nennt Strukturquelle, App-Stand und die Grenzen der dargestellten Aussage. Sie gehört zur Abbildung.</p>
+        <div class="figure-file-actions">
+          <button id="figure-download-caption" class="button button-secondary" type="button" data-needs-data disabled>Legende als Text</button>
+          <button id="figure-download-view" class="button button-secondary" type="button" data-needs-data disabled>Ansicht als JSON</button>
+        </div>
+        <div class="figure-import">
+          <label class="field-label" for="figure-import">Gespeicherte Ansicht laden</label>
+          <input id="figure-import" type="file" accept=".json,application/json" data-needs-data disabled aria-describedby="figure-import-hint">
+          <p id="figure-import-hint" class="field-hint">Eine COX-LAB-Ansichtsdatei stellt die gespeicherte Auswahl und Kamera wieder her.</p>
+        </div>
       </section>
     </div>
   </dialog>

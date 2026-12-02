@@ -2,7 +2,7 @@
 
 ## 3Dmol.js 3.0.0
 
-Die Referenzansicht V0.2b verwendet **3Dmol.js 3.0.0**, lokal im Repository gespeichert. Die Anwendung benötigt beim Laden keine externe Script-CDN-Verbindung. Die Bibliothek wurde unverändert aus dem veröffentlichten npm-Paket übernommen.
+Die Referenzansicht seit V0.2b verwendet **3Dmol.js 3.0.0**, lokal im Repository gespeichert. V0.3 verwendet dieselbe unveränderte Bibliothek. Die Anwendung benötigt beim Laden keine externe Script-CDN-Verbindung. Die Bibliothek wurde unverändert aus dem veröffentlichten npm-Paket übernommen.
 
 | Angabe | Wert |
 |---|---|
@@ -40,3 +40,15 @@ Alle gespeicherten V0.2a-Datensätze bleiben erhalten. Die Einführungsansicht l
 Die Anwendung verwendet die offiziell dokumentierte API `createViewerGrid` mit genau einer Zeile und einer Spalte. Dadurch verwendet 3Dmol.js 3.0.0 einen regulären sichtbaren Canvas und den vorgesehenen Versuch von WebGL2, anschließend `experimental-webgl` bzw. WebGL1. Der normale Einzelviewer verwendet bei vorhandenem `OffscreenCanvas` dagegen einen Offscreen-WebGL2-Pfad ohne diesen Fallback. Bei der ersten Browserprüfung lieferte gerade dieser Offscreen-Pfad keinen Kontext. Der Wechsel auf den unterstützten 1×1-Viewer ist eine Bibliothekskonfiguration; Browser- oder GPU-Einstellungen und globale Browserfunktionen werden nicht verändert. Die zurückgegebene Ansicht bleibt ein normaler `GLViewer`; `resize()` passt sie an den Container an, und `destroy()` entfernt beim einzigen Grid-Viewer den zugehörigen Canvas sowie seine Listener und Grafikressourcen. Falls die Erstellung scheitert, entfernt der Adapter den neu angefügten Canvas.
 
 Die interaktive Darstellung benötigt WebGL. Bei fehlendem WebGL oder einem verlorenen Grafik-Kontext zeigt die Anwendung eine verständliche Meldung; Herkunft und numerische Messwerte bleiben in der tabellarischen Ansicht zugänglich. Die 3D-Diagnose ist eine lokale Schnittstelle der Anwendung und sendet keine Daten an externe Dienste.
+
+## V0.3: Ansichtsdateien und PNG-Export
+
+Der Adapter erfasst Auswahl, acht Kamerawerte und die Abmessungen des Ausgangsfensters. Ansichtsdateien enthalten zusätzlich Version, Datenbestand und SHA-256 der Struktur-, Nummerierungs- und Topologiedateien. Importierte Beschriftungstexte oder Messwerte werden nicht als wissenschaftliche Quelle verwendet; die Anwendung erzeugt sie erneut aus ihrem geprüften Referenzbestand.
+
+Der PNG-Export vergrößert vorübergehend den tatsächlichen Render-Canvas über die öffentlichen 3Dmol-Methoden setWidth/setHeight, skaliert Beschriftungen entsprechend und übernimmt die echten Pixel. Ein 2D-Canvas setzt bei abweichendem Seitenverhältnis Ränder hinzu. Der gespeicherte Bildausschnitt bleibt vollständig erhalten. Der Export verändert weder Quellkoordinaten noch den globalen Gerätepixelfaktor; Größe, Kamera und Darstellungsstil werden auch im Fehlerfall wiederhergestellt.
+
+Eine geladene Ansichtsdatei bewahrt den ursprünglichen Fensterausschnitt für den erneuten Export. Bei anderem Bildschirmformat kann die unmittelbare Bildschirmansicht zusätzliche Bereiche zeigen; die PNG-Ausgabe verwendet den gespeicherten Ausschnitt. Daten, Auswahl und Kamera sind reproduzierbar. Bitidentische Rasterbilder über unterschiedliche Browser, Schriften und GPUs hinweg werden nicht zugesichert.
+
+Primärdokumentation: [pngURI](https://3dmol.csb.pitt.edu/doc/glviewer/index.html#pnguri), [getView](https://3dmol.csb.pitt.edu/doc/glviewer/index.html#getview), [setWidth](https://3dmol.csb.pitt.edu/doc/glviewer/index.html#setwidth). Der Einsatz wurde mit dem oben fixierten Bibliotheksstand abgeglichen.
+
+Das separat erzeugte Artikel-PNG/SVG benutzt Python/Matplotlib für eine dokumentierte orthogonale Projektion der Originalkoordinaten. Es ist kein Screenshot des WebGL-Viewers. Sein Darstellungsprotokoll steht direkt bei den [Abbildungsdateien](figures/COX_LAB_V03_4PH9_Artikel.json).
