@@ -1,11 +1,12 @@
 import { ARTICLE_QUESTION, RESEARCH_STEPS, EVIDENCE } from './research-content.mjs';
 import {
-  STORAGE_KEY, FIGURE_SIZE, emptyNotebook, parseNotebook, captureChain, measurementRows,
+  APP_VERSION, STORAGE_KEY, FIGURE_SIZE, emptyNotebook, parseNotebook, captureChain, measurementRows,
   notebookMarkdown, makeViewFile, parseViewFile,
 } from './workspace.mjs';
 import { formatDistance } from './reference.mjs';
 
 const $ = (id) => document.getElementById(id);
+const FILE_VERSION = APP_VERSION.replaceAll('.', '');
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[character]));
@@ -98,6 +99,8 @@ export function createWorkspace({ getReference, getState, getViewer, transition,
       + (entry.id === step.id ? ' aria-current="step"' : '') + '>' + escape(entry.title) + '</button>').join('');
     $('research-title').textContent = step.title;
     $('research-prompt').textContent = step.prompt;
+    $('research-guide-station').href = './docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.html#station-' + (index + 1);
+    $('research-guide-station').setAttribute('aria-label', 'Hilfen zu ' + step.title + ' im Skriptum öffnen (neuer Tab)');
     $('research-note-label').textContent = 'Deine Notiz: ' + step.title;
     $('research-note').value = notebook.notes[step.id];
     $('research-note').placeholder = step.placeholder;
@@ -186,7 +189,7 @@ export function createWorkspace({ getReference, getState, getViewer, transition,
 
   function figureFilename(extension, record = currentViewFile()) {
     const state = record.snapshot.state;
-    return 'COX_LAB_V03_4PH9_' + state.chain + '_' + state.view
+    return 'COX_LAB_V' + FILE_VERSION + '_4PH9_' + state.chain + '_' + state.view
       + (state.view === 'contacts' ? '_' + state.contactId : '') + '.' + extension;
   }
 
@@ -221,7 +224,7 @@ export function createWorkspace({ getReference, getState, getViewer, transition,
     announce('Die drei Messwerte von Untereinheit ' + chain + ' wurden ins Forschungsprotokoll übernommen.');
   });
   $('research-download').addEventListener('click', () => {
-    download(notebookMarkdown(notebook, getReference()), 'COX_LAB_V03_Forschungsprotokoll.md', 'text/markdown;charset=utf-8');
+    download(notebookMarkdown(notebook, getReference()), 'COX_LAB_V' + FILE_VERSION + '_Forschungsprotokoll.md', 'text/markdown;charset=utf-8');
     $('research-storage-status').textContent = 'Das Protokoll wurde zum Herunterladen bereitgestellt. Die Notizen bleiben im Browser erhalten.';
   });
   $('research-clear').addEventListener('click', () => {

@@ -2,6 +2,14 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
+## V0.4a – Lernbegleitung und Vorbereitung des KI-Piloten
+
+**Neuer Entwicklungsstand zur Autorenprüfung.** Das SEK2-Forschungsskriptum erklärt die fachlichen Voraussetzungen des Referenzwegs und begleitet jede der fünf Forschungsstationen. Es liegt als [Markdown](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.md), [PDF](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.pdf) und [HTML-Lesefassung](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.html) vor. In der App führen ein allgemeiner Einstieg und ein Link je Forschungsstation zum passenden Abschnitt. Untereinheit A ist der Pflichtweg; B und Bildexport sind Wahlvertiefungen. Eigene Vermutungen und Ergebnisse werden nicht durch ausgefüllte Lösungen vorweggenommen.
+
+Die experimentelle Referenz bleibt der Untersuchungsgegenstand. Vorhandene V0.3-Notizen bleiben bei derselben Website-Adresse und demselben Browserprofil erhalten; V0.3-Ansichtsdateien können weiter eingelesen werden. Neue Exporte nennen V0.4a. Der Inhalt und die Atomkoordinaten des geprüften Referenzbestands bleiben unverändert.
+
+Parallel bereitet V0.4a genau einen dokumentierten Boltz-2-Piloten vor: geprüftes 4PH9-Proteinkonstrukt, explizite S-Ibuprofen-Eingabe, Häm, Laufplan, Restzuordnung und Provenienzvorlage. **Es wurde noch kein neuer Boltz-Lauf ausgeführt und keine neue KI-Pose in die Schüler-App aufgenommen.** GPU-Umgebung, tatsächlich verwendetes MSA, Checkpoint und Originalausgaben sind vor dem späteren Vergleich nachzuweisen. Das [Pilotprotokoll](docs/V0.4a_KI_PILOT.md) erläutert Eingaben, Prüfungen und Modellannahmen; das [Abnahmeprotokoll](docs/V0.4a_ABNAHME.md) trennt diese Vorbereitung von der Lernbegleitung.
+
 ## V0.3 – Forschungsweg und Artikelabbildung
 
 **Autorenprüfung bestanden (02.12.2026):** Der Autor bestätigt „1-3 bestanden“ sowie sämtliche Bedienungsschritte und den vollständigen Forschungsablauf. Damit sind auch die neuen Export- und Importfunktionen auf einem WebGL-fähigen Gerät geprüft. Als nächste didaktische Ergänzung ist ein ausführlicheres SEK2-Forschungsskriptum beauftragt; eine Erprobung mit Lernenden liegt noch nicht vor.
@@ -40,6 +48,10 @@ Die Ansicht bietet einen Wechsel zwischen Untereinheit A/B, die zuschaltbare Par
 | [Entwicklungsplan](docs/ENTWICKLUNGSPLAN.md) | Weitere Etappen bis zum Artikelpfad und späteren KI-Vergleich |
 
 Die menschliche Referenzsequenz dient ausschließlich der homologen Positionszuordnung; die experimentelle Struktur stammt von der Maus. Ein Abstand misst keine Bindungsstärke. Affinität, Hemmung und Vorhersagekonfidenz erhalten keine erfundenen Werte. Die frühere Datei `cox_embedded_data.js` wird von der neuen Oberfläche nicht geladen und nicht in den Web-Build übernommen.
+
+## Forschungsskriptum aktualisieren
+
+Die gemeinsame Inhaltsquelle ist `docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.md`. `python3 scripts/build_research_guide.py` setzt daraus PDF und HTML; `--check` prüft die bytegleiche Reproduktion ohne Schreibzugriff. Die optionalen Abhängigkeiten stehen in `requirements-guide.txt` (ReportLab, Pandoc und Liberation Sans). Die Browser-Anwendung benötigt diese Werkzeuge nicht. Nach inhaltlichen oder gestalterischen Änderungen sind alle PDF-Seiten erneut visuell zu kontrollieren.
 
 ## Lokal starten
 
