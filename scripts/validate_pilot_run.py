@@ -79,12 +79,25 @@ def require_file(root, relative):
     return path
 
 
-def npz_arrays(path):
+def npz_arrays(path, required_keys, *, exact_keys=False):
+    """Load only explicitly required arrays, never optional object payloads.
+
+    Pinned Boltz StructureV2.dump writes its optional pocket=None as an object
+    array. NpzFile is lazy: listing its keys is safe, but reading every key
+    needlessly attempts to deserialize that unused field. Required arrays are
+    still loaded with allow_pickle=False, including structured-array fields.
+    """
     import numpy as np
+    required_keys = tuple(required_keys)
+    require(required_keys and len(set(required_keys)) == len(required_keys), "NPZ selection must name distinct required arrays")
     with zipfile.ZipFile(path) as archive:
         require(sum(x.file_size for x in archive.infolist()) <= 256 * 1024 ** 2, "NPZ expands beyond the validation limit")
     with np.load(path, allow_pickle=False) as archive:
-        return {key: archive[key] for key in archive.files}
+        require(len(archive.files) == len(set(archive.files)), "NPZ contains duplicated array names")
+        require(set(required_keys) <= set(archive.files), "Missing required NPZ arrays: " + ", ".join(sorted(set(required_keys) - set(archive.files))))
+        if exact_keys:
+            require(set(archive.files) == set(required_keys), "Unexpected NPZ array keys")
+        return {key: archive[key] for key in required_keys}
 
 
 def finite_number(x):
@@ -221,7 +234,7 @@ def validate(run_dir):
         require(Chem.MolToSmiles(drug) == Chem.MolToSmiles(Chem.MolFromSmiles(inp["sequences"][1]["ligand"]["smiles"])), "Parsed drug graph differs from input")
         heme = next(iter(Chem.SDMolSupplier(str(require_file(run_dir, "chemistry/parsed-HEM.sdf")), removeHs=True)))
         require(heme is not None and heme.GetNumHeavyAtoms() == 43 and sum(a.GetAtomicNum() == 26 for a in heme.GetAtoms()) == 1, "Parsed HEM chemistry is incomplete")
-        processed = npz_arrays(require_file(run_dir, RESULT / "processed/structures/input.npz"))
+        processed = npz_arrays(require_file(run_dir, RESULT / "processed/structures/input.npz"), ("atoms", "residues", "chains"))
         components = set(str(x) for x in processed["residues"]["name"])
         require(components == set(parser["processed_component_names"]), "Actual processed components differ from parser evidence")
         require(components <= set(parser["cache_components_copied"]) | set(parser["generated_components"]), "A processed chemistry is not archived")
@@ -241,7 +254,7 @@ def validate(run_dir):
         require(aligned_query == sequence, "MSA query does not match the unchanged input protein")
         require(any(p.stat().st_size > 0 for p in msa_root.rglob("*.a3m")), "Original server A3M files are missing")
         require(any(p.stat().st_size > 0 for p in msa_root.rglob("out.tar.gz")), "Original server response archive is missing")
-        msa = npz_arrays(require_file(run_dir, RESULT / "processed/msa/input_0.npz"))
+        msa = npz_arrays(require_file(run_dir, RESULT / "processed/msa/input_0.npz"), ("sequences", "residues"))
         require("sequences" in msa and len(msa["sequences"]) >= 2 and "residues" in msa and len(msa["residues"]) >= len(sequence), "Processed MSA arrays are incomplete")
         report["checks"].append("Raw server response/A3M, query-matched CSV and processed multi-sequence MSA retained")
 
@@ -252,7 +265,7 @@ def validate(run_dir):
         require(set(summary.get("pair_chains_iptm", {})) == chain_indices and all(set(row) == chain_indices and all(finite_number(x) for x in row.values()) for row in summary["pair_chains_iptm"].values()), "Pair-chain confidence must cover all three chains")
         arrays = {}
         for key in ("plddt", "pae", "pde"):
-            data = npz_arrays(require_file(run_dir, PREDICTIONS / f"{key}_input_model_0.npz"))
+            data = npz_arrays(require_file(run_dir, PREDICTIONS / f"{key}_input_model_0.npz"), (key,), exact_keys=True)
             require(set(data) == {key}, f"Unexpected {key} array keys")
             a = data[key]
             require(np.issubdtype(a.dtype, np.number) and np.isfinite(a).all() and (a >= 0).all(), f"Invalid {key} numerical values")

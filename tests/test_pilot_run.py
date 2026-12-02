@@ -248,6 +248,83 @@ class TestPilotRunWorkflow(unittest.TestCase):
         self.assertFalse(result["app_import_ready"])
         self.assertEqual(result["scientific_review"], "pending")
 
+    def test_optional_structure_pocket_none_is_never_deserialized(self):
+        """Pinned StructureV2.dump includes pocket=None as a scalar object NPY."""
+        run = self.root / "run"
+        synthetic_fixture(run)
+        path = run / validator.RESULT / "processed/structures/input.npz"
+        with np.load(path, allow_pickle=False) as archive:
+            required = {key: archive[key] for key in ("atoms", "residues", "chains")}
+        # Reproduce the upstream optional member, without using the real run.
+        np.savez_compressed(path, **required, pocket=np.array(None, dtype=object))
+        refresh(run)
+        accessed = []
+        original_getitem = np.lib.npyio.NpzFile.__getitem__
+
+        def tracked_getitem(archive, key):
+            accessed.append(key)
+            return original_getitem(archive, key)
+
+        with patch.object(np.lib.npyio.NpzFile, "__getitem__", new=tracked_getitem):
+            result = validator.validate(run)
+        self.assertTrue(result["technical_success"], result)
+        self.assertFalse(result["result_ready"])
+        self.assertFalse(result["app_import_ready"])
+        self.assertNotIn("pocket", accessed)
+        self.assertTrue({"atoms", "residues", "chains"} <= set(accessed))
+
+    def test_npz_selection_keeps_pickle_disabled(self):
+        path = self.root / "structure.npz"
+        np.savez_compressed(path, atoms=np.zeros(2), residues=np.zeros(1),
+                            chains=np.zeros(1), pocket=np.array(None, dtype=object))
+        original_load = np.load
+        with patch.object(np, "load", wraps=original_load) as checked_load:
+            arrays = validator.npz_arrays(path, ("atoms", "residues", "chains"))
+        checked_load.assert_called_once_with(path, allow_pickle=False)
+        self.assertEqual(set(arrays), {"atoms", "residues", "chains"})
+
+    def test_object_arrays_in_every_required_npz_field_are_rejected(self):
+        selections = [("atoms", "residues", "chains"), ("sequences", "residues"),
+                      ("plddt",), ("pae",), ("pde",)]
+        for keys in selections:
+            for bad_key in keys:
+                with self.subTest(required=keys, object_field=bad_key):
+                    arrays = {key: np.zeros(2) for key in keys}
+                    arrays[bad_key] = np.array(None, dtype=object)
+                    path = self.root / "required-object.npz"
+                    np.savez_compressed(path, **arrays)
+                    with self.assertRaisesRegex(ValueError, "Object arrays cannot be loaded"):
+                        validator.npz_arrays(path, keys, exact_keys=len(keys) == 1)
+        # Objects hidden inside a structured required array are forbidden too.
+        path = self.root / "structured-object.npz"
+        atoms = np.array([("CA", None)], dtype=[("name", "U4"), ("payload", object)])
+        np.savez_compressed(path, atoms=atoms)
+        with self.assertRaisesRegex(ValueError, "Object arrays cannot be loaded"):
+            validator.npz_arrays(path, ("atoms",))
+
+    def test_missing_required_npz_array_is_not_silently_skipped(self):
+        run = self.root / "run"
+        synthetic_fixture(run)
+        path = run / validator.RESULT / "processed/structures/input.npz"
+        with np.load(path, allow_pickle=False) as archive:
+            retained = {key: archive[key] for key in ("atoms", "residues")}
+        np.savez_compressed(path, **retained, pocket=np.array(None, dtype=object))
+        refresh(run)
+        result = validator.validate(run)
+        self.assertFalse(result["technical_success"])
+        self.assertFalse(result["result_ready"])
+        self.assertIn("Missing required NPZ arrays: chains", result["issues"][0])
+
+    def test_confidence_npz_extra_keys_remain_forbidden(self):
+        run = self.root / "run"
+        synthetic_fixture(run)
+        path = run / validator.PREDICTIONS / "plddt_input_model_0.npz"
+        np.savez_compressed(path, plddt=np.ones(609), unexpected=np.array(None, dtype=object))
+        refresh(run)
+        result = validator.validate(run)
+        self.assertFalse(result["technical_success"])
+        self.assertIn("Unexpected NPZ array keys", result["issues"][0])
+
     def test_changed_input_rejected_even_after_manifest_hash_refresh(self):
         run = self.root / "run"
         synthetic_fixture(run)

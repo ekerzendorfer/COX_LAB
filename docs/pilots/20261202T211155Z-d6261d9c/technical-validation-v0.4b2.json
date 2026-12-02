@@ -1,0 +1,28 @@
+{
+  "schema": "cox-pilot-return-validation",
+  "schema_version": "0.4b",
+  "status": "technical_complete_scientific_review_pending",
+  "technical_success": true,
+  "scientific_review": "pending",
+  "result_ready": false,
+  "app_import_ready": false,
+  "checks": [
+    "Unchanged input, fixed command, code/asset identities, GPU inventory and complete file hashes",
+    "Actual parser/input chemistry and all processed component names are covered; returned pickles were not executed",
+    "Raw server response/A3M, query-matched CSV and processed multi-sequence MSA retained",
+    "Original model atom identities/coordinates and confidence arrays are structurally complete"
+  ],
+  "issues": [],
+  "remaining_review": [
+    "Validate predicted ligand stereochemistry, geometry, clashes and heme representation.",
+    "Align the predefined 549 protein C-alpha atoms, then apply the same transform to all atoms.",
+    "Map ligand atoms with chirality/resonance-aware symmetry; calculate pose RMSD and inspect local confidence.",
+    "Review monomer/protonation assumptions and possible training exposure before educational publication."
+  ],
+  "model_inventory": {
+    "protein_ca_atoms": 551,
+    "drug_heavy_atoms": 15,
+    "heme_heavy_atoms": 43
+  },
+  "confidence_token_count": 609
+}

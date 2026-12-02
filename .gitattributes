@@ -2,3 +2,5 @@
 *.pdf binary
 *.png binary
 *.zip binary
+# Preserve RDKit-generated SDF property headers, including their trailing spaces.
+docs/pilots/*/predicted-ligand-original-geometry.sdf -whitespace

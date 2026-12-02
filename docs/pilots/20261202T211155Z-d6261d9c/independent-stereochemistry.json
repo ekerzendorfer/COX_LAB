@@ -1,0 +1,197 @@
+{
+  "scope": "Independent read-only stereochemical review; no alignment, coordinate changes, optimization, or returned pickle execution",
+  "original_source_sha256": {
+    "chemistry/parsed-LIG1.sdf": "b0482652e7b6ab029a3f98867d52486b266918b92fac92df5cdd122f28147ae6",
+    "run/boltz_results_input/predictions/input/input_model_0.cif": "859a4a6485100165a1b5374e43e8df47a1686f43ba8a9e429c4988cc9463d43c",
+    "run/boltz_results_input/processed/structures/input.npz": "31a90d2381cdef3c09fb9fad33c4ed274221979217d7e2e8b2f0e5afe5c73764",
+    "run/boltz_results_input/processed/constraints/input.npz": "4faf91ffc3c05a1850bb3ea60ffa07fdb8e952bef1780181daa8a3d4d17bbc6c"
+  },
+  "versions": {
+    "rdkit": "2026.09.3",
+    "numpy": "2.3.5"
+  },
+  "mapping_checks": {
+    "same_15_heavy_atoms": true,
+    "same_atom_elements": true,
+    "exact_npz_sdf_bond_graph_identity": true,
+    "original_cif_chain": "L",
+    "original_cif_component": "LIG1",
+    "npz_global_atom_offset": 4472,
+    "npz_atom_names": [
+      "C27",
+      "C30",
+      "C28",
+      "C29",
+      "C25",
+      "C21",
+      "C23",
+      "C26",
+      "C32",
+      "C31",
+      "C20",
+      "O18",
+      "O19",
+      "C24",
+      "C22"
+    ]
+  },
+  "stereocentre": {
+    "local_index": 8,
+    "atom_name": "C32",
+    "heavy_substituents_in_CIP_priority_order": [
+      {
+        "role": "carboxylate carbon",
+        "local_index": 10,
+        "atom_name": "C20"
+      },
+      {
+        "role": "aryl carbon",
+        "local_index": 7,
+        "atom_name": "C26"
+      },
+      {
+        "role": "methyl carbon",
+        "local_index": 9,
+        "atom_name": "C31"
+      }
+    ],
+    "fourth_substituent": "one implicit hydrogen"
+  },
+  "independent_assignment_routes": {
+    "source_graph_cleared/input_sdf_xyz/stereochemistry_from_3d": {
+      "centres": [
+        {
+          "index": 8,
+          "atom_name": "C32",
+          "cip": "S",
+          "total_hydrogens": 1
+        }
+      ],
+      "canonical_isomeric_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1"
+    },
+    "source_graph_cleared/input_sdf_xyz/atom_tags_from_structure": {
+      "centres": [
+        {
+          "index": 8,
+          "atom_name": "C32",
+          "cip": "S",
+          "total_hydrogens": 1
+        }
+      ],
+      "canonical_isomeric_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1"
+    },
+    "source_graph_cleared/original_predicted_cif_xyz/stereochemistry_from_3d": {
+      "centres": [
+        {
+          "index": 8,
+          "atom_name": "C32",
+          "cip": "R",
+          "total_hydrogens": 1
+        }
+      ],
+      "canonical_isomeric_smiles": "CC(C)Cc1ccc([C@@H](C)C(=O)[O-])cc1"
+    },
+    "source_graph_cleared/original_predicted_cif_xyz/atom_tags_from_structure": {
+      "centres": [
+        {
+          "index": 8,
+          "atom_name": "C32",
+          "cip": "R",
+          "total_hydrogens": 1
+        }
+      ],
+      "canonical_isomeric_smiles": "CC(C)Cc1ccc([C@@H](C)C(=O)[O-])cc1"
+    },
+    "fresh_npz_graph/input_sdf_xyz/stereochemistry_from_3d": {
+      "centres": [
+        {
+          "index": 8,
+          "atom_name": "C32",
+          "cip": "S",
+          "total_hydrogens": 1
+        }
+      ],
+      "canonical_isomeric_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1"
+    },
+    "fresh_npz_graph/input_sdf_xyz/atom_tags_from_structure": {
+      "centres": [
+        {
+          "index": 8,
+          "atom_name": "C32",
+          "cip": "S",
+          "total_hydrogens": 1
+        }
+      ],
+      "canonical_isomeric_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1"
+    },
+    "fresh_npz_graph/original_predicted_cif_xyz/stereochemistry_from_3d": {
+      "centres": [
+        {
+          "index": 8,
+          "atom_name": "C32",
+          "cip": "R",
+          "total_hydrogens": 1
+        }
+      ],
+      "canonical_isomeric_smiles": "CC(C)Cc1ccc([C@@H](C)C(=O)[O-])cc1"
+    },
+    "fresh_npz_graph/original_predicted_cif_xyz/atom_tags_from_structure": {
+      "centres": [
+        {
+          "index": 8,
+          "atom_name": "C32",
+          "cip": "R",
+          "total_hydrogens": 1
+        }
+      ],
+      "canonical_isomeric_smiles": "CC(C)Cc1ccc([C@@H](C)C(=O)[O-])cc1"
+    }
+  },
+  "signed_geometry_comparison": {
+    "input_sdf_xyz": {
+      "signed_heavy_vector_determinant_A3": 2.5128880234040003,
+      "absolute_tetrahedron_volume_A3": 0.4188146705673334,
+      "centre_heavy_bond_lengths_A": [
+        1.5051876627185063,
+        1.5154497847173956,
+        1.5334205261440843
+      ]
+    },
+    "original_predicted_cif_xyz": {
+      "signed_heavy_vector_determinant_A3": -2.420805443023766,
+      "absolute_tetrahedron_volume_A3": 0.40346757383729437,
+      "centre_heavy_bond_lengths_A": [
+        1.5223853491478436,
+        1.5151868643834008,
+        1.5110217463028122
+      ]
+    }
+  },
+  "processed_chiral_constraint": [
+    {
+      "global_atom_indices": [
+        4482,
+        4479,
+        4481,
+        4480
+      ],
+      "ligand_local_indices": [
+        10,
+        7,
+        9,
+        8
+      ],
+      "atom_names": [
+        "C20",
+        "C26",
+        "C31",
+        "C32"
+      ],
+      "is_reference": true,
+      "is_r": false
+    }
+  ],
+  "conclusion": "Input SDF XYZ and assigned input chemistry are S; unchanged predicted CIF XYZ encode R at the same unique centre. This is a genuine stereochemical inversion in the saved prediction, not an atom-order, hydrogen-removal, alignment, or stale-stereotag artefact.",
+  "scientific_release": "blocked_for_declared_S_ibuprofen_reference_comparison",
+  "originals_unchanged": true
+}
