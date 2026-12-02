@@ -103,18 +103,20 @@ test('view file round-trip preserves the complete recorded scene and original re
   assert.equal(JSON.stringify(input), before);
 });
 
-test('accepted V0.3 views remain usable after the learning-guide update', () => {
-  const legacy = makeViewFile(reference, snapshot('B', 'tyr355', 'contacts'), when);
-  legacy.app_version = '0.3';
-  legacy.caption = 'COX-LAB V0.3';
-  const restored = parseViewFile(JSON.stringify(legacy), reference);
-  assert.equal(restored.app_version, APP_VERSION);
-  assert.deepEqual(restored.snapshot, legacy.snapshot);
-  assert.deepEqual(restored.dataset, legacy.dataset);
-  assert.match(restored.caption, /Untereinheit B/);
-  assert.match(restored.caption, /Tyr355/);
-  assert.ok(restored.caption.includes('COX-LAB V' + APP_VERSION));
-});
+for (const legacyVersion of ['0.3', '0.4a']) {
+  test('accepted V' + legacyVersion + ' views remain usable after the learning-guide update', () => {
+    const legacy = makeViewFile(reference, snapshot('B', 'tyr355', 'contacts'), when);
+    legacy.app_version = legacyVersion;
+    legacy.caption = 'COX-LAB V' + legacyVersion;
+    const restored = parseViewFile(JSON.stringify(legacy), reference);
+    assert.equal(restored.app_version, APP_VERSION);
+    assert.deepEqual(restored.snapshot, legacy.snapshot);
+    assert.deepEqual(restored.dataset, legacy.dataset);
+    assert.match(restored.caption, /Untereinheit B/);
+    assert.match(restored.caption, /Tyr355/);
+    assert.ok(restored.caption.includes('COX-LAB V' + APP_VERSION));
+  });
+}
 
 test('view imports reject mismatched reference identity, scientific hashes, format and unsupported application version', () => {
   const valid = makeViewFile(reference, snapshot(), when);

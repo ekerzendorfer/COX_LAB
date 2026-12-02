@@ -1,0 +1,4 @@
+# Generated documents and packaged assets must retain their exact bytes.
+*.pdf binary
+*.png binary
+*.zip binary

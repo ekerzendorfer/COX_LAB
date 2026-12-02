@@ -1,6 +1,6 @@
 # Entwicklungsplan COX-LAB
 
-Stand: 2. Dezember 2026. Arbeitsgrundlage ist die angenommene Konzeptprüfung V0.2 und die erfolgreiche Autorenprüfung von V0.3.
+Stand: 2. Dezember 2026. Arbeitsgrundlage sind die angenommene Konzeptprüfung V0.2, die erfolgreiche Autorenprüfung von V0.3 und die Autorenfreigaben der Lernbegleitung V0.4a/V0.4b.
 
 COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bindungstaschen, molekularen Wechselwirkungen und den Grenzen von Strukturmodellen geben. Die Entwicklung beginnt mit einer gekennzeichneten experimentellen Referenz. KI-Vorhersagen werden später mit eigener Herkunft und eigenen Qualitätsangaben ergänzt.
 
@@ -12,6 +12,7 @@ COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bi
 | **V0.2b – Referenzansicht** | Bedienbare 3D-Ansicht der Referenz; korrekte Restbeschriftung; ausgewählte Abstände; verständliche Herkunftsanzeige | Browserprüfung, nachvollziehbare Atomselektion, Rücksetzen der Ansicht und fachliche Autorenabnahme |
 | **V0.3 – Artikelpfad** | Kompakter Unterrichtsweg und reproduzierbare Abbildung für Teil 3 | Text, Bild, Legende, Quellen und tatsächliche App-Funktionen passen zusammen |
 | **V0.4a – Lernbegleitung und Pilotvorbereitung** | SEK2-Skriptum als MD/PDF/HTML, direkte Hilfen je Station, ein überprüftes Boltz-Eingabe- und Provenienzpaket | Fachliche und visuelle Prüfung der Begleitmaterialien; Eingabeprüfung getrennt von noch ausstehender Berechnung |
+| **V0.4b – Lebenswelt, Ligandenchemie und Pilotweg** | Medizinischer Einstieg, pH-bezogene Ibuprofen-Abbildung, GPU-Notebook mit Runner und Rückgabeprüfung | Überarbeitete Lernbegleitung geprüft; Laufweg technisch vorbereitet; tatsächliche Berechnung und Ergebnisprüfung ausdrücklich ausstehend |
 | **V0.4 – KI-Pilot** | Ein vollständig dokumentierter Boltz-Lauf und Vergleich mit der Referenz | Originaleingaben und -ausgaben, Softwarestand, Laufparameter, Sequenzidentität, Unsicherheiten und Transformationen nachweisbar |
 | **V0.5 – Selektivität** | Belastbarer Vergleich mit Celecoxib und geeigneten COX-1-/COX-2-Referenzen | Vergleichbare Daten und korrekt zugeordnete Reste; keine aus Form allein behauptete Wirksamkeit |
 
@@ -70,3 +71,17 @@ Die Autorenrückmeldung zu V0.3 führt zu einer ausführlicheren schriftlichen L
 Der KI-Pilot beginnt mit einem nachprüfbaren Eingabepaket. Die älteren ausgerichteten PDB-Dateien und ihre zusammenfassende JSON-Datei dokumentieren keinen vollständigen ursprünglichen Rechenlauf. Sie werden deshalb nicht als nachträglich verifizierte KI-Vorhersagen eingesetzt. V0.4a legt Proteinsequenz, Stereochemie, deklarierte Protonierungsannahme, Hämkonvention, MSA-Strategie, Softwarestand, Parameter und Vergleichsregeln für genau einen neuen Lauf fest.
 
 Die Eingabevorbereitung ist ein eigener abgeschlossener Arbeitsschritt; der GPU-Lauf und die Ergebnisprüfung stehen aus. Der [Pilotbericht](V0.4a_KI_PILOT.md) dokumentiert dies mit getrennten Zuständen für gültige Eingabe, ausführbare Umgebung und vorhandene Ergebnisse. Eine spätere Überlagerung soll die passende Proteinatomzuordnung verwenden und den Liganden nicht als Fit-Ziel einbeziehen. Der Vergleich dient dem Unterricht und ist wegen möglicher Trainingsdatenexposition kein unabhängiger Leistungsnachweis für das KI-Modell.
+
+## Konkreter Schritt V0.4b
+
+Der Autor bestätigt die Einbindung des Skriptums und seine Begleitung durch die Stationen. Das [Skriptum V1.1](unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1.md) ergänzt daraufhin einen lebensweltlichen Einstieg: COX-Hemmung kann Schmerzen, Entzündung und Fieber beeinflussen und zugleich Schutz- und Regulationsfunktionen berühren. COX-1 und COX-2 erhalten keine pauschalen Etiketten „gut“ und „schlecht“. Die Selektivität verschiedener Wirkstoffe wird als Frage eingeführt, die passende strukturelle und experimentelle Vergleichsdaten braucht.
+
+Station 3 stellt die chemischen Bereiche von S-Ibuprofen dar. Die neutrale COOH-Form und das Carboxylat behalten dieselbe S-Konfiguration. Der Bezug auf wässriges Milieu bei etwa pH 7,4 erklärt die überwiegende Carboxylat-Form, bestimmt aber nicht automatisch die Protonierung in der Bindungstasche. Die gemeinsame negative Ladung der beiden Sauerstoffatome, Wasser, passende Partner und räumliche Ausrichtung werden in die Erklärung einbezogen. Kurze Abstände ergeben weiterhin keine Rangfolge von Bindungsenergien.
+
+Die erweiterte Lernbegleitung liegt als Markdown, PDF mit 14 Seiten und eigenständige HTML-Datei vor. Ein ZIP enthält zusätzlich die zur Markdown-Datei gehörende Abbildung. Alle fünf Stationen behalten ihre Aufgaben und verlinken auf die überarbeitete Fassung. Der Referenzdatensatz und der Viewer bleiben unverändert.
+
+Der Autor hat am 02.12.2026 alle drei Prüfgruppen der V0.4b-Lernbegleitung bestanden und die Freigabe ausdrücklich erteilt. Er bestätigt den didaktischen Mehrwert für Einstieg und Einordnung der Untersuchung. Die Lernbegleitung ist damit abgenommen; eine Erprobung mit Lernenden und der tatsächliche KI-Lauf bleiben getrennte nächste Schritte.
+
+Der zweite Teil von V0.4b bereitet die tatsächliche Durchführung des Piloten vor: ein Notebook für eine GPU-Laufzeit, ein auf festgelegte Quellen bezogener Runner und ein Validator für das Rückgabepaket. Hier sind weder die notwendige GPU noch eine eingerichtete Boltz-Laufzeit verfügbar; **es wurde kein neuer Modelllauf ausgeführt**. Die automatisierten Offline-Prüfungen des Laufwegs sind keine Prüfung des eigentlichen Boltz-Modells.
+
+Das übergeordnete V0.4-Abnahmekriterium bleibt offen, bis ein realer Lauf mit seinen Originaleingaben, MSA, tatsächlich verwendeten Moleküldateien, Laufparametern, Software- und Gewichtsquellen sowie unveränderten Ausgaben vorliegt und fachlich geprüft ist. Erst danach folgen Proteinzuordnung, dokumentierte Überlagerung, Qualitätsbeurteilung und eine begrenzte Interpretation für die Lernumgebung. Siehe [Pilotprotokoll V0.4b](V0.4b_KI_PILOT.md) und [Autorenprüfung V0.4b](V0.4b_ABNAHME.md).
