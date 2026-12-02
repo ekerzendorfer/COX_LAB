@@ -2,13 +2,23 @@
 
 Stand: 2. Dezember 2026. Arbeitsgrundlage sind die angenommene Konzeptprüfung V0.2, die erfolgreiche Autorenprüfung von V0.3 und die Autorenfreigaben der Lernbegleitung V0.4a/V0.4b.
 
+**Beauftragter nächster Schritt V0.4c:** Ein gezielter zweiter Boltz-Lauf mit
+zusätzlicher Geometrieunterstützung, unveränderten Molekülen und dem MSA aus
+Lauf 1. Das [Folgeprotokoll](V0.4c_FOLGELAUF.md) und das neue Notebook bereiten
+diesen Lauf vor; eine bessere Pose wird nicht vorweggenommen. Der Autor
+möchte beide originalen KI-Ergebnisse mit dem Experiment vergleichen und
+daraus eine verständliche SEK2-Lerneinheit zur kritischen Modellprüfung
+entwickeln. Ein [kompakter Begleittext](unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md)
+liegt mit ausdrücklich offenen Ergebnissen des zweiten Laufs vor.
+
 **Aktueller Pilotbefund V0.4b.2:** Der erste reale GPU-Lauf ist vorhanden und
 nach Korrektur des NPZ-Ladefehlers technisch vollständig. Seine Ibuprofenpose
 besitzt jedoch R- statt vorgegebener S-Konfiguration und bleibt fachlich sowie
 für den App-Import gesperrt. Die gute Proteinüberlagerung hebt die falsche
 Ligandenkonfiguration nicht auf. Nächster Schritt ist ein getrennt deklarierter
-Folgeplan mit eingefrorenem MSA und erneuter Stereoprüfung, nicht die Übernahme
-dieser Pose in die Schüleransicht. Siehe
+Folgelauf mit eingefrorenem MSA und erneuter Stereoprüfung. Lauf 1 kann später
+als ausdrücklich gekennzeichnetes Fehlerbeispiel gezeigt werden; er bleibt
+als reguläres S-Ibuprofen-Modell gesperrt. Siehe
 [Nachprüfung](pilots/20261202T211155Z-d6261d9c/COX_Pilot_Nachpruefung_V0.4b2.md).
 
 COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bindungstaschen, molekularen Wechselwirkungen und den Grenzen von Strukturmodellen geben. Die Entwicklung beginnt mit einer gekennzeichneten experimentellen Referenz. KI-Vorhersagen werden später mit eigener Herkunft und eigenen Qualitätsangaben ergänzt.

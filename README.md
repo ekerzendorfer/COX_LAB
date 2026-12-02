@@ -2,6 +2,24 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
+## V0.4c – gezielter zweiter KI-Lauf und kompakte Lernbegleitung
+
+**Der zweite Lauf ist vorbereitet; sein Ergebnis steht aus.** Das neue
+[Folgenotebook](notebooks/COX_LAB_Boltz2_Folgelauf_V0.4c.ipynb) verwendet dieselben
+Moleküle und das archivierte Sequenzalignment aus Lauf 1. Es aktiviert die
+vorhandene Boltz-Geometrieunterstützung und prüft nach der Vorhersage zusätzlich
+die tatsächliche Ligandengeometrie. Ein technischer Erfolg, ein bestandener
+Molekül-Grundcheck und eine spätere fachliche Freigabe bleiben getrennt.
+
+Das [Autorenprotokoll](docs/V0.4c_FOLGELAUF.md) erklärt Durchführung, die
+gezielten Änderungen und den Prüfstand. Der
+[kompakte SEK2-Text](docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md)
+bereitet den geplanten Vergleich **Lauf 1 – Lauf 2 – Experiment** vor.
+Die Ergebnisse von Lauf 2 sind darin ausdrücklich offen. Lauf 1 bleibt als
+originaler KI-Versuch mit dokumentiertem Stereofehler erhalten. Die bestehende
+experimentelle App-Ansicht und das freigegebene Skriptum V1.1 sind weiterhin
+der nutzbare Unterrichtsweg; die KI-Vergleichsansicht folgt nach der Rückgabe.
+
 ## V0.4b.2 – erster GPU-Pilot und getrennte Ergebnisprüfung
 
 **Der erste reale Boltz-Lauf liegt vor.** Der Autor hat den Pilot `20261202T211155Z-d6261d9c` auf einer Tesla T4 ausgeführt und die Originalrückgabe bereitgestellt. Unser Validator lud zunächst unnötig ein optionales Objektfeld der Boltz-NPZ-Datei. Nach dem gezielten Fix besteht das unveränderte Paket die technische Vollständigkeitsprüfung; `allow_pickle=False` bleibt erhalten.
