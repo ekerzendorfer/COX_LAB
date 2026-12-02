@@ -1,6 +1,6 @@
 # Entwicklungsplan COX-LAB
 
-Stand: 30. November 2026. Arbeitsgrundlage ist die angenommene Konzeptprüfung V0.2.
+Stand: 2. Dezember 2026. Arbeitsgrundlage ist die angenommene Konzeptprüfung V0.2 und die erfolgreiche Autorenprüfung von V0.3.
 
 COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bindungstaschen, molekularen Wechselwirkungen und den Grenzen von Strukturmodellen geben. Die Entwicklung beginnt mit einer gekennzeichneten experimentellen Referenz. KI-Vorhersagen werden später mit eigener Herkunft und eigenen Qualitätsangaben ergänzt.
 
@@ -56,6 +56,8 @@ Fünf Stationen ergänzen die freie Referenzansicht: Vermuten, Beobachten, Erkl�
 
 Die Abbildungsfunktion speichert die tatsächliche Kamera und Auswahl zusammen mit dem Referenzbestand. PNG, Legende und Ansichtsdatei gehören zum selben Zustand; importierte wissenschaftliche Werte werden aus den geprüften Daten neu abgeleitet. Ein zusätzliches PNG/SVG-Abbildungspaket entsteht deterministisch aus den Originalkoordinaten über ein Plot-Skript. Es ist als koordinatenbasierte Projektion gekennzeichnet.
 
-V0.3 wird als neuer Stand zur Autorenprüfung geführt. Der [Prüfstand](V0.3_ABNAHME.md), der [Forschungsweg](V0.3_FORSCHUNGSWEG.md) und die [Übergabe an den getrennten Artikelchat](V0.3_ARTIKEL_UEBERGABE.md) dokumentieren Umsetzung und verbleibende Abnahme.
+V0.3 hat am 02.12.2026 alle drei Autoren-Prüfgruppen bestanden. Der Autor bestätigt Bedienung und vollständigen Forschungsablauf einschließlich der neuen Bildausgabe und Ansichtsdateien. Er sieht zugleich Unterstützungsbedarf für SEK2-Lernende und beauftragt ein ausführlicheres Forschungsskriptum als Markdown und PDF. Diese Rückmeldung ist kein Nachweis einer bereits erfolgten Erprobung mit Lernenden.
+
+Der [Prüfstand](V0.3_ABNAHME.md), der [Forschungsweg](V0.3_FORSCHUNGSWEG.md) und die [Übergabe an den getrennten Artikelchat](V0.3_ARTIKEL_UEBERGABE.md) dokumentieren Umsetzung und Autorenprüfung. Der folgende Schritt verbindet die schriftliche Lernbegleitung mit der Vorbereitung des vereinbarten KI-Piloten.
 
 Technische Grundlage: [Datenformat V0.2a](DATENFORMAT_V0.2a.md). Fachliche Referenz: [4PH9-Datenkarte](../data/4ph9/0.2a/README.md).

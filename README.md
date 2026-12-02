@@ -4,7 +4,7 @@ Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstruktu
 
 ## V0.3 – Forschungsweg und Artikelabbildung
 
-**Stand zur Autorenprüfung:** V0.2b ist vollständig vom Autor abgenommen und mit PR #2 auf main übernommen. V0.3 ergänzt fünf Forschungsstationen, ein lokal gespeichertes und exportierbares Protokoll, reproduzierbare Ansichtsdateien und Abbildungen. Neue Exportfunktionen und Unterrichtsweg werden gesondert abgenommen.
+**Autorenprüfung bestanden (02.12.2026):** Der Autor bestätigt „1-3 bestanden“ sowie sämtliche Bedienungsschritte und den vollständigen Forschungsablauf. Damit sind auch die neuen Export- und Importfunktionen auf einem WebGL-fähigen Gerät geprüft. Als nächste didaktische Ergänzung ist ein ausführlicheres SEK2-Forschungsskriptum beauftragt; eine Erprobung mit Lernenden liegt noch nicht vor.
 
 **Leitfrage:** Was zeigt die Lage von S-Ibuprofen in Maus-COX-2 – und welche Aussage über seine Wirkung braucht zusätzliche Experimente?
 
@@ -14,7 +14,7 @@ Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstruktu
 
 Ein direkt verwendbarer **Abbildungsentwurf mit 3600 × 2000 Pixeln und passendem SVG** liegt zusätzlich unter [docs/figures](docs/figures/COX_LAB_V03_4PH9_Artikel_Legende.md). Er zeigt beide Proteinuntereinheiten als Cα-Spuren und zwei ausgewählte Atomabstände. Ein dokumentiertes Plot-Skript erzeugt ihn aus den Originalkoordinaten; er ist eine orthogonale Projektion, kein Screenshot der App.
 
-Prüfungen und konkrete Grenzen stehen in [V0.3_ABNAHME.md](docs/V0.3_ABNAHME.md). Der Forschungsweg wurde im Browser einschließlich Notizen, Neuladen, A/B-Übernahme und tatsächlichem Markdown-Download geprüft. Die interaktive PNG-Ausgabe benötigt weiterhin eine Pixelprüfung in einem Browser mit WebGL. Die separate Artikelabbildung wurde visuell geprüft und ist reproduzierbar.
+Prüfungen und konkrete Grenzen stehen in [V0.3_ABNAHME.md](docs/V0.3_ABNAHME.md). Der Forschungsweg wurde im Browser einschließlich Notizen, Neuladen, A/B-Übernahme und tatsächlichem Markdown-Download geprüft. Die ergänzende Autorenprüfung bestätigt die interaktive PNG-Ausgabe und die Wiederherstellung gespeicherter Ansichten. Die separate Artikelabbildung wurde visuell geprüft und ist reproduzierbar.
 
 ## Experimentelle Grundlage
 
@@ -30,7 +30,7 @@ Die Ansicht bietet einen Wechsel zwischen Untereinheit A/B, die zuschaltbare Par
 |---|---|
 | [Forschungsweg V0.3](docs/V0.3_FORSCHUNGSWEG.md) | Arbeitsauftrag mit getrennten Hinweisen für die Lehrkraft |
 | [Artikelübergabe V0.3](docs/V0.3_ARTIKEL_UEBERGABE.md) | CX-01–CX-06, Kurzbefund, Dateien und Legende für den separaten Artikelchat |
-| [Prüfstand V0.3](docs/V0.3_ABNAHME.md) | Neue Funktionen, automatische Prüfungen und noch offene Sichtprüfung |
+| [Prüfstand V0.3](docs/V0.3_ABNAHME.md) | Neue Funktionen, automatische Prüfungen und bestandene Autorenprüfung |
 | [Artikelabbildung PNG](docs/figures/COX_LAB_V03_4PH9_Artikel.png) · [SVG](docs/figures/COX_LAB_V03_4PH9_Artikel.svg) | Wissenschaftliche Koordinatendarstellung mit zwei Teilbildern |
 | [Abnahme V0.2b](docs/V0.2b_ABNAHME.md) | Implementierter Umfang, Prüfungen und kurze Anleitung zur Durchsicht |
 | [Messpunkte V0.2b](docs/V0.2b_MESSPUNKTE.md) | Exakte Atome, Abstände, Rundung und Anzeigeauswahl |
