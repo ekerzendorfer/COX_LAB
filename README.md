@@ -2,6 +2,12 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
+## V0.4b.2 – erster GPU-Pilot und getrennte Ergebnisprüfung
+
+**Der erste reale Boltz-Lauf liegt vor.** Der Autor hat den Pilot `20261202T211155Z-d6261d9c` auf einer Tesla T4 ausgeführt und die Originalrückgabe bereitgestellt. Unser Validator lud zunächst unnötig ein optionales Objektfeld der Boltz-NPZ-Datei. Nach dem gezielten Fix besteht das unveränderte Paket die technische Vollständigkeitsprüfung; `allow_pickle=False` bleibt erhalten.
+
+**Die vorhergesagte Ibuprofen-Geometrie ist jedoch R statt des vorgegebenen S.** Dieser Befund wurde unabhängig aus den Originalkoordinaten geprüft. Die Pose erhält keine wissenschaftliche oder App-Import-Freigabe. Die App bleibt auf ihrer freigegebenen experimentellen Referenz. Der [Nachprüfungsbericht V0.4b.2](docs/pilots/20261202T211155Z-d6261d9c/COX_Pilot_Nachpruefung_V0.4b2.md) dokumentiert den technischen Erfolg, die gute Proteinüberlagerung, den Stereofehler und den begrenzten Folgeplan. Für die Validator-Korrektur ist kein erneuter GPU-Lauf erforderlich.
+
 ## V0.4b – Medizinischer Einstieg, Ibuprofenchemie und ausführbarer Pilotweg
 
 **Lernbegleitung vom Autor freigegeben (02.12.2026): „1–3 bestanden, V0.4b-Lernbegleitung freigegeben.“** Der Autor bestätigt den didaktischen Mehrwert der Ergänzungen für Einstieg und Einordnung. Das Forschungsskriptum V1.1 ergänzt den lebensweltlichen Zusammenhang zwischen COX-Hemmung, erwünschter Wirkung und möglichen Nebenwirkungen. COX-1 und COX-2 werden mit ihren Schutz- und Regulationsfunktionen erklärt. Der Vergleich mit Celecoxib führt zur Frage nach Selektivität, ohne aus einer Struktur die klinische Wirksamkeit oder Sicherheit abzuleiten.
@@ -18,7 +24,7 @@ In Station 3 zeigt eine eigens erzeugte Strukturabbildung S-Ibuprofen als neutra
 
 Die App verlinkt auf V1.1 und nennt V0.4b in neuen Exporten. V0.3- und V0.4a-Ansichtsdateien bleiben bei gültigen Referenzwerten importierbar. Der Speicherbereich für Forschungsnotizen bleibt gleich; bei derselben Website-Adresse und demselben Browserprofil bleiben vorhandene Notizen erhalten. Experimentelle Daten und 3D-Viewer bleiben unverändert.
 
-Für den KI-Piloten gibt es ein [GPU-Notebook V0.4b.1](notebooks/COX_LAB_Boltz2_Pilot_V0.4b.1.ipynb), einen Lauf-Runner und einen getrennten Rückgabevalidator. **Der Startweg wurde korrigiert:** aktuelle Colab-Laufzeit verwenden; das passende Python 3.12 wird getrennt eingerichtet. Die zuvor empfohlene ältere Laufzeit blieb bei der Autorenprüfung vor der Codeausführung hängen. [Kurzanleitung und Prüfstand](docs/V0.4b1_COLAB_START.md) erklären die Änderung. Der Ablauf fixiert Eingaben und Softwarequellen und bereitet ein überprüfbares Rückgabepaket vor. **Hier wurde weiterhin kein neuer Boltz-Lauf ausgeführt.** Das Notebook muss in einer geeigneten GPU-Laufzeit ausgeführt werden; die Originalausgaben sind anschließend fachlich zu prüfen. Ein technisch vollständiges Paket ist noch keine Freigabe einer KI-Pose. Einzelheiten stehen im [Pilotprotokoll V0.4b](docs/V0.4b_KI_PILOT.md), die kurze Autorenprüfung im [Abnahmeprotokoll V0.4b](docs/V0.4b_ABNAHME.md).
+Für den KI-Piloten gibt es ein [GPU-Notebook V0.4b.1](notebooks/COX_LAB_Boltz2_Pilot_V0.4b.1.ipynb), einen Lauf-Runner und einen getrennten Rückgabevalidator. **Der Startweg wurde korrigiert:** aktuelle Colab-Laufzeit verwenden; das passende Python 3.12 wird getrennt eingerichtet. Die zuvor empfohlene ältere Laufzeit blieb bei der Autorenprüfung vor der Codeausführung hängen. [Kurzanleitung und Prüfstand](docs/V0.4b1_COLAB_START.md) erklären die Änderung. Der Ablauf fixiert Eingaben und Softwarequellen und bereitet ein überprüfbares Rückgabepaket vor. Der inzwischen tatsächlich ausgeführte erste Lauf und seine fehlende fachliche Freigabe sind oben unter V0.4b.2 dokumentiert. Ein technisch vollständiges Paket ist noch keine Freigabe einer KI-Pose. Einzelheiten zum Laufweg stehen im [Pilotprotokoll V0.4b](docs/V0.4b_KI_PILOT.md), die kurze Autorenprüfung im [Abnahmeprotokoll V0.4b](docs/V0.4b_ABNAHME.md).
 
 ## V0.4a – Lernbegleitung und Vorbereitung des KI-Piloten
 
