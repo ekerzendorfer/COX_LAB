@@ -2,6 +2,24 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
+## V0.4b – Medizinischer Einstieg, Ibuprofenchemie und ausführbarer Pilotweg
+
+**Zur Autorenprüfung vorbereitet.** Das Forschungsskriptum V1.1 ergänzt den lebensweltlichen Zusammenhang zwischen COX-Hemmung, erwünschter Wirkung und möglichen Nebenwirkungen. COX-1 und COX-2 werden mit ihren Schutz- und Regulationsfunktionen erklärt. Der Vergleich mit Celecoxib führt zur Frage nach Selektivität, ohne aus einer Struktur die klinische Wirksamkeit oder Sicherheit abzuleiten.
+
+In Station 3 zeigt eine eigens erzeugte Strukturabbildung S-Ibuprofen als neutrale Carbonsäure und als Carboxylat mit derselben S-Konfiguration. Der überwiegend unpolare Kohlenwasserstoffbereich und die polare beziehungsweise geladene Gruppe sind markiert. Der Text unterscheidet wässriges Milieu bei etwa pH 7,4 von der lokalen Umgebung einer Bindungstasche. Die Gesamtladung −1 ist beim Carboxylat über beide Sauerstoffatome verteilt. Atomabstände bleiben geometrische Hinweise und werden nicht als Bindungsenergie oder Rangfolge der Kontaktstärken ausgegeben.
+
+| Lernmaterial V1.1 | Verwendung |
+|---|---|
+| [HTML-Lesefassung](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1.html) | Parallel zur App lesen; Abbildung direkt eingebettet |
+| [PDF, 14 A4-Seiten](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1.pdf) | Vorbereiten und ausdrucken |
+| [Markdown](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1.md) | Text weiterbearbeiten |
+| [Materialpaket als ZIP](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1_Material.zip) | Markdown mit zugehöriger Abbildung, PDF und eigenständiger HTML-Datei |
+| [Abbildungsquellen und Konventionen](docs/unterricht/IBUPROFEN_ABBILDUNG_QUELLEN.md) | Stereochemie, Ladung, Darstellungsregeln und Reproduktion nachvollziehen |
+
+Die App verlinkt auf V1.1 und nennt V0.4b in neuen Exporten. V0.3- und V0.4a-Ansichtsdateien bleiben bei gültigen Referenzwerten importierbar. Der Speicherbereich für Forschungsnotizen bleibt gleich; bei derselben Website-Adresse und demselben Browserprofil bleiben vorhandene Notizen erhalten. Experimentelle Daten und 3D-Viewer bleiben unverändert.
+
+Für den KI-Piloten gibt es nun ein [GPU-Notebook](notebooks/COX_LAB_Boltz2_Pilot_V0.4b.ipynb), einen Lauf-Runner und einen getrennten Rückgabevalidator. Der Ablauf fixiert Eingaben und Softwarequellen und bereitet ein überprüfbares Rückgabepaket vor. **Hier wurde weiterhin kein neuer Boltz-Lauf ausgeführt.** Das Notebook muss in einer geeigneten GPU-Laufzeit ausgeführt werden; die Originalausgaben sind anschließend fachlich zu prüfen. Ein technisch vollständiges Paket ist noch keine Freigabe einer KI-Pose. Einzelheiten stehen im [Pilotprotokoll V0.4b](docs/V0.4b_KI_PILOT.md), die kurze Autorenprüfung im [Abnahmeprotokoll V0.4b](docs/V0.4b_ABNAHME.md).
+
 ## V0.4a – Lernbegleitung und Vorbereitung des KI-Piloten
 
 **Grundsätzlich vom Autor freigegeben (02.12.2026).** Die Einbindung und Begleitung durch die Stationen sind bestätigt. Ergänzungen zu COX-1/COX-2, medizinischer Bedeutung und pH-abhängiger Ibuprofenchemie folgen in V0.4b. Das SEK2-Forschungsskriptum erklärt die fachlichen Voraussetzungen des Referenzwegs und begleitet jede der fünf Forschungsstationen. Es liegt als [Markdown](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.md), [PDF](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.pdf) und [HTML-Lesefassung](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.html) vor. In der App führen ein allgemeiner Einstieg und ein Link je Forschungsstation zum passenden Abschnitt. Untereinheit A ist der Pflichtweg; B und Bildexport sind Wahlvertiefungen. Eigene Vermutungen und Ergebnisse werden nicht durch ausgefüllte Lösungen vorweggenommen.
@@ -51,7 +69,7 @@ Die menschliche Referenzsequenz dient ausschließlich der homologen Positionszuo
 
 ## Forschungsskriptum aktualisieren
 
-Die gemeinsame Inhaltsquelle ist `docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.0.md`. `python3 scripts/build_research_guide.py` setzt daraus PDF und HTML; `--check` prüft die bytegleiche Reproduktion ohne Schreibzugriff. Die optionalen Abhängigkeiten stehen in `requirements-guide.txt` (ReportLab, Pandoc und Liberation Sans). Die Browser-Anwendung benötigt diese Werkzeuge nicht. Nach inhaltlichen oder gestalterischen Änderungen sind alle PDF-Seiten erneut visuell zu kontrollieren.
+Die gemeinsame Inhaltsquelle ist `docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1.md`. `python3 scripts/build_research_guide.py` setzt daraus PDF, HTML und das Materialpaket; `--check` prüft die bytegleiche Reproduktion ohne Schreibzugriff. Die optionalen Abhängigkeiten stehen in `requirements-guide.txt` (ReportLab, Pandoc und Liberation Sans). Die Ibuprofen-Abbildung wird separat mit `python3 scripts/build_ibuprofen_guide_figure.py` erzeugt; auch dieser Generator unterstützt `--check`. Dafür werden RDKit aus `requirements-data.txt` und Inkscape 1.4 verwendet. Die Browser-Anwendung benötigt diese Werkzeuge nicht. Nach inhaltlichen oder gestalterischen Änderungen sind alle PDF-Seiten erneut visuell zu kontrollieren.
 
 ## Lokal starten
 

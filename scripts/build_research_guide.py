@@ -11,32 +11,37 @@ explicit Markdown comments of the form ``<!-- arbeitsraum: 3 -->``.
 
 from __future__ import annotations
 
+import base64
+
 import argparse
 import hashlib
 import html
 import io
 import json
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 import re
 import shutil
 import subprocess
+import zipfile
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from reportlab.platypus import (
     BaseDocTemplate, Flowable, Frame, KeepTogether, PageBreak, PageTemplate,
-    Paragraph, Spacer, Table, TableStyle,
+    Paragraph, Spacer, Table, TableStyle, Image as PDFImage,
 )
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STEM = "COX_LAB_Forschungsskriptum_SEK2_V1.0"
+STEM = "COX_LAB_Forschungsskriptum_SEK2_V1.1"
 SOURCE = ROOT / "docs" / "unterricht" / f"{STEM}.md"
 OUTPUT = SOURCE.parent
 SECTION_IDS = (
@@ -80,6 +85,41 @@ def load_ast() -> tuple[dict, str]:
     return ast, hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def image_nodes(value):
+    """Find explicit local Markdown images in the Pandoc tree."""
+    if isinstance(value, dict):
+        if value.get("t") == "Image":
+            yield value
+        else:
+            for child in value.values():
+                yield from image_nodes(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from image_nodes(child)
+
+
+def image_path(source: str) -> Path:
+    parsed = urlsplit(source)
+    if parsed.scheme or parsed.netloc or parsed.query or parsed.fragment:
+        raise ValueError("Guide figures must be local repository assets")
+    path = (SOURCE.parent / unquote(parsed.path)).resolve()
+    if not path.is_relative_to(ROOT) or path.suffix not in {".svg", ".png"}:
+        raise ValueError("Guide image is outside the repository or has an unsupported format")
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    return path
+
+
+def asset_hashes(ast: dict) -> dict[str, str]:
+    result = {}
+    for image in image_nodes(ast):
+        path = image_path(image["c"][2][0])
+        paths = [path, path.with_suffix(".png")] if path.suffix == ".svg" else [path]
+        for candidate in paths:
+            result[str(candidate.relative_to(ROOT))] = hashlib.sha256(candidate.read_bytes()).hexdigest()
+    return dict(sorted(result.items()))
+
+
 def plain(inlines: list[dict]) -> str:
     parts = []
     for item in inlines:
@@ -106,7 +146,9 @@ def rich(inlines: list[dict]) -> str:
     for item in inlines:
         kind, data = item["t"], item.get("c")
         if kind == "Str":
-            parts.append(html.escape(data))
+            # Liberation Sans lacks the Unicode superscript charge glyphs.
+            # Use real PDF text positioning so chemical charges remain legible.
+            parts.append(html.escape(data).replace("⁺", "<super>+</super>").replace("⁻", "<super>−</super>"))
         elif kind in {"Space", "SoftBreak"}:
             parts.append(" ")
         elif kind == "LineBreak":
@@ -185,6 +227,10 @@ def make_styles() -> dict[str, ParagraphStyle]:
         "prompt", parent=styles["body"], spaceBefore=3, spaceAfter=2,
         keepWithNext=True,
     )
+    styles["caption"] = ParagraphStyle(
+        "caption", parent=styles["body"], fontSize=10, leading=13,
+        textColor=MUTED, spaceBefore=5, spaceAfter=12,
+    )
     return styles
 
 
@@ -228,7 +274,7 @@ class SectionMarker(Flowable):
 
 
 class GuideDocument(BaseDocTemplate):
-    def __init__(self, output, source_hash: str):
+    def __init__(self, output, source_hash: str, assets: dict):
         self.guide_section_label = SECTION_LABELS[0]
         BaseDocTemplate.__init__(
             self, output, pagesize=A4,
@@ -236,7 +282,8 @@ class GuideDocument(BaseDocTemplate):
             topMargin=MARGIN_TOP, bottomMargin=MARGIN_BOTTOM,
             title="COX-LAB: Wie liegt ein Wirkstoff im Protein?",
             author="COX-LAB / CHEMIE mit KI",
-            subject="Forschungsskriptum SEK2 V1.0; Markdown SHA-256 " + source_hash,
+            subject="Forschungsskriptum SEK2 V1.1; Markdown SHA-256 " + source_hash
+                    + "; asset SHA-256 " + json.dumps(assets, sort_keys=True),
             creator="COX-LAB build_research_guide.py",
         )
         frame = Frame(
@@ -258,7 +305,7 @@ class GuideDocument(BaseDocTemplate):
         c.line(MARGIN_X, PAGE_HEIGHT - 16.3 * mm, PAGE_WIDTH - MARGIN_X, PAGE_HEIGHT - 16.3 * mm)
         c.setFillColor(MUTED)
         c.setFont("Guide", 8.1)
-        c.drawString(MARGIN_X, 10.5 * mm, "Skriptum V1.0  |  COX-LAB V0.3/V0.4a")
+        c.drawString(MARGIN_X, 10.5 * mm, "Skriptum V1.1  |  COX-LAB V0.3/V0.4b")
         c.drawRightString(PAGE_WIDTH - MARGIN_X, 10.5 * mm, f"Seite {doc.page}")
         c.restoreState()
 
@@ -325,6 +372,25 @@ def table_flowable(block: dict, styles: dict) -> Table:
     return table
 
 
+def figure_flowable(block: dict, styles: dict):
+    images = list(image_nodes(block))
+    if len(images) != 1:
+        raise ValueError("Each guide figure must contain one explicit image")
+    path = image_path(images[0]["c"][2][0])
+    png = path.with_suffix(".png") if path.suffix == ".svg" else path
+    pixel_width, pixel_height = ImageReader(str(png)).getSize()
+    width = CONTENT_WIDTH
+    height = width * pixel_height / pixel_width
+    if height > PAGE_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM - 55:
+        raise ValueError("Guide figure is too tall for one readable A4 page")
+    picture = PDFImage(str(png), width=width, height=height, hAlign="LEFT", lazy=0)
+    caption_blocks = block["c"][1][1]
+    if any(item["t"] not in {"Plain", "Para"} for item in caption_blocks):
+        raise ValueError("Guide figure caption must be plain prose")
+    caption = " ".join(rich(item["c"]) for item in caption_blocks)
+    return KeepTogether([picture, Paragraph(caption, styles["caption"])])
+
+
 def pdf_story(ast: dict, styles: dict) -> list:
     story = []
     seen_main = False
@@ -344,6 +410,7 @@ def pdf_story(ast: dict, styles: dict) -> list:
                 current_section = data[1][0]
             elif level == 3 and plain(data[2]) in {
                 "Deine Erklärung aufbauen", "Quellen und Datenbasis",
+                "Warum verschiedene Wirkstoffe vergleichen?",
             }:
                 # Longer chapters deliberately split background and work/source
                 # sections instead of producing tiny accidental overflow pages.
@@ -375,7 +442,8 @@ def pdf_story(ast: dict, styles: dict) -> list:
                     ]))
                 index += 1
             else:
-                story.append(Paragraph(rich(data), styles["body"]))
+                paragraph = Paragraph(rich(data), styles["body"])
+                story.append(KeepTogether([paragraph]) if plain(data).startswith("So liest du die Formeln:") else paragraph)
         elif kind == "BlockQuote":
             quote = []
             for quoted in data:
@@ -404,6 +472,8 @@ def pdf_story(ast: dict, styles: dict) -> list:
             story.append(Spacer(1, 3))
         elif kind == "Table":
             story.append(table_flowable(block, styles))
+        elif kind == "Figure":
+            story.append(figure_flowable(block, styles))
         elif kind == "RawBlock":
             match = WORKSPACE_RE.fullmatch(data[1].strip())
             if not match:
@@ -418,7 +488,7 @@ def pdf_story(ast: dict, styles: dict) -> list:
 def build_pdf(ast: dict, source_hash: str, font_dir: Path) -> bytes:
     register_fonts(font_dir)
     target = io.BytesIO()
-    doc = GuideDocument(target, source_hash)
+    doc = GuideDocument(target, source_hash, asset_hashes(ast))
 
     def deterministic_canvas(*args, **kwargs):
         kwargs["invariant"] = 1
@@ -440,6 +510,7 @@ a{color:#125f7b;text-underline-offset:3px;overflow-wrap:anywhere}a:focus-visible
 h1{font-size:2rem;line-height:1.2;color:#17677f;letter-spacing:-.02em;margin:4px 0 28px}h2{font-size:1.45rem;line-height:1.3;margin:0 0 20px}h3{font-size:1.12rem;line-height:1.4;color:#17677f;margin:24px 0 12px}
 .level2{padding-top:28px;margin-top:30px;border-top:1px solid #dce5eb;scroll-margin-top:24px}.level2:first-of-type{padding-top:0;margin-top:0;border-top:0}
 p,ul,ol{margin:14px 0}li{margin:8px 0}code{font:.92em ui-monospace,monospace;background:#eff4f7;border-radius:3px;padding:.1em .3em}
+figure{margin:20px 0;break-inside:avoid}figure img{display:block;width:100%;height:auto}figcaption{font-size:.9rem;line-height:1.55;color:#486370;margin-top:8px}
 table{border-collapse:collapse;width:100%;margin:20px 0;font-size:.93rem;table-layout:fixed}th,td{text-align:left;vertical-align:top;padding:10px 12px;border:1px solid #d5e0e7;overflow-wrap:anywhere}th{background:#e8f1f5;color:#175d75}tbody tr:nth-child(even){background:#f8fafb}td p,th p{margin:0}
 blockquote{margin:20px 0;padding:12px 17px;border-left:4px solid #17677f;background:#eef7fa}blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
 .workspace{height:calc(var(--lines)*2.1rem);margin:7px 0 20px;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.1rem - 1px),#c7d7df calc(2.1rem - 1px),#c7d7df 2.1rem);break-inside:avoid}
@@ -460,6 +531,15 @@ def build_html(ast: dict, source_hash: str) -> bytes:
                 f'aria-label="Platz für eigene Notizen: {count} Zeilen"></div>')
 
     body = WORKSPACE_RE.sub(workspace, body)
+
+    def embed_image(match: re.Match) -> str:
+        path = image_path(html.unescape(match.group(2)))
+        mime = "image/svg+xml" if path.suffix == ".svg" else "image/png"
+        data = base64.b64encode(path.read_bytes()).decode("ascii")
+        return match.group(1) + "data:" + mime + ";base64," + data + match.group(3)
+
+    body = re.sub(r'(<img\b[^>]*\bsrc=")([^"]+)(")', embed_image, body)
+    asset_meta = html.escape(json.dumps(asset_hashes(ast), sort_keys=True), quote=True)
     nav = "\n".join(
         f'<a href="#{section}">{html.escape(label)}</a>'
         for section, label in zip(SECTION_IDS, SECTION_LABELS)
@@ -468,18 +548,54 @@ def build_html(ast: dict, source_hash: str) -> bytes:
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Forschungsskriptum für die Sekundarstufe II: verständlicher Einstieg und Begleitung zu den fünf Forschungsstationen im COX-LAB.">
 <meta name="source-sha256" content="{source_hash}">
-<title>COX-LAB - Forschungsskriptum SEK2 V1.0</title>
+<meta name="asset-sha256" content="{asset_meta}">
+<title>COX-LAB - Forschungsskriptum SEK2 V1.1</title>
 <style>{HTML_STYLE}</style></head>
 <body><div class="page">
-<header class="guide-tools"><p class="kicker">COX-LAB · Forschungsskriptum SEK2 · V1.0</p>
+<header class="guide-tools"><p class="kicker">COX-LAB · Forschungsskriptum SEK2 · V1.1</p>
 <p>Zum Vorbereiten, Mitlesen und Ausdrucken. Die Schreibfelder sind für eigene Notizen auf dem Ausdruck vorgesehen; am Bildschirm kannst du die Notizfelder der App nutzen.</p>
 <div class="actions"><a class="primary" href="{STEM}.pdf" target="_blank" rel="noopener">PDF öffnen</a><a href="{STEM}.md" download>Markdown herunterladen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small"><a href="{STEM}_Material.zip" download>Materialpaket herunterladen (Markdown mit Abbildung, PDF und HTML)</a></p>
 <nav class="contents" aria-label="Abschnitte des Forschungsskriptums">{nav}</nav></header>
 <main>{body}</main>
-<footer>Die Markdown-Datei ist die gemeinsame Inhaltsquelle dieser Lesefassung und des gesetzten PDFs. Skriptum V1.0 für COX-LAB V0.3/V0.4a.</footer>
+<footer>Die Markdown-Datei ist die gemeinsame Inhaltsquelle dieser Lesefassung und des gesetzten PDFs. Skriptum V1.1 für COX-LAB V0.3/V0.4b.</footer>
 </div></body></html>
 '''
     return output.encode("utf-8")
+
+
+def build_bundle(ast: dict, outputs: dict[str, bytes]) -> bytes:
+    """Keep the Markdown's relative figure link intact for local editing."""
+    entries = {
+        str(SOURCE.relative_to(ROOT)): SOURCE.read_bytes(),
+        "LIESMICH.txt": (
+            "COX-LAB Forschungsskriptum SEK2 V1.1\n\n"
+            "Die Dateien liegen unter docs/unterricht/. PDF oder HTML lassen sich\n"
+            "direkt oeffnen. Die HTML-Lesefassung enthaelt die Abbildung bereits.\n"
+            "Die Markdown-Datei verweist relativ auf assets/unterricht/.\n"
+            "Bitte beim Bearbeiten diese Ordnerstruktur beibehalten, damit die\n"
+            "Abbildung auch im Markdown angezeigt werden kann.\n\n"
+            "Das Paket enthaelt das Skriptum, keine lokale Kopie der 3D-App.\n"
+        ).encode("utf-8"),
+    }
+    for name, content in outputs.items():
+        if name.endswith(".html"):
+            # The extracted copy must not offer a missing, recursive ZIP of itself.
+            content = re.sub(
+                r'<p class="small"><a href="[^"]+_Material\.zip" download>.*?</a></p>\n',
+                "", content.decode("utf-8"),
+            ).encode("utf-8")
+        entries[str((OUTPUT / name).relative_to(ROOT))] = content
+    for relative in asset_hashes(ast):
+        entries[relative] = (ROOT / relative).read_bytes()
+    target = io.BytesIO()
+    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for name, content in sorted(entries.items()):
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 2, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, content)
+    return target.getvalue()
 
 
 def main() -> None:
@@ -492,6 +608,7 @@ def main() -> None:
         f"{STEM}.pdf": build_pdf(ast, source_hash, args.font_dir),
         f"{STEM}.html": build_html(ast, source_hash),
     }
+    outputs[f"{STEM}_Material.zip"] = build_bundle(ast, outputs)
     mismatches = []
     for name, content in outputs.items():
         path = OUTPUT / name
