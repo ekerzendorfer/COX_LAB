@@ -1,6 +1,6 @@
 # Entwicklungsplan COX-LAB
 
-Stand: 2. Dezember 2026. Arbeitsgrundlage sind die angenommene Konzeptprüfung V0.2, die erfolgreiche Autorenprüfung von V0.3 und die grundsätzliche Autorenfreigabe der Lernbegleitung V0.4a.
+Stand: 2. Dezember 2026. Arbeitsgrundlage sind die angenommene Konzeptprüfung V0.2, die erfolgreiche Autorenprüfung von V0.3 und die Autorenfreigaben der Lernbegleitung V0.4a/V0.4b.
 
 COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bindungstaschen, molekularen Wechselwirkungen und den Grenzen von Strukturmodellen geben. Die Entwicklung beginnt mit einer gekennzeichneten experimentellen Referenz. KI-Vorhersagen werden später mit eigener Herkunft und eigenen Qualitätsangaben ergänzt.
 
@@ -79,6 +79,8 @@ Der Autor bestätigt die Einbindung des Skriptums und seine Begleitung durch die
 Station 3 stellt die chemischen Bereiche von S-Ibuprofen dar. Die neutrale COOH-Form und das Carboxylat behalten dieselbe S-Konfiguration. Der Bezug auf wässriges Milieu bei etwa pH 7,4 erklärt die überwiegende Carboxylat-Form, bestimmt aber nicht automatisch die Protonierung in der Bindungstasche. Die gemeinsame negative Ladung der beiden Sauerstoffatome, Wasser, passende Partner und räumliche Ausrichtung werden in die Erklärung einbezogen. Kurze Abstände ergeben weiterhin keine Rangfolge von Bindungsenergien.
 
 Die erweiterte Lernbegleitung liegt als Markdown, PDF mit 14 Seiten und eigenständige HTML-Datei vor. Ein ZIP enthält zusätzlich die zur Markdown-Datei gehörende Abbildung. Alle fünf Stationen behalten ihre Aufgaben und verlinken auf die überarbeitete Fassung. Der Referenzdatensatz und der Viewer bleiben unverändert.
+
+Der Autor hat am 02.12.2026 alle drei Prüfgruppen der V0.4b-Lernbegleitung bestanden und die Freigabe ausdrücklich erteilt. Er bestätigt den didaktischen Mehrwert für Einstieg und Einordnung der Untersuchung. Die Lernbegleitung ist damit abgenommen; eine Erprobung mit Lernenden und der tatsächliche KI-Lauf bleiben getrennte nächste Schritte.
 
 Der zweite Teil von V0.4b bereitet die tatsächliche Durchführung des Piloten vor: ein Notebook für eine GPU-Laufzeit, ein auf festgelegte Quellen bezogener Runner und ein Validator für das Rückgabepaket. Hier sind weder die notwendige GPU noch eine eingerichtete Boltz-Laufzeit verfügbar; **es wurde kein neuer Modelllauf ausgeführt**. Die automatisierten Offline-Prüfungen des Laufwegs sind keine Prüfung des eigentlichen Boltz-Modells.
 

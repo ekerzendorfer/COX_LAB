@@ -4,7 +4,7 @@ Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstruktu
 
 ## V0.4b – Medizinischer Einstieg, Ibuprofenchemie und ausführbarer Pilotweg
 
-**Zur Autorenprüfung vorbereitet.** Das Forschungsskriptum V1.1 ergänzt den lebensweltlichen Zusammenhang zwischen COX-Hemmung, erwünschter Wirkung und möglichen Nebenwirkungen. COX-1 und COX-2 werden mit ihren Schutz- und Regulationsfunktionen erklärt. Der Vergleich mit Celecoxib führt zur Frage nach Selektivität, ohne aus einer Struktur die klinische Wirksamkeit oder Sicherheit abzuleiten.
+**Lernbegleitung vom Autor freigegeben (02.12.2026): „1–3 bestanden, V0.4b-Lernbegleitung freigegeben.“** Der Autor bestätigt den didaktischen Mehrwert der Ergänzungen für Einstieg und Einordnung. Das Forschungsskriptum V1.1 ergänzt den lebensweltlichen Zusammenhang zwischen COX-Hemmung, erwünschter Wirkung und möglichen Nebenwirkungen. COX-1 und COX-2 werden mit ihren Schutz- und Regulationsfunktionen erklärt. Der Vergleich mit Celecoxib führt zur Frage nach Selektivität, ohne aus einer Struktur die klinische Wirksamkeit oder Sicherheit abzuleiten.
 
 In Station 3 zeigt eine eigens erzeugte Strukturabbildung S-Ibuprofen als neutrale Carbonsäure und als Carboxylat mit derselben S-Konfiguration. Der überwiegend unpolare Kohlenwasserstoffbereich und die polare beziehungsweise geladene Gruppe sind markiert. Der Text unterscheidet wässriges Milieu bei etwa pH 7,4 von der lokalen Umgebung einer Bindungstasche. Die Gesamtladung −1 ist beim Carboxylat über beide Sauerstoffatome verteilt. Atomabstände bleiben geometrische Hinweise und werden nicht als Bindungsenergie oder Rangfolge der Kontaktstärken ausgegeben.
 
