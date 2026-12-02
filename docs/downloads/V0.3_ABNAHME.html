@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="COX-LAB V0.3: drei Prüfgruppen für Forschungsprotokoll, Abbildungsexport und Ansichtsimport sowie didaktische Passung. Direkt im Browser lesbar und als PDF druckbar.">
+  <meta name="app-commit" content="e426b2d80efd4c1624750b1df19de76efdb5793a">
+  <title>COX-LAB V0.3 – Autorenabnahme</title>
+  <style>
+    :root{font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20333e;background:#edf2f5;color-scheme:light}
+    *{box-sizing:border-box}body{margin:0}.page{max-width:980px;margin:32px auto;padding:0 24px}
+    header,main{background:white;border:1px solid #d6e0e6;border-radius:12px;padding:26px 32px}
+    header{border-top:5px solid #17677f;margin-bottom:24px}.kicker{color:#17677f;font-size:.82rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.actions a,.actions button{font:inherit;font-weight:650;display:inline-block;padding:10px 16px;border:1px solid #17677f;border-radius:7px;text-decoration:none;background:white;color:#175d75;cursor:pointer}.actions .primary{background:#17677f;color:white}
+    a{color:#125f7b;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c78000;outline-offset:3px}
+    .group-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.92rem}.group-nav a{min-width:36px;text-align:center;padding:5px 10px;border:1px solid #c2d4de;border-radius:5px;text-decoration:none}
+    h1{font-size:1.8rem;line-height:1.25;letter-spacing:-.02em}h2{font-size:1.35rem;line-height:1.35;margin-top:38px;padding-top:12px;border-top:1px solid #dce5eb;scroll-margin-top:20px}h3{font-size:1.1rem}
+    p,ul,ol{margin:14px 0}li{margin:7px 0}code{font:.92em ui-monospace,monospace;background:#eff4f7;border-radius:3px;padding:.1em .3em;overflow-wrap:anywhere}
+    .table-scroll{width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:11px 13px;border:1px solid #d5e0e7}th{background:#e8f1f5}caption{text-align:left;font-weight:650;margin-bottom:8px}
+    blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;background:#eef7fa}.small,footer{font-size:.87rem;color:#425b68}footer{margin:20px 6px;overflow-wrap:anywhere}
+    .task-list{list-style:none;padding:0}.task-list label{display:flex;gap:10px;align-items:center;padding:12px 14px;background:#eef7fa;border:1px solid #c8dfe8;border-radius:7px;cursor:pointer}.task-list input{width:20px;height:20px;flex:0 0 auto;accent-color:#17677f}
+    .note{padding:12px 16px;background:#f3f6f8;border-left:3px solid #77909e}
+    @media(max-width:600px){:root{font-size:16px}.page{margin:12px auto;padding:0 10px}header,main{padding:20px 17px;border-radius:8px}.actions{display:grid;grid-template-columns:1fr}.actions a{text-align:center}h1{font-size:1.5rem}th,td{padding:8px}}
+    @page{size:auto;margin:17mm}
+    @media print{:root{background:white;color:black;font-size:10.5pt;line-height:1.4}.page{max-width:none;margin:0;padding:0}header,footer,.no-print{display:none}main{border:0;padding:0}h1{font-size:20pt}h2{font-size:15pt;break-after:avoid;margin-top:22pt}h3{break-after:avoid}table{font-size:9.5pt}th,td{padding:7pt}.table-scroll{overflow:visible}blockquote,tr,.task-list,.note{break-inside:avoid}a{color:black}.task-list input{width:14px;height:14px}}
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="kicker">COX-LAB · V0.3 · Autorenabnahme offen</p>
+    <p><strong>Drei Prüfgruppen für den nächsten freigegebenen Stand.</strong></p>
+    <p>Prüfe das Forschungsprotokoll, den neuen Bildexport mit wiederherstellbarer Ansicht und die Eignung für Unterricht und Artikel.</p>
+    <div class="actions">
+      <a class="primary" href="https://raw.githack.com/ekerzendorfer/COX_LAB/e426b2d80efd4c1624750b1df19de76efdb5793a/index.html" target="_blank" rel="noopener noreferrer">V0.3-Prüffassung öffnen</a>
+      <button type="button" onclick="window.print()">Drucken / als PDF speichern</button>
+    </div>
+    <p class="small">App und Prüfprotokoll am besten in zwei Tabs öffnen. Plane etwa 10–15 Minuten ein; das ist ein Richtwert für die Bedienprüfung. Alle benötigten Testdateien erzeugst du in der App.</p>
+    <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen">
+      <span>Prüfgruppen:</span>
+      <a href="#pruefung-1" title="1. Forschungsprotokoll und Messwerte">1</a>
+      <a href="#pruefung-2" title="2. Abbildung exportieren und Ansicht wiederherstellen">2</a>
+      <a href="#pruefung-3" title="3. Didaktik und Artikelabbildung">3</a>
+    </nav>
+  </header>
+  <main>
+    <h1>COX-LAB V0.3 – Autorenabnahme</h1>
+    <p><strong>Anleitung: 02.12.2026. V0.3-Prüffassung – Autorenabnahme offen.</strong></p>
+    <p><strong><a href="https://raw.githack.com/ekerzendorfer/COX_LAB/e426b2d80efd4c1624750b1df19de76efdb5793a/index.html" target="_blank" rel="noopener noreferrer">COX-LAB V0.3 im Browser öffnen</a></strong></p>
+    <p>V0.2b ist bereits vollständig abgenommen. Diese drei Gruppen prüfen die neuen Funktionen von V0.3. Grundlage bleibt die experimentelle Referenz <strong>4PH9: Maus-COX-2 mit S-Ibuprofen</strong>.</p>
+    <p>Verwende für den gesamten Durchlauf den oben verlinkten festen Stand <code>e426b2d</code>. Er bleibt unabhängig von späteren Änderungen am Entwicklungszweig erreichbar. Eine Umstellung von GitHub Pages ist dafür nicht nötig.</p>
+    <p class="note"><strong>Vorbereitung:</strong> Falls raw.githack zuerst eine Seite mit <strong>External Content Notice</strong> anzeigt, führt <strong>Open the page</strong> zur Prüffassung. Warte anschließend, bis das Molekül erscheint. Falls bereits eigene Forschungsnotizen vorhanden sind, sichere sie vor neuen Eingaben über <strong>Protokoll als Markdown</strong>. Nutze während des Durchlaufs denselben App-Link und Browser; Notizen werden im jeweiligen Browserspeicher gehalten.</p>
+
+    <section aria-labelledby="pruefung-1">
+      <h2 id="pruefung-1">1. Forschungsprotokoll und Messwerte</h2>
+      <ol>
+        <li>Öffne <strong>Forschungsprotokoll</strong>. Wähle <strong>Vermuten</strong> und schreibe einen eigenen Satz in das Notizfeld. Für den reinen Bedienungstest genügt beispielsweise: „Meine Prüfnotiz soll nach dem Neuladen erhalten bleiben.“</li>
+        <li>Wechsle zu <strong>Beobachten</strong> und klicke <strong>Passende Modellansicht zeigen</strong>. Die App zeigt die zugehörige Untersuchungsansicht. Wähle rechts unter <strong>Proteinuntereinheit</strong> die <strong>Untereinheit A</strong>.</li>
+        <li>Gehe zum Forschungsprotokoll zurück und klicke <strong>Messwerte übernehmen</strong>. Die drei Werte für A erscheinen unter <strong>Übernommene Messwerte</strong>.</li>
+        <li>Wähle bei der Modelldarstellung <strong>Untereinheit B</strong>. Klicke im Forschungsprotokoll erneut <strong>Messwerte übernehmen</strong>. Jetzt müssen A und B getrennt erhalten bleiben. Vergleiche die Werte mit der Tabelle unten.</li>
+        <li>Wechsle zwischen den Forschungsstationen. Deine Vermutung und beide Messwertgruppen bleiben erhalten. Die fünf Stationen sind frei anwählbar, auch wenn einzelne Notizfelder leer bleiben.</li>
+        <li>Lade die Browserseite einmal neu. Öffne wieder <strong>Forschungsprotokoll</strong> und <strong>Vermuten</strong>. Prüfe deine Notiz und die Messwertgruppen für A und B.</li>
+        <li>Klicke <strong>Protokoll als Markdown</strong> und öffne die heruntergeladene Datei <code>COX_LAB_V03_Forschungsprotokoll.md</code> in einem Texteditor. Sie soll deine Notiz, die fünf Stationsüberschriften, beide Untereinheiten und alle sechs Messwerte enthalten.</li>
+      </ol>
+      <div class="table-scroll" role="region" aria-label="Referenzwerte für die Messwertübernahme" tabindex="0">
+        <table>
+          <caption>Kontrollwerte der ausgewählten Atompaare</caption>
+          <thead><tr><th scope="col">Proteinatom</th><th scope="col">A: Abstand zu IBP-O2</th><th scope="col">B: Abstand zu IBP-O1</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Arg120 · NH2</th><td>3,01 Å</td><td>2,71 Å</td></tr>
+            <tr><th scope="row">Tyr355 · OH</th><td>2,42 Å</td><td>2,44 Å</td></tr>
+            <tr><th scope="row">Ser530 · OG</th><td>9,27 Å</td><td>9,21 Å</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Im Markdown-Export können die Zahlen einen Dezimalpunkt verwenden. Die gewählten Ligandenatome heißen in A <strong>O2</strong> und in B <strong>O1</strong>.</p>
+      <p><strong>Soll:</strong> Eigene Notizen überstehen Stationswechsel und – bei verfügbarem Browserspeicher – Neuladen. A und B werden ausdrücklich übernommen und getrennt dokumentiert. Der Download stimmt mit deinen Einträgen und den übernommenen Werten überein.</p>
+      <p class="note"><strong>Falls eine Speichermeldung erscheint:</strong> Sichere die Notizen schon vor dem Neuladen als Markdown und notiere den Wortlaut der Meldung. Bei gesperrtem Browserspeicher ist keine dauerhafte Wiederherstellung zu erwarten.</p>
+      <ul class="task-list"><li><label><input id="passed-1" type="checkbox"><strong>Gruppe 1 bestanden.</strong></label></li></ul>
+    </section>
+
+    <section aria-labelledby="pruefung-2">
+      <h2 id="pruefung-2">2. Abbildung exportieren und Ansicht wiederherstellen</h2>
+      <ol>
+        <li>Öffne <strong>Abbildung &amp; Ansicht</strong> und klicke auf die Vorlage <strong>Bindungstasche A</strong>.</li>
+        <li>Klicke <strong>Vorschau erstellen</strong>. Prüfe, ob das Molekül sichtbar ist und Bildausschnitt sowie Beschriftungen gut lesbar sind.</li>
+        <li>Lade über <strong>PNG herunterladen</strong>, <strong>Legende als Text</strong> und <strong>Ansicht als JSON</strong> die drei zusammengehörigen Dateien herunter. Öffne das PNG: Es soll die Vorschau wiedergeben und <strong>2400 × 1800 Pixel</strong> groß sein. Die Legende soll Untereinheit A, Strukturquelle und die gewählte Darstellung passend beschreiben.</li>
+        <li>Schließe den Dialog. Drehe und zoome das Molekül deutlich anders und wähle anschließend <strong>Untereinheit B</strong>. So ist eine erkennbare Änderung gegenüber der gespeicherten Ansicht hergestellt.</li>
+        <li>Öffne <strong>Abbildung &amp; Ansicht</strong> erneut. Wähle bei <strong>Gespeicherte Ansicht laden</strong> die gerade aus dem Viewer heruntergeladene JSON-Datei.</li>
+        <li>Prüfe, ob wieder <strong>Untereinheit A</strong> und die gespeicherte Bindungstasche erscheinen. Erstelle eine neue Vorschau und vergleiche sie mit dem ersten PNG: Blickrichtung, wissenschaftlicher Ausschnitt und Beschriftungen sollen wieder zusammenpassen.</li>
+        <li>Schließe den Dialog und prüfe kurz, ob Drehen und Zoomen normal funktionieren. Die Bildausgabe darf die Bildschirmansicht nicht dauerhaft vergrößern, beschneiden oder verstellen.</li>
+      </ol>
+      <p><strong>Soll:</strong> Das PNG enthält die tatsächliche Molekülansicht. Bild, Legende und JSON gehören zum selben erfassten Zustand. Der Import stellt Auswahl und Kamera wieder her. Beim Export werden Größenänderungen anschließend zurückgenommen.</p>
+      <p class="note"><strong>Die richtige JSON-Datei:</strong> Verwende die Ausgabe von <strong>Ansicht als JSON</strong>. Das Darstellungsprotokoll der separat vorbereiteten Artikelabbildung gehört zu deren Plot-Skript und ist keine importierbare Viewer-Ansichtsdatei.</p>
+      <p class="small">Bei einem anderen Fensterformat sind Ränder oder eine andere Projektion auf dem Bildschirm möglich. Vergleiche für die Wiederherstellung besonders die beiden Exportvorschauen. Eine pixelgenaue Übereinstimmung zwischen unterschiedlichen Browsern oder Geräten ist nicht das Prüfkriterium.</p>
+      <ul class="task-list"><li><label><input id="passed-2" type="checkbox"><strong>Gruppe 2 bestanden.</strong></label></li></ul>
+    </section>
+
+    <section aria-labelledby="pruefung-3">
+      <h2 id="pruefung-3">3. Didaktik und Artikelabbildung</h2>
+      <ol>
+        <li>Lies im <strong>Forschungsprotokoll</strong> die fünf Stationen <strong>Vermuten, Beobachten, Erklären, Gegenprüfen, Schlussfolgern</strong>. Beurteile, ob die Aufgaben für deine konkrete SEK2-Zielgruppe verständlich sind und Beobachtung, chemische Deutung und Schlussfolgerung sinnvoll unterscheiden.</li>
+        <li>Wähle <strong>Gegenprüfen</strong>. Es erscheinen die beiden Quellenkarten <strong>Was die Struktur zeigt</strong> und <strong>Was zusätzlich experimentell geprüft wurde</strong>. Beim Wechsel zu einer anderen Station werden sie wieder ausgeblendet.</li>
+        <li>Prüfe die Verständlichkeit der Gegenüberstellung: Die Struktur zeigt S-Ibuprofen in Maus-COX-2. Der zusätzliche Versuch an Y355F liefert unter den untersuchten Bedingungen einen Bindungshinweis, aber keine Hemmung im Aktivitätstest; hierfür wurde ein R/S-Gemisch verwendet. Die Quellen sind verlinkt. Für diese Bedienprüfung ist kein vollständiges Lesen der Publikation nötig.</li>
+        <li>Öffne <strong>Abbildung &amp; Ansicht</strong>. Lade unter der vorbereiteten Artikelabbildung <strong>Artikelabbildung als PNG</strong>, <strong>Artikelabbildung als SVG</strong> und <strong>Legende zur Artikelabbildung</strong> herunter.</li>
+        <li>Öffne die Dateien. Das vorbereitete PNG hat <strong>3600 × 2000 Pixel</strong>. Links stehen die beiden Untereinheiten als Cα-Spuren mit den Ligandenpositionen; rechts der Ligand und die beiden ausgewählten Protein-Messatome. Die Messlinien sind mit <strong>3,01 Å</strong> und <strong>2,42 Å</strong> beschriftet. Das SVG zeigt denselben Inhalt.</li>
+        <li>Beurteile Lesbarkeit und Eignung des Entwurfs für den Artikel. Die Legende soll die tatsächlich gezeigten Teilbilder beschreiben und deutlich machen, dass aus den Abständen allein keine Bindungs- oder Hemmungsstärke folgt.</li>
+      </ol>
+      <p><strong>Soll:</strong> Der Forschungsweg unterstützt eine eigene begründete Aussage. Strukturbeobachtung und zusätzlicher Funktionsversuch bleiben fachlich unterscheidbar. Die vorbereitete Artikelabbildung und ihre Legende passen zusammen; die endgültige Bildauswahl erfolgt im Artikelchat.</p>
+      <p class="small">Die Artikelabbildung ist eine gesondert berechnete Koordinatenprojektion. Rechts sind zwei ausgewählte Protein-Messatome und der Ligand dargestellt, keine vollständige Bindungstasche. Dieser Download prüft einen anderen Abbildungsweg als der Live-PNG-Export in Gruppe 2.</p>
+      <ul class="task-list"><li><label><input id="passed-3" type="checkbox"><strong>Gruppe 3 bestanden.</strong></label></li></ul>
+    </section>
+
+    <h2 id="rueckmeldung">Rückmeldung und Freigabe</h2>
+    <p>Wenn alle drei Gruppen passen, genügt:</p>
+    <blockquote><p><strong>1–3 bestanden, COX-LAB V0.3 freigegeben.</strong></p></blockquote>
+    <p>Bei einer Abweichung nenne die <strong>Gruppe und Schrittnummer</strong>, den letzten Bedienschritt und die sichtbare Meldung. Für ein Darstellungsproblem helfen ein Screenshot und bei Gruppe 2 das erzeugte PNG. Hinweise zur Formulierung oder zur Artikelabbildung kannst du gesondert ergänzen.</p>
+    <p class="small">Die Häkchen dienen als Merkhilfe im geöffneten Tab. Sichere ein ausgefülltes Prüfprotokoll bei Bedarf über <strong>Drucken / als PDF speichern</strong>; die Häkchen werden nicht dauerhaft gespeichert. Die Forschungsnotizen in der App haben ihre eigene Speicherung.</p>
+    <div class="actions no-print"><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+  </main>
+  <footer>
+    <p>Grundlage: <a href="https://github.com/ekerzendorfer/COX_LAB/blob/e426b2d80efd4c1624750b1df19de76efdb5793a/docs/V0.3_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.3-Abnahme- und Prüfstand</a> · <a href="https://github.com/ekerzendorfer/COX_LAB/pull/3" target="_blank" rel="noopener noreferrer">Entwicklungs-PR #3</a>.</p>
+    <p>Gestaltung und Prüfablauf entsprechen dem HTML-Protokoll aus PROTEINLABOR. Diese Datei ist eigenständig und zum lokalen Öffnen geeignet; App und Quellen werden über die enthaltenen Links aufgerufen.</p>
+  </footer>
+</div>
+</body>
+</html>
