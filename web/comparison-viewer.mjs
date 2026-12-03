@@ -8,9 +8,9 @@ import { proteinPdb, makeLigandSpecs } from './viewer.mjs';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS, checkedComparisonState,
   datasetFor, ligandInstance, comparisonContact,
-} from './comparison-data.mjs?v=0.4e';
+} from './comparison-data.mjs?v=0.4e.1';
 import { formatDistance } from './reference.mjs';
-import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.4e';
+import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.4e.1';
 
 const COLORS = Object.freeze({
   background: '#101b2a', protein: '#8cabb7', context: '#506777',
@@ -184,9 +184,10 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
           item.model.setStyle(byIds(pocketAtoms(active).map((atom) => atom.id)), {
             line: { color: state.dimProtein ? '#3d5364' : '#688393', linewidth: 1 },
           }, true);
+          // Both anchors remain recognizable when a contact is selected, also
+          // when the moving display copy hands over to this exact static pose.
           const visibleHotspots = active.mapping.hotspots.filter((row) =>
-            state.contactId ? row.historical_id === comparisonContact(active, state.contactId).historical_id
-              : ['Arg120', 'Tyr355'].includes(row.historical_id));
+            ['Arg120', 'Tyr355'].includes(row.historical_id));
           for (const hotspot of visibleHotspots) {
             item.model.setStyle(byIds(hotspot.atom_ids), {
               stick: { radius: .12, colorfunc: colors(COLORS.protein) },
@@ -236,6 +237,10 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
         addLabel(historical_id + ' · ' + atomA.label_atom_id, point(atomA), { x: 14, y: -21 });
         addLabel('Ibuprofen · ' + atomB.label_atom_id, point(atomB), { x: 14, y: 23 });
         addLabel(formatDistance(distance) + ' Å', centroid([atomA, atomB]), { x: 0, y: -38 }, true, COLORS.measure);
+        const otherContactId = state.contactId === 'arg120' ? 'tyr355' : 'arg120';
+        const otherContact = comparisonContact(active, otherContactId);
+        addLabel(otherContact.historical_id, point(otherContact.atomA),
+          otherContactId === 'arg120' ? { x: -84, y: -25 } : { x: 14, y: 34 });
       }
     } else if (state.showLabels) {
       const ligand = ligandInstance(active).atoms;
@@ -371,11 +376,17 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     for (const item of models) {
       item.model.setStyle({}, {});
       if (item.kind !== 'protein') continue;
-      // Deliberately opened local excerpt: no opaque cartoon, no corridor wall,
-      // no hidden assertion that the schematic path traverses the intact enzyme.
-      item.model.setStyle(byIds(visible.map((atom) => atom.id)), {
-        line: { color: '#607c8b', linewidth: 1 },
+      // Respect the same protein-opacity choice as the static pocket. The
+      // illustrative corridor stays open, so the opaque moving ligand remains
+      // readable without suggesting a path through an intact protein wall.
+      const contextIds = active.structure.atoms.filter((atom) => atom.group === 'ATOM'
+        && !omitted.has(atom.label_seq_id)).map((atom) => atom.id);
+      item.model.setStyle(byIds(contextIds), {
+        cartoon: { color: COLORS.protein, opacity: state.dimProtein ? .06 : .55 },
       });
+      item.model.setStyle(byIds(visible.map((atom) => atom.id)), {
+        line: { color: state.dimProtein ? '#3d5364' : '#688393', linewidth: 1 },
+      }, true);
       for (const hotspot of active.mapping.hotspots.filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))) {
         const ids = hotspot.atom_ids.filter((id) => !omitted.has(active.byId.get(id).label_seq_id));
         if (ids.length) item.model.setStyle(byIds(ids), {
@@ -446,17 +457,18 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     return getDiagnostics();
   }
 
-  /** Finish or cancel; both restore the unchanged, exact original model. */
-  function endApproach() {
+  /** Restore exact source atoms; successful completion keeps the animation view. */
+  function endApproach({ preserveCamera = false } = {}) {
     if (!approach) return getDiagnostics();
     const previous = approach;
+    const finalCamera = preserveCamera ? [...viewer.getView()] : previous.previousCamera;
     approach = null;
     if (canvas?.style) canvas.style.pointerEvents = previous.previousPointerEvents;
     if (!destroyed) viewer.removeModel(previous.model);
     if (!destroyed && !contextLost && data && state) {
       verifyCoordinates();
       style();
-      viewer.setView(previous.previousCamera);
+      viewer.setView(finalCamera);
       viewer.render();
     }
     return getDiagnostics();

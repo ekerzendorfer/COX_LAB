@@ -1,0 +1,49 @@
+{
+  "version": "0.4e.1",
+  "date": "2026-12-03",
+  "environment": "Chrome cloud browser, managed Sites local preview",
+  "author_acceptance": "pending_targeted_three_groups",
+  "previous_v04e_author_acceptance": "all_five_groups_passed_2026-12-03",
+  "automated_checks": {
+    "javascript_tests": { "passed": 50, "failed": 0 },
+    "python_tests": { "passed": 151, "failed": 0 },
+    "new_renderer_tests": 2,
+    "new_cox1_celecoxib_review_tests": 6,
+    "web_build": "passed",
+    "claims_webgl_pixel_verification": false
+  },
+  "renderer_verified": [
+    "Every rendered camera during successful animation handover equals the exact final animation view",
+    "Default cancellation restores the pre-animation camera",
+    "The moving copy ends at the exact original ligand coordinates for experiment and run2",
+    "Arg120 and Tyr355 keep their coordinates and remain visible when either contact is selected",
+    "Selected contact line endpoints and distance belong to the unchanged active source",
+    "No contact line, distance label or active measurement is present during motion",
+    "Protein cartoon opacity respects dimProtein and matches the static pocket at completion",
+    "The explicitly illustrative corridor remains open and the moving ligand remains opaque"
+  ],
+  "browser_verified": [
+    "Reference and comparison pages load V0.4e.1 from the managed local preview",
+    "Switching to run2 updates the source-specific endpoint caption and original contact values",
+    "Existing no-WebGL fallback remains usable; animation controls stay disabled",
+    "The new HTML protocol displays exactly three initially open groups",
+    "Selecting all three form groups produces the correct V0.4e.1 reply and count",
+    "The deliberately labelled technical form test survives reload",
+    "All temporary form selections are reset to open and the test name is cleared",
+    "Desktop protocol layout was visually inspected"
+  ],
+  "code_reviewed": [
+    "Successful playback finishes at progress 1 before calling endApproach with preserveCamera",
+    "Cancellation, source/focus change, reset and graphics errors retain the default cancellation path",
+    "V0.4d and V0.4e comparison notes retain their storage key and accepted versions",
+    "Previously accepted view exports remain readable",
+    "Entry pages and changed module imports use the same V0.4e.1 cache key"
+  ],
+  "browser_limit": {
+    "webgl_available": false,
+    "also_affects_previous_reference_viewer": true,
+    "animation_pixels_verified": false,
+    "remaining": "Targeted author review of protein visibility, camera continuity and endpoint label readability on the working WebGL device"
+  },
+  "publication_verification": "Public Pages deployment and served-file checks are reported separately after publication; this file records the completed local preview and automated checks."
+}

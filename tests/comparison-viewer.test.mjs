@@ -48,7 +48,7 @@ function harness() {
     querySelector: (selector) => { assert.equal(selector, 'canvas'); return canvases[0] || null; },
   };
   const scene = {
-    models: [], shapes: [], labels: [], renderCalls: 0, destroyCalls: 0,
+    models: [], shapes: [], labels: [], renderCalls: 0, renderedViews: [], destroyCalls: 0,
     view: [0, 0, 0, 1, 0, 0, 0, 1],
     addModel() { const model = new realMol.GLModel(this.models.length); this.models.push(model); return model; },
     removeModel(model) { this.models = this.models.filter((item) => item !== model); },
@@ -75,7 +75,7 @@ function harness() {
     },
     zoom(factor) { this.view[3] *= factor; },
     setSlab(near, far) { this.slab = [near, far]; },
-    render() { this.renderCalls += 1; return this; },
+    render() { this.renderCalls += 1; this.renderedViews.push(this.getView()); return this; },
     resize() { return this; },
     destroy() { this.destroyCalls += 1; },
   };
@@ -249,7 +249,7 @@ test('molecule-only focus removes active measurements and context while retainin
   adapter.destroy();
 });
 
-test('schematic playback changes only a separate rigid display copy and restores exact source and camera', () => {
+test('schematic playback changes only a separate rigid display copy and cancellation restores source and camera', () => {
   const { adapter, scene, clicks, canvas } = harness();
   const sourceBefore = JSON.stringify(data);
   adapter.setData(data);
@@ -305,6 +305,96 @@ test('schematic playback changes only a separate rigid display copy and restores
     assert.deepEqual(sourceAtoms.map((atom) => [atom.x, atom.y, atom.z]), sourceCoordinates);
   }
   assert.equal(JSON.stringify(data), sourceBefore);
+  adapter.destroy();
+});
+
+test('completed animation keeps its final camera, both anchors and the selected exact contact through static handover', () => {
+  const { adapter, scene, canvas } = harness();
+  adapter.setData(data);
+  const sourceBefore = JSON.stringify(data);
+  for (const datasetId of ['experiment', 'run2']) {
+    const dataset = datasetFor(data, datasetId);
+    const anchorIds = new Set(dataset.mapping.hotspots
+      .filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))
+      .flatMap((row) => row.atom_ids));
+    for (const contactId of ['arg120', 'tyr355']) {
+      const selected = state(datasetId, { contactId, overlay: true, dimProtein: false });
+      adapter.renderState(selected, { resetCamera: true });
+      const pocketCamera = scene.getView();
+      adapter.beginApproach();
+      adapter.setApproachProgress(.5);
+      assert.equal(adapter.getDiagnostics().activeMeasurement, null);
+      assert.equal(scene.shapes.length, 0);
+      assert.equal(scene.labels.some((label) => label.text.includes('Å')), false);
+      const protein = scene.models[0];
+      const anchors = protein.selectedAtoms({}).filter((atom) => anchorIds.has(atom.properties.coxAtomId));
+      assert.equal(anchors.length, anchorIds.size);
+      assert.ok(anchors.every((atom) => atom.style.stick && atom.style.sphere), 'Both anchors stay visible during motion');
+      const anchorCoordinates = anchors.map((atom) => [atom.x, atom.y, atom.z]);
+      adapter.setApproachProgress(1);
+      const finalCamera = scene.getView();
+      assert.notDeepEqual(finalCamera, pocketCamera, 'Test distinguishes the approach and old pocket cameras');
+      const movingEndpoint = scene.models.at(-1).selectedAtoms({}).map((atom) => ({
+        id: atom.properties.coxAtomId, xyz: [atom.x, atom.y, atom.z],
+      }));
+      const renderCount = scene.renderedViews.length;
+      const finished = adapter.endApproach({ preserveCamera: true });
+      adapter.renderState(selected);
+      assert.equal(finished.approachActive, false);
+      assert.equal(canvas.style.pointerEvents, '');
+      assert.deepEqual(scene.getView(), finalCamera);
+      assert.ok(scene.renderedViews.slice(renderCount).every((view) =>
+        JSON.stringify(view) === JSON.stringify(finalCamera)), 'No transient render restores the old camera');
+      assert.deepEqual(anchors.map((atom) => [atom.x, atom.y, atom.z]), anchorCoordinates);
+      assert.ok(anchors.every((atom) => atom.style.stick && atom.style.sphere), 'Selecting a contact does not hide the other anchor');
+      for (const movingAtom of movingEndpoint) {
+        const source = dataset.byId.get(movingAtom.id);
+        assert.deepEqual(movingAtom.xyz, source.xyz);
+        const restored = scene.selectedAtoms({}).find((atom) =>
+          !atom.properties.coxOverlay && atom.properties.coxAtomId === source.id);
+        assert.deepEqual([restored.x, restored.y, restored.z], movingAtom.xyz, 'Original replaces display copy in exactly the same position');
+      }
+      const contact = comparisonContact(dataset, contactId);
+      assert.deepEqual(finished.activeMeasurement, {
+        datasetId, atomAId: contact.atomA.id, atomBId: contact.atomB.id, distanceAngstrom: contact.distance,
+      });
+      const line = scene.shapes.find((shape) => shape.kind === 'cylinder');
+      assert.deepEqual(line.start, point(contact.atomA));
+      assert.deepEqual(line.end, point(contact.atomB));
+      assert.ok(scene.labels.some((label) => label.text.includes('Å')));
+      assert.ok(scene.labels.some((label) => label.text.startsWith('Arg120')));
+      assert.ok(scene.labels.some((label) => label.text.startsWith('Tyr355')));
+    }
+  }
+  assert.equal(JSON.stringify(data), sourceBefore);
+  adapter.destroy();
+});
+
+test('animation respects protein dimming with matching endpoint opacity and keeps the illustrative corridor open', () => {
+  const { adapter, scene } = harness();
+  adapter.setData(data);
+  for (const datasetId of ['experiment', 'run2']) {
+    const dataset = datasetFor(data, datasetId);
+    for (const dimProtein of [false, true]) {
+      adapter.renderState(state(datasetId, { dimProtein }));
+      const started = adapter.beginApproach();
+      const omitted = new Set(started.approachPath.omittedResidueIds);
+      assert.ok(omitted.size > 0);
+      const protein = scene.models[0].selectedAtoms({});
+      const context = protein.filter((atom) => !omitted.has(dataset.byId.get(atom.properties.coxAtomId).label_seq_id));
+      const corridor = protein.filter((atom) => omitted.has(dataset.byId.get(atom.properties.coxAtomId).label_seq_id));
+      assert.ok(context.length > 4000, 'Whole-protein context remains present outside the opened corridor');
+      assert.ok(context.every((atom) => atom.style.cartoon?.opacity === (dimProtein ? .06 : .55)));
+      assert.ok(corridor.every((atom) => Object.keys(atom.style).length === 0));
+      const ghost = scene.models.at(-1).selectedAtoms({});
+      assert.ok(ghost.every((atom) => atom.style.stick && atom.style.sphere
+        && atom.style.stick.opacity === undefined && atom.style.sphere.opacity === undefined), 'Moving ligand remains opaque');
+      adapter.setApproachProgress(1);
+      adapter.endApproach({ preserveCamera: true });
+      assert.ok(context.every((atom) => atom.style.cartoon?.opacity === (dimProtein ? .06 : .55)),
+        'Protein context does not flash to a different opacity at the endpoint');
+    }
+  }
   adapter.destroy();
 });
 
