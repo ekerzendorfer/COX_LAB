@@ -1,10 +1,10 @@
-import { createComparisonViewer } from './comparison-viewer.mjs';
-import { createApproachPlayback } from './approach-playback.mjs';
+import { createComparisonViewer } from './comparison-viewer.mjs?v=0.4e';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.4e';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS,
   decodeComparison, datasetFor, comparisonContact, comparisonCopy,
   comparisonCaption, comparisonMarkdown,
-} from './comparison-data.mjs';
+} from './comparison-data.mjs?v=0.4e';
 import { formatDistance } from './reference.mjs';
 
 const DATA_URL = new URL('../data/comparison/v0.4d/comparison.json', import.meta.url);

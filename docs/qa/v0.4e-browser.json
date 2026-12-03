@@ -5,8 +5,14 @@
   "author_acceptance": "pending",
   "previous_v04d_author_acceptance": "all_five_groups_passed_2026-12-03",
   "automated_checks": {
-    "javascript_tests": { "passed": 48, "failed": 0 },
-    "python_tests": { "passed": 145, "failed": 0 },
+    "javascript_tests": {
+      "passed": 48,
+      "failed": 0
+    },
+    "python_tests": {
+      "passed": 145,
+      "failed": 0
+    },
     "new_geometry_and_renderer_tests": 6,
     "new_playback_clock_tests": 4,
     "new_cox1_ibuprofen_review_tests": 5,
@@ -38,5 +44,11 @@
     "animation_pixels_verified": false,
     "png_pixels_verified": false,
     "remaining": "Author visual review of motion, labels, pointer interaction, narrow viewport and PNG using the working browser from V0.4d"
+  },
+  "publication_cache_fix": {
+    "observed": "Public page reload returned V0.4e HTML with cached V0.4d JavaScript; local fallback hint and source-specific approach caption were not updated by the old module.",
+    "change": "Versioned HTML entry URLs, comparison CSS and changed ES-module imports prevent mixing old and new application files.",
+    "app_url": "https://ekerzendorfer.github.io/COX_LAB/comparison.html?v=0.4e",
+    "verification": "The 48 JavaScript tests were repeated after import changes; final public browser check remains separately reported in the development chat."
   }
 }
