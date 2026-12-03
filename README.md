@@ -2,23 +2,30 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
-## V0.4c – gezielter zweiter KI-Lauf und kompakte Lernbegleitung
+## Zweiter KI-Lauf geprüft; drei weitere Notebooks vorbereitet
 
-**Der zweite Lauf ist vorbereitet; sein Ergebnis steht aus.** Das neue
-[Folgenotebook](notebooks/COX_LAB_Boltz2_Folgelauf_V0.4c.ipynb) verwendet dieselben
-Moleküle und das archivierte Sequenzalignment aus Lauf 1. Es aktiviert die
-vorhandene Boltz-Geometrieunterstützung und prüft nach der Vorhersage zusätzlich
-die tatsächliche Ligandengeometrie. Ein technischer Erfolg, ein bestandener
-Molekül-Grundcheck und eine spätere fachliche Freigabe bleiben getrennt.
+**Lauf 2 erhält die vorgegebene S-Konfiguration.** Nach dem vorher festgelegten
+549-Cα-Fit beträgt der stereochemisch zulässige Ibuprofen-Pose-RMSD **0,715 Å**.
+Das Modell ist für den gekennzeichneten Unterrichtsvergleich geeignet. Eine
+Abweichung der Häm-Eisenkoordination bleibt ausdrücklich dokumentiert; die
+Vorhersage wird nicht als fehlerfreier vollständiger Komplex ausgegeben.
+Der [Prüfbericht](docs/pilots/20261203T080559Z-02e182a1/COX_Pilot_Nachpruefung_V0.4c.md)
+und der [kompakte SEK2-Text](docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md)
+enthalten die tatsächlichen Befunde beider Versuche.
 
-Das [Autorenprotokoll](docs/V0.4c_FOLGELAUF.md) erklärt Durchführung, die
-gezielten Änderungen und den Prüfstand. Der
-[kompakte SEK2-Text](docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md)
-bereitet den geplanten Vergleich **Lauf 1 – Lauf 2 – Experiment** vor.
-Die Ergebnisse von Lauf 2 sind darin ausdrücklich offen. Lauf 1 bleibt als
-originaler KI-Versuch mit dokumentiertem Stereofehler erhalten. Die bestehende
-experimentelle App-Ansicht und das freigegebene Skriptum V1.1 sind weiterhin
-der nutzbare Unterrichtsweg; die KI-Vergleichsansicht folgt nach der Rückgabe.
+Die [Berechnungsübersicht V0.5a](docs/V0.5a_BERECHNUNGEN.md) führt zu drei
+unabhängig ausführbaren Colab-Notebooks: **COX-2/Celecoxib,
+COX-1/S-Ibuprofen und COX-1/Celecoxib**, jeweils als Maus-Modellsystem mit Häm.
+Die Eingaben und beide Isoform-Alignments sind fertig enthalten. Die
+zusätzliche Geometrieunterstützung des erfolgreichen Folgelaufs bleibt aktiv;
+pro Kombination wird ein neues Modell erzeugt. Die drei zusätzlichen
+GPU-Vorhersagen entstehen erst beim Ausführen dieser Notebooks.
+
+Nächster App-Schritt ist die Vergleichsansicht **Lauf 1 – Lauf 2 – Experiment**;
+anschließend folgt die optionale schematische Bewegung zur gespeicherten
+Endlage. Das [Konzept](docs/V0.5_KONZEPT_VERGLEICH_ANIMATION.md) legt den
+begrenzten Ausbau fest. Die [Vorbereitung des zweiten Laufs](docs/V0.4c_FOLGELAUF.md)
+bleibt als Protokoll der vor dem Versuch festgelegten Entscheidungen erhalten.
 
 ## V0.4b.2 – erster GPU-Pilot und getrennte Ergebnisprüfung
 

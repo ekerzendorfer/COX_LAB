@@ -1,5 +1,19 @@
 # Entwicklungsplan COX-LAB
 
+**Arbeitsstand vom 03.12.2026 nach dem zweiten GPU-Lauf:** Der geführte
+Ibuprofen-Lauf ist technisch vollständig und für den gekennzeichneten
+S-Ibuprofen-Posevergleich geprüft: S-Konfiguration erhalten, zulässiger
+Pose-RMSD 0,715 Å nach dem unveränderten 549-Cα-Fit. Die dokumentierte
+Häm-Koordinationsabweichung bleibt sichtbar verfügbar. Siehe
+[Nachprüfung Lauf 2](pilots/20261203T080559Z-02e182a1/COX_Pilot_Nachpruefung_V0.4c.md).
+Der Autor hat das weitere Konzept bestätigt und parallel die Vorbereitung
+aller drei zusätzlichen Berechnungsnotebooks beauftragt. Die
+[Berechnungsübersicht V0.5a](V0.5a_BERECHNUNGEN.md) bündelt diese Läufe;
+der [kompakte SchülerInnentext](unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md)
+enthält jetzt die tatsächlichen Befunde. Nächster sichtbarer App-Schritt
+bleibt V0.4d (Lauf 1 / Lauf 2 / Experiment), anschließend V0.4e (optionale
+Animation). Die folgenden Abschnitte halten die vorherigen Planungsstände fest.
+
 **Konzeptfortschreibung vom 03.12.2026:** Während der zweite Pilot auf eine
 GPU wartet, ist der weitere Lernweg als
 [Berechnungsmatrix und Animationskonzept](V0.5_KONZEPT_VERGLEICH_ANIMATION.md)
