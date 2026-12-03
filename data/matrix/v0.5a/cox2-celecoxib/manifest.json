@@ -1,0 +1,117 @@
+{
+  "cofactor": {
+    "ccd": "HEM",
+    "heavy_atoms": 43,
+    "id": "H",
+    "iron_oxidation_state": null,
+    "note": "Same unmodified HEM CCD assumption as the established pilot; no specified protein–iron covalent bond."
+  },
+  "contains_prediction": false,
+  "files": [
+    {
+      "bytes": 913,
+      "path": "input.yaml",
+      "sha256": "1b8434d690bc55c18fd4c86650ec671083e64f00c66a618562a3682c82f2ecab"
+    },
+    {
+      "bytes": 578,
+      "path": "protein.fasta",
+      "sha256": "62174066009aef733a3b1d6bf2720bb41a422b7519fb1839b5436f1438a0cd02"
+    },
+    {
+      "bytes": 851,
+      "path": "ligand.json",
+      "sha256": "9146bb9d137bb733a448324375b3be49b0b856e5260bcbc88da78205091909a8"
+    }
+  ],
+  "input_sha256": "1b8434d690bc55c18fd4c86650ec671083e64f00c66a618562a3682c82f2ecab",
+  "ligand": {
+    "bonds": 28,
+    "canonical_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+    "ccd": "CEL",
+    "expected_cip": [],
+    "formal_charge": 0,
+    "formula": "C17H14F3N3O2S",
+    "heavy_atoms": 26,
+    "id": "L",
+    "identity_validation": "Input SMILES matches the independent archived CCD heavy-atom graph; 3D coordinates were not read or used.",
+    "name": "Celecoxib",
+    "protonation": {
+      "context_ph": 7.4,
+      "model_form": "neutral sulfonamide",
+      "rationale": "Neutral form is the dominant bulk-solution acid/base form around physiological pH; this is a modelling choice, not a measured pocket pKa.",
+      "source_section": "11. DESCRIPTION",
+      "source_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211759s000lbl.pdf",
+      "sulfonamide_pka": 11.1
+    },
+    "smiles": "Cc1ccc(cc1)c2cc(nn2c3ccc(cc3)S(=O)(=O)N)C(F)(F)F"
+  },
+  "method_limits": [
+    "One monomer with one ligand and one HEM; no dimer allostery or inhibition model.",
+    "Protonation is an explicit modelling assumption; the input does not impose a pH simulation.",
+    "Historical structures may have contributed to model training; this is an educational retrospective comparison.",
+    "COX-1 comparison structures are ovine homologues of the predicted mouse protein, not identical constructs."
+  ],
+  "msa": {
+    "input_path": "msa/input_0.csv",
+    "policy": "One frozen MSA per protein sequence; reused for both ligands. Never substitute the other isoform's MSA.",
+    "provenance_path": "data/pilots/4ph9-boltz2/v0.4c-guided/baseline-msa.json",
+    "repository_path": "data/pilots/4ph9-boltz2/v0.4c-guided/msa/input_0.csv.gz",
+    "sequence_sha256": "b08d7ef8590f18dc7905f39ce80ca0de4b4d57d94a6e3edf7c6c1f02b4496c3f"
+  },
+  "protein": {
+    "expression_tag_residues": 2,
+    "id": "A",
+    "isoform": "COX-2",
+    "natural_end": 568,
+    "natural_start": 20,
+    "residues": 551,
+    "sequence_sha256": "b08d7ef8590f18dc7905f39ce80ca0de4b4d57d94a6e3edf7c6c1f02b4496c3f",
+    "species": "Mus musculus",
+    "uniprot": "Q05769"
+  },
+  "reference_candidate": {
+    "geometry_review": "pending",
+    "pdb": "3LN1",
+    "role": "Later comparison only; not a prediction input or template.",
+    "same_species": true,
+    "species": "Mus musculus"
+  },
+  "schema": "cox-matrix-input",
+  "schema_version": "0.5a",
+  "shared_ligand_provenance": "data/matrix/v0.5a/ligands/chemistry-provenance.json",
+  "shared_protein_provenance": "data/matrix/v0.5a/proteins/construct-provenance.json",
+  "source_files": [
+    {
+      "bytes": 34609,
+      "path": "data/matrix/v0.5a/source/P22437.json",
+      "sha256": "c5e5814fd79c47a2baf05b54976e8bbf7fd4d96f59c84447532f247bd513a9dc",
+      "url": "https://rest.uniprot.org/uniprotkb/P22437.json"
+    },
+    {
+      "bytes": 708,
+      "path": "data/matrix/v0.5a/source/P22437.fasta",
+      "sha256": "7072257a3f277280ce9c8dc9c8d7d8d6cb0f55ade0a7f0e589abf34b9469944a",
+      "url": "https://rest.uniprot.org/uniprotkb/P22437.fasta"
+    },
+    {
+      "bytes": 9514,
+      "path": "data/matrix/v0.5a/source/CEL.cif",
+      "sha256": "b67374467472632f8e6e0e34381caf2ea82745f25c80388f8640e55a538423f8",
+      "url": "https://files.rcsb.org/ligands/download/CEL.cif"
+    },
+    {
+      "bytes": 710,
+      "path": "data/4ph9/0.2a/source/Q05769.fasta",
+      "sha256": "a561aa47fb9fd0d6f25b4e76bdf0f8ffd39e52088e4ac8bdea63cfa50a4170db",
+      "url": "https://rest.uniprot.org/uniprotkb/Q05769.fasta"
+    },
+    {
+      "bytes": 898,
+      "path": "data/pilots/4ph9-boltz2/v0.4c-guided/input.yaml",
+      "sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669",
+      "url": null
+    }
+  ],
+  "system_id": "cox2-celecoxib"
+}

@@ -1,0 +1,396 @@
+{
+  "app_import_ready": false,
+  "asset_retention": "Original assets remain in the execution workdir/cache. The return contains identity/inventory and all input-used molecule files, not a permanent full model archive.",
+  "assets": [
+    {
+      "bytes": 2286561469,
+      "included_in_return": false,
+      "name": "boltz2_conf.ckpt",
+      "sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1",
+      "url": "https://huggingface.co/boltz-community/boltz-2/resolve/6fdef46d763fee7fbb83ca5501ccceff43b85607/boltz2_conf.ckpt"
+    },
+    {
+      "bytes": 2062139170,
+      "included_in_return": false,
+      "name": "boltz2_aff.ckpt",
+      "sha256": "dcc5cd3722b1c9eaa34267e4ae32f55cbbf1963f4c19319381ccfa30fdd2ca9e",
+      "url": "https://huggingface.co/boltz-community/boltz-2/resolve/6fdef46d763fee7fbb83ca5501ccceff43b85607/boltz2_aff.ckpt"
+    },
+    {
+      "bytes": 1855662080,
+      "included_in_return": false,
+      "name": "mols.tar",
+      "sha256": "39e076d96dbec6b4e86982bbda16f3a53a2a60c9bdc17828d88f6f9a0c7d1fd7",
+      "url": "https://huggingface.co/boltz-community/boltz-2/resolve/6fdef46d763fee7fbb83ca5501ccceff43b85607/mols.tar"
+    }
+  ],
+  "baseline_input_sha256": "3d6ea566747b74b121fb3cb8fbf6d32e982023f85215d8c89b2a80db2cc0ceaa",
+  "baseline_run_id": "20261202T211155Z-d6261d9c",
+  "basic_pose_checks_passed": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "command_argv": [
+    "/content/cox-pilot-v04b1/environment/bin/boltz",
+    "predict",
+    "input.yaml",
+    "--out_dir",
+    "run",
+    "--model",
+    "boltz2",
+    "--accelerator",
+    "gpu",
+    "--devices",
+    "1",
+    "--seed",
+    "20261202",
+    "--recycling_steps",
+    "3",
+    "--sampling_steps",
+    "200",
+    "--diffusion_samples",
+    "1",
+    "--output_format",
+    "mmcif",
+    "--num_workers",
+    "0",
+    "--preprocessing-threads",
+    "1",
+    "--write_full_pae",
+    "--write_full_pde",
+    "--use_potentials",
+    "--cache",
+    "/content/cox-pilot-v04b1/cache",
+    "--checkpoint",
+    "/content/cox-pilot-v04b1/cache/boltz2_conf.ckpt"
+  ],
+  "cox_source_commit": "a8b9b06be2ceea5534d77426e8eb780eec788c1e",
+  "effective_parameters": {
+    "affinity": false,
+    "diffusion_samples": 1,
+    "max_parallel_samples": 5,
+    "recycling_steps": 3,
+    "sampling_steps": 200,
+    "seed": 20261202,
+    "target_pocket_or_contact_constraints": false,
+    "templates": false,
+    "use_potentials": true
+  },
+  "exit_code": 0,
+  "files": [
+    {
+      "bytes": 130401,
+      "path": "baseline-input-package/comparison.json",
+      "sha256": "7a2c92d0038d11ae955d36c0cf0ebae30ea742c3c2e8b305b3511a476d8f666c"
+    },
+    {
+      "bytes": 864,
+      "path": "baseline-input-package/input.yaml",
+      "sha256": "3d6ea566747b74b121fb3cb8fbf6d32e982023f85215d8c89b2a80db2cc0ceaa"
+    },
+    {
+      "bytes": 3758,
+      "path": "baseline-input-package/pilot-manifest.json",
+      "sha256": "1cc57b125f49a4b87cd04d98efe3d5eb68ddb5ca7a528508b827d5641397a63b"
+    },
+    {
+      "bytes": 620,
+      "path": "baseline-input-package/protein.fasta",
+      "sha256": "c5c6e5f6aadf6b2fec35ce0556689fee73917838fd2491c5ecc256e0fb799397"
+    },
+    {
+      "bytes": 239739,
+      "path": "baseline-input-package/residue-map.json",
+      "sha256": "f4217c04fcb09b34756645cbc4897026d6d521b6453c8a9134a5add5c12d9cb8"
+    },
+    {
+      "bytes": 3101,
+      "path": "baseline-input-package/run-plan.json",
+      "sha256": "6cb4da729c7e9cf2d12aac20b56289ca213e0dcf48dedb3ebc3ac168e938ffba"
+    },
+    {
+      "bytes": 887,
+      "path": "baseline-input-package/run-record.template.json",
+      "sha256": "7a92eb7f98f998632c0b8ab7b657dafdab43eba758899d27dd2b7e0f641eb92a"
+    },
+    {
+      "bytes": 7605,
+      "path": "chemistry/molecules/ALA.pkl",
+      "sha256": "00c247b6c8e5e3c2d248ab59560219bb35fe801ba8a8b52a5d76dc198a8d984b"
+    },
+    {
+      "bytes": 12646,
+      "path": "chemistry/molecules/ARG.pkl",
+      "sha256": "f5b6709c78c45aded92301387af6a47a5b41ebf99ba0b7e3ca6fac10875b483a"
+    },
+    {
+      "bytes": 9798,
+      "path": "chemistry/molecules/ASN.pkl",
+      "sha256": "842794255f93b21292d4bbb2b0da8ef9f00470b754c10a4b1f3a97da175ede54"
+    },
+    {
+      "bytes": 9798,
+      "path": "chemistry/molecules/ASP.pkl",
+      "sha256": "366917880f9a8fb0f510790f49d1c123eae566c4d212253d0722c7be59202415"
+    },
+    {
+      "bytes": 8266,
+      "path": "chemistry/molecules/CYS.pkl",
+      "sha256": "3f69156437a2ad239121ed999cd3271f66fb641e5db1ad63a635ea430c97da8e"
+    },
+    {
+      "bytes": 10689,
+      "path": "chemistry/molecules/GLN.pkl",
+      "sha256": "6d3f7b214783f4618e882e9ad5eac823065d4b783d15c8d2e396dd6bf1c01605"
+    },
+    {
+      "bytes": 10689,
+      "path": "chemistry/molecules/GLU.pkl",
+      "sha256": "5ffee2c2a291e7dd9537e47da745086a2806e0054a08e7d8a4e6de6876d9321c"
+    },
+    {
+      "bytes": 6754,
+      "path": "chemistry/molecules/GLY.pkl",
+      "sha256": "6b301ceb14bc07fcda588364a190805473258a67819e0a6fe7b92b00c515b8f2"
+    },
+    {
+      "bytes": 78274,
+      "path": "chemistry/molecules/HEM.pkl",
+      "sha256": "889e54f75778fbd934ff347075b71e8fbd1db1d11fbec98d1db3e85142be0f4d"
+    },
+    {
+      "bytes": 11685,
+      "path": "chemistry/molecules/HIS.pkl",
+      "sha256": "b41c77e00e94cd23058f9c77866f4ea9cb83537012717530cee9a40b8d6475df"
+    },
+    {
+      "bytes": 9981,
+      "path": "chemistry/molecules/ILE.pkl",
+      "sha256": "613fd4278b8a09ee821bdbc9d6fb81dce9b7346915fe268c4d3c01e2cd8cce2a"
+    },
+    {
+      "bytes": 9934,
+      "path": "chemistry/molecules/LEU.pkl",
+      "sha256": "b56d50e78cd2edce0850472d7af9e45a9eac87f5a5897b3ad2574194ee843f88"
+    },
+    {
+      "bytes": 10780,
+      "path": "chemistry/molecules/LYS.pkl",
+      "sha256": "1dcd1968a1e9288ded8cd28ad5395ce01d7b46169a7114a22303690a1daf0e75"
+    },
+    {
+      "bytes": 9855,
+      "path": "chemistry/molecules/MET.pkl",
+      "sha256": "99140e3ba316e237891731deea085ac8bb16d91a2720cc4e5d0420c0242d0df6"
+    },
+    {
+      "bytes": 12752,
+      "path": "chemistry/molecules/PHE.pkl",
+      "sha256": "d308f4d9a70c156a95bd0e8361b1fa2181bbdb22d32c55753cc528a8b8fce6f3"
+    },
+    {
+      "bytes": 9062,
+      "path": "chemistry/molecules/PRO.pkl",
+      "sha256": "2629e05d5381616322bc7c5ec4f05eea882398fd236873e4c79d19a6d69baebb"
+    },
+    {
+      "bytes": 8266,
+      "path": "chemistry/molecules/SER.pkl",
+      "sha256": "14195904d6e2daff524fb57c4919b8eb4ea407178458189ea896f2d39746c5b5"
+    },
+    {
+      "bytes": 9112,
+      "path": "chemistry/molecules/THR.pkl",
+      "sha256": "53fe1335ca71705d8095fb62a4ef7b63b7af975325fecfe364f2feb4da5713e5"
+    },
+    {
+      "bytes": 16097,
+      "path": "chemistry/molecules/TRP.pkl",
+      "sha256": "03e700fd6cdc4809000e23679b90c7b5f0269dd5dad7b53591ce1c9f6cf4e0c0"
+    },
+    {
+      "bytes": 13819,
+      "path": "chemistry/molecules/TYR.pkl",
+      "sha256": "93dcb841be8edb3cc25b00baa6fdac66df58a2436912eee079900b7f675655a9"
+    },
+    {
+      "bytes": 8298,
+      "path": "chemistry/molecules/UNK.pkl",
+      "sha256": "c8ab424930c66da4635ec039a3b27da042754f9477e7868f235997bbb991c60f"
+    },
+    {
+      "bytes": 9095,
+      "path": "chemistry/molecules/VAL.pkl",
+      "sha256": "4f25210694b98a64cbcef225b036d8ef1a1e8d66054359eceeb3562ffc02bc85"
+    },
+    {
+      "bytes": 69921,
+      "path": "chemistry/parsed-HEM.sdf",
+      "sha256": "d78ad55b0bd08dc0ecb973d559def3e99e650771527ac80932337b4cf1fdce23"
+    },
+    {
+      "bytes": 1340,
+      "path": "chemistry/parsed-LIG1.sdf",
+      "sha256": "b0482652e7b6ab029a3f98867d52486b266918b92fac92df5cdd122f28147ae6"
+    },
+    {
+      "bytes": 2007,
+      "path": "input-package/baseline-msa.json",
+      "sha256": "b728d4508e73cc9c89e3aad28ae44bdaa446bb7343a9316a9cfa18fdd287441f"
+    },
+    {
+      "bytes": 898,
+      "path": "input-package/input.yaml",
+      "sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669"
+    },
+    {
+      "bytes": 726933,
+      "path": "input-package/msa/input_0.csv.gz",
+      "sha256": "5c9127f27473fe50101482eae5b733471a28a6eb77231ea931eaf462d00c3f8c"
+    },
+    {
+      "bytes": 1129,
+      "path": "input-package/profile.json",
+      "sha256": "5d7eb3852a01e9d375c7dd2a3082dc1cd4c8ce779b6c01c5aeb1692ba0fc0aa5"
+    },
+    {
+      "bytes": 3709,
+      "path": "input-package/run-plan.json",
+      "sha256": "f4994a1c1532f3241bd9236465927526a74bc9f0219a1b39200ce59a82f86f18"
+    },
+    {
+      "bytes": 898,
+      "path": "input.yaml",
+      "sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669"
+    },
+    {
+      "bytes": 2404,
+      "path": "logs/boltz.log",
+      "sha256": "50782c0a73d1392d0ca1523abaa5eb0cbe56558d8bf69636ca851c9f45bfa85f"
+    },
+    {
+      "bytes": 1007,
+      "path": "logs/input-check.log",
+      "sha256": "f398347bb3b7653e2a527fbc61e02d7d5d07b45c4b9efe7eadf19643f6b3399e"
+    },
+    {
+      "bytes": 2100,
+      "path": "logs/packages.txt",
+      "sha256": "01c0052d056960c57425ce5b6005d40789d60ec8aa04bb0c4af6f615dfc36b22"
+    },
+    {
+      "bytes": 340,
+      "path": "logs/parser.log",
+      "sha256": "a5e72011e2ce619f572b518fd0b85aef3bf3aa9deb2d0c6716f20328fc447fa6"
+    },
+    {
+      "bytes": 5580,
+      "path": "logs/pose-check.log",
+      "sha256": "48eceb2d61f31f230ef734b86f2f56cda9a5be62f4f6a586b72c174a60dd0c28"
+    },
+    {
+      "bytes": 291,
+      "path": "logs/runtime.log",
+      "sha256": "9379179271c56a3ba563f7923dfa1be67bddf07411e05274f6769856ffa0d8e6"
+    },
+    {
+      "bytes": 6470145,
+      "path": "molecules-inventory.json",
+      "sha256": "ebaa0d7a45783ebca7f091d41db83459176cf2f758f59ae3febe00987f3bbeb3"
+    },
+    {
+      "bytes": 8308810,
+      "path": "msa/input_0.csv",
+      "sha256": "9b03b4632ca295637efd15c85b6b78e7e91dddf792c4be7a689f64111be22a40"
+    },
+    {
+      "bytes": 8092,
+      "path": "parser-check.json",
+      "sha256": "6e153cdf0bb3c4756fbbb39b27ff775b5e7058d7ed36a1b77c4c9b1b142861c6"
+    },
+    {
+      "bytes": 5265,
+      "path": "pose-check.json",
+      "sha256": "fab56dc6eec11d27d706141e036b7affa1a57d409387260cbe1ae2397370e76a"
+    },
+    {
+      "bytes": 4144,
+      "path": "run/boltz_results_input/lightning_logs/version_0/hparams.yaml",
+      "sha256": "736afc9b958137479ac454f3b53a28d38621040f69394beb4c4a2c8c58a1b04b"
+    },
+    {
+      "bytes": 900,
+      "path": "run/boltz_results_input/predictions/input/confidence_input_model_0.json",
+      "sha256": "a82674860954e8b2b107286a042f58bc7d0523100c18a7783bec5afd0f72feea"
+    },
+    {
+      "bytes": 399176,
+      "path": "run/boltz_results_input/predictions/input/input_model_0.cif",
+      "sha256": "038258822b909fd3fa97f4f6f59a0b3a8b7ff24433ddbffa183be65b1d69036f"
+    },
+    {
+      "bytes": 1313902,
+      "path": "run/boltz_results_input/predictions/input/pae_input_model_0.npz",
+      "sha256": "33f2e6c72f5c8f2e8102f978f92bcbc5d0e431ba0e1f3d807242ddb04e2cb365"
+    },
+    {
+      "bytes": 1277550,
+      "path": "run/boltz_results_input/predictions/input/pde_input_model_0.npz",
+      "sha256": "ae43b3b5e1cfbad01eec5672d1c1e698725d1c95d390a6ac1fa29bf319b40945"
+    },
+    {
+      "bytes": 2116,
+      "path": "run/boltz_results_input/predictions/input/plddt_input_model_0.npz",
+      "sha256": "c71683595444ed3a45a7a86db8a12f37217747cfb34bf1f042798c77ee59cb52"
+    },
+    {
+      "bytes": 8647,
+      "path": "run/boltz_results_input/processed/constraints/input.npz",
+      "sha256": "4faf91ffc3c05a1850bb3ea60ffa07fdb8e952bef1780181daa8a3d4d17bbc6c"
+    },
+    {
+      "bytes": 770,
+      "path": "run/boltz_results_input/processed/manifest.json",
+      "sha256": "90bd25b57b4a72c835f7be29472750bdf4998f9058970cbd0c1bf657b66f4f0e"
+    },
+    {
+      "bytes": 1286,
+      "path": "run/boltz_results_input/processed/mols/input.pkl",
+      "sha256": "7ac990da16b78135064f3033f0884594fa715fe7d06e27fb3050029ff9489a92"
+    },
+    {
+      "bytes": 459841,
+      "path": "run/boltz_results_input/processed/msa/input_0.npz",
+      "sha256": "c33ef85a659619ddcff36599309e82d4c18f82e7bf2ffe8a24e213c03334e280"
+    },
+    {
+      "bytes": 755,
+      "path": "run/boltz_results_input/processed/records/input.json",
+      "sha256": "850b7fa2a6f48c4849301cb8bfce0c2f406d28ecac60e7824ae4ac49a74c29ae"
+    },
+    {
+      "bytes": 11444,
+      "path": "run/boltz_results_input/processed/structures/input.npz",
+      "sha256": "31a90d2381cdef3c09fb9fad33c4ed274221979217d7e2e8b2f0e5afe5c73764"
+    },
+    {
+      "bytes": 4081,
+      "path": "runtime.json",
+      "sha256": "2cc319e058c0cfd7305ee5056b2b31da28ef05e4efba77c99dbe0cfb5fc6724c"
+    }
+  ],
+  "finished_at": "2026-12-03T08:15:28.467834+00:00",
+  "input_sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669",
+  "phase": "finished",
+  "pose_check_status": "passed",
+  "pose_checker_exit_code": 0,
+  "profile": "guided-v04c",
+  "profile_sha256": "5d7eb3852a01e9d375c7dd2a3082dc1cd4c8ce779b6c01c5aeb1692ba0fc0aa5",
+  "result_ready": false,
+  "run_id": "20261203T080559Z-02e182a1",
+  "schema": "cox-boltz-run",
+  "schema_version": "0.4c",
+  "scientific_review": "pending",
+  "started_at": "2026-12-03T08:05:59.220958+00:00",
+  "technical_success": true,
+  "weights_revision": "6fdef46d763fee7fbb83ca5501ccceff43b85607",
+  "working_directory": "/content/cox-pilot-v04b1/runs/20261203T080559Z-02e182a1"
+}

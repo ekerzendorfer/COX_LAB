@@ -1,0 +1,85 @@
+{
+  "schema": "cox-pilot-review-provenance",
+  "schema_version": "0.4c",
+  "run_id": "20261203T080559Z-02e182a1",
+  "original_archive": {
+    "filename": "COX_Pilot_20261203T080559Z-02e182a1.zip",
+    "bytes": 6963772,
+    "sha256": "1fd59305f7e0c4a8926a80d379ede39c7890d303167c353024aea742ed225858"
+  },
+  "archived_original_files": [
+    {
+      "original_return_path": "run/boltz_results_input/predictions/input/input_model_0.cif",
+      "archived_path": "source/input_model_0.cif",
+      "bytes": 399176,
+      "sha256": "038258822b909fd3fa97f4f6f59a0b3a8b7ff24433ddbffa183be65b1d69036f"
+    },
+    {
+      "original_return_path": "run-manifest.json",
+      "archived_path": "source/run-manifest.json",
+      "bytes": 13274,
+      "sha256": "e078ec73344251267ff186a998a2cb11c2927e594645756c980213fa8534c34e"
+    },
+    {
+      "original_return_path": "input.yaml",
+      "archived_path": "source/input.yaml",
+      "bytes": 898,
+      "sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669"
+    },
+    {
+      "original_return_path": "parser-check.json",
+      "archived_path": "source/parser-check.json",
+      "bytes": 8092,
+      "sha256": "6e153cdf0bb3c4756fbbb39b27ff775b5e7058d7ed36a1b77c4c9b1b142861c6"
+    },
+    {
+      "original_return_path": "chemistry/parsed-LIG1.sdf",
+      "archived_path": "source/parsed-LIG1.sdf",
+      "bytes": 1340,
+      "sha256": "b0482652e7b6ab029a3f98867d52486b266918b92fac92df5cdd122f28147ae6"
+    },
+    {
+      "original_return_path": "run/boltz_results_input/processed/structures/input.npz",
+      "archived_path": "source/processed-structure.npz",
+      "bytes": 11444,
+      "sha256": "31a90d2381cdef3c09fb9fad33c4ed274221979217d7e2e8b2f0e5afe5c73764"
+    },
+    {
+      "original_return_path": "run/boltz_results_input/predictions/input/confidence_input_model_0.json",
+      "archived_path": "source/confidence_input_model_0.json",
+      "bytes": 900,
+      "sha256": "a82674860954e8b2b107286a042f58bc7d0523100c18a7783bec5afd0f72feea"
+    },
+    {
+      "original_return_path": "run/boltz_results_input/predictions/input/plddt_input_model_0.npz",
+      "archived_path": "source/plddt_input_model_0.npz",
+      "bytes": 2116,
+      "sha256": "c71683595444ed3a45a7a86db8a12f37217747cfb34bf1f042798c77ee59cb52"
+    },
+    {
+      "original_return_path": "runtime.json",
+      "archived_path": "source/runtime.json",
+      "bytes": 4081,
+      "sha256": "2cc319e058c0cfd7305ee5056b2b31da28ef05e4efba77c99dbe0cfb5fc6724c"
+    },
+    {
+      "original_return_path": "logs/boltz.log",
+      "archived_path": "source/boltz.log",
+      "bytes": 2404,
+      "sha256": "50782c0a73d1392d0ca1523abaa5eb0cbe56558d8bf69636ca851c9f45bfa85f"
+    }
+  ],
+  "analysis_script": {
+    "path": "scripts/review_pilot_20261203.py",
+    "sha256": "33ce3355faff189d5b38e9dba21d8e1ebe0382c4bed4adbb4152d51316fbb6a5"
+  },
+  "shared_helpers": {
+    "path": "scripts/review_pilot_20261202.py",
+    "sha256": "c467f6def7cece6704e1f5d9aac8079553b28ec926e5f87919275c7fa9f292d6"
+  },
+  "original_coordinates_modified": false,
+  "original_status_fields_modified": false,
+  "return_pickles_loaded": false,
+  "method": "Fixed 549 protein CA pairs, proper rigid transform to all atoms, original predicted stereo reassigned, graph/chirality/resonance-aware heavy-atom correspondence; no ligand fit or geometry repair",
+  "scope": "Educational S-ibuprofen pose comparison; heme coordination caveat; author acceptance pending"
+}

@@ -1,0 +1,47 @@
+{
+  "ligands": [
+    {
+      "bonds": 15,
+      "canonical_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1",
+      "expected_cip": [
+        "S"
+      ],
+      "formal_charge": -1,
+      "formula": "C13H17O2-",
+      "heavy_atoms": 15,
+      "id": "L",
+      "name": "S-Ibuprofen-Carboxylat",
+      "protonation": {
+        "context_ph": 7.4,
+        "model_form": "carboxylate, formal charge -1",
+        "rationale": "Identical explicit protonation assumption to the original and guided COX-2 pilot, not inferred from X-ray hydrogen positions."
+      },
+      "smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1"
+    },
+    {
+      "bonds": 28,
+      "canonical_smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "ccd": "CEL",
+      "expected_cip": [],
+      "formal_charge": 0,
+      "formula": "C17H14F3N3O2S",
+      "heavy_atoms": 26,
+      "id": "L",
+      "identity_validation": "Input SMILES matches the independent archived CCD heavy-atom graph; 3D coordinates were not read or used.",
+      "name": "Celecoxib",
+      "protonation": {
+        "context_ph": 7.4,
+        "model_form": "neutral sulfonamide",
+        "rationale": "Neutral form is the dominant bulk-solution acid/base form around physiological pH; this is a modelling choice, not a measured pocket pKa.",
+        "source_section": "11. DESCRIPTION",
+        "source_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211759s000lbl.pdf",
+        "sulfonamide_pka": 11.1
+      },
+      "smiles": "Cc1ccc(cc1)c2cc(nn2c3ccc(cc3)S(=O)(=O)N)C(F)(F)F"
+    }
+  ],
+  "no_target_pose": "Only molecular graph/SMILES is used. No experimental pose or ligand coordinates enter any prediction input.",
+  "rdkit": "2026.09.3",
+  "schema": "cox-matrix-ligand-inputs",
+  "schema_version": "0.5a"
+}

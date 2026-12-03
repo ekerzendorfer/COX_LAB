@@ -1,0 +1,79 @@
+{
+  "alignment": {
+    "all_optima_agree_on_construct_boundaries": true,
+    "ambiguity_explanation": "COX-2 N89/N90 flank one gap against COX-1 N106; both possible mappings are retained. The construct sequence and boundaries are unaffected.",
+    "ambiguous_cox2_uniprot_positions_in_core": [
+      89,
+      90
+    ],
+    "biopython": "1.88",
+    "cox1_aligned": "MSRRSLSLWFPLLLLLLLPPTPSVLLADPGVPSPVNPCCYYPCQNQGVCVRFGLDNYQCDCTRTGYSGPNCTIPEIWTWLRNSLRPSPSFTHFLLTHGYWLWEFV-NATFIREVLMRLVLTVRSNLIPSPPTYNSAHDYISWESFSNVSYYTRILPSVPKDCPTPMGTKGKKQLPDVQLLAQQLLLRREFIPAPQGTNILFAFFAQHFTHQFFKTSGKMGPGFTKALGHGVDLGHIYGDNLERQYHLRLFKDGKLKYQVLDGEVYPPSVEQASVLMRYPPGVPPERQMAVGQEVFGLLPGLMLFSTIWLREHNRVCDLLKEEHPTWDDEQLFQTTRLILIGETIKIVIEEYVQHLSGYFLQLKFDPELLFRAQFQYRNRIAMEFNHLYHWHPLMPNSFQVGSQEYSYEQFLFNTSMLVDYGVEALVDAFSRQRAGRIGGGRNFDYHVLHVAVDVIKESREMRLQPFNEYRKRFGLKPYTSFQELTGEKEMAAELEELYGDIDALEFYPGLLLEKCQPNSIFGESMIEMGAPFSLKGLLGNPICSPEYWKPSTFGGDVGFNLVNTASLKKLVCLNTKTCPYVSFRVPD-YPG--------------DD--GSVLV-RRSTEL",
+    "cox2_aligned": "MLFRAV-----------------LLCAALGLSQAANPCCSNPCQNRGECMSTGFDQYKCDCTRTGFYGENCTTPEFLTRIKLLLKPTPNTVHYILTHFKGVWNIVNNIPFLRSLIMKYVLTSRSYLIDSPPTYNVHYGYKSWEAFSNLSYYTRALPPVADDCPTPMGVKGNKELPDSKEVLEKVLLRREFIPDPQGSNMMFAFFAQHFTHQFFKTDHKRGPGFTRGLGHGVDLNHIYGETLDRQHKLRLFKDGKLKYQVIGGEVYPPTVKDTQVEMIYPPHIPENLQFAVGQEVFGLVPGLMMYATIWLREHNRVCDILKQEHPEWGDEQLFQTSRLILIGETIKIVIEDYVQHLSGYHFKLKFDPELLFNQQFQYQNRIASEFNTLYHWHPLLPDTFNIEDQEYSFKQFLYNNSILLEHGLTQFVESFTRQIAGRVAGGRNVPIAVQAVAKASIDQSREMKYQSLNEYRKRFSLKPYTSFEELTGEKEMAAELKALYSDIDVMELYPALLVEKPRPDAIFGETMVELGAPFSLKGLMGNPICSPQYWKPSTFGGEVGFKIINTASIQSLICNNVKGCPFTSFNVQDPQPTKTATINASASHSRLDDINPTVLIKRRSTEL",
+    "extend_gap_score": -0.5,
+    "matrix": "BLOSUM62",
+    "mode": "global",
+    "open_gap_score": -10,
+    "optimal_alignments": 4,
+    "score": 2037.0,
+    "tool": "Bio.Align.PairwiseAligner"
+  },
+  "construction_note": "COX-1 is the natural contiguous segment homologous to the established COX-2 natural input20–568. COX-2 retains its original HH tag for comparability with the pilot. This is a declared monomer teaching construct, not an experimentally validated new COX-1 construct.",
+  "proteins": [
+    {
+      "expression_tag_residues": 0,
+      "id": "A",
+      "isoform": "COX-1",
+      "natural_end": 584,
+      "natural_start": 37,
+      "residues": 548,
+      "sequence_sha256": "a1c8bba0399751bbbf52bfbab80e9d0f2e59f32f0dcb0d1dcafffde7cabbfd52",
+      "species": "Mus musculus",
+      "uniprot": "P22437"
+    },
+    {
+      "expression_tag_residues": 2,
+      "id": "A",
+      "isoform": "COX-2",
+      "natural_end": 568,
+      "natural_start": 20,
+      "residues": 551,
+      "sequence_sha256": "b08d7ef8590f18dc7905f39ce80ca0de4b4d57d94a6e3edf7c6c1f02b4496c3f",
+      "species": "Mus musculus",
+      "uniprot": "Q05769"
+    }
+  ],
+  "schema": "cox-matrix-protein-construction",
+  "schema_version": "0.5a",
+  "source_files": [
+    {
+      "bytes": 34609,
+      "path": "data/matrix/v0.5a/source/P22437.json",
+      "sha256": "c5e5814fd79c47a2baf05b54976e8bbf7fd4d96f59c84447532f247bd513a9dc",
+      "url": "https://rest.uniprot.org/uniprotkb/P22437.json"
+    },
+    {
+      "bytes": 708,
+      "path": "data/matrix/v0.5a/source/P22437.fasta",
+      "sha256": "7072257a3f277280ce9c8dc9c8d7d8d6cb0f55ade0a7f0e589abf34b9469944a",
+      "url": "https://rest.uniprot.org/uniprotkb/P22437.fasta"
+    },
+    {
+      "bytes": 9514,
+      "path": "data/matrix/v0.5a/source/CEL.cif",
+      "sha256": "b67374467472632f8e6e0e34381caf2ea82745f25c80388f8640e55a538423f8",
+      "url": "https://files.rcsb.org/ligands/download/CEL.cif"
+    },
+    {
+      "bytes": 710,
+      "path": "data/4ph9/0.2a/source/Q05769.fasta",
+      "sha256": "a561aa47fb9fd0d6f25b4e76bdf0f8ffd39e52088e4ac8bdea63cfa50a4170db",
+      "url": "https://rest.uniprot.org/uniprotkb/Q05769.fasta"
+    },
+    {
+      "bytes": 898,
+      "path": "data/pilots/4ph9-boltz2/v0.4c-guided/input.yaml",
+      "sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669",
+      "url": null
+    }
+  ]
+}

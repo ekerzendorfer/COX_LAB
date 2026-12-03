@@ -1,0 +1,6044 @@
+{
+  "protein": {
+    "expression_tag_residues": 0,
+    "id": "A",
+    "isoform": "COX-1",
+    "natural_end": 584,
+    "natural_start": 37,
+    "residues": 548,
+    "sequence_sha256": "a1c8bba0399751bbbf52bfbab80e9d0f2e59f32f0dcb0d1dcafffde7cabbfd52",
+    "species": "Mus musculus",
+    "uniprot": "P22437"
+  },
+  "residues": [
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 1,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 37,
+      "mouse_cox2_uniprot_candidates": [
+        20
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 2,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 38,
+      "mouse_cox2_uniprot_candidates": [
+        21
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 3,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 39,
+      "mouse_cox2_uniprot_candidates": [
+        22
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 4,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 40,
+      "mouse_cox2_uniprot_candidates": [
+        23
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 5,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 41,
+      "mouse_cox2_uniprot_candidates": [
+        24
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 6,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 42,
+      "mouse_cox2_uniprot_candidates": [
+        25
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 7,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 43,
+      "mouse_cox2_uniprot_candidates": [
+        26
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 8,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 44,
+      "mouse_cox2_uniprot_candidates": [
+        27
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 9,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 45,
+      "mouse_cox2_uniprot_candidates": [
+        28
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 10,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 46,
+      "mouse_cox2_uniprot_candidates": [
+        29
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 11,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 47,
+      "mouse_cox2_uniprot_candidates": [
+        30
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 12,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 48,
+      "mouse_cox2_uniprot_candidates": [
+        31
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 13,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 49,
+      "mouse_cox2_uniprot_candidates": [
+        32
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 14,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 50,
+      "mouse_cox2_uniprot_candidates": [
+        33
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 15,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 51,
+      "mouse_cox2_uniprot_candidates": [
+        34
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 16,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 52,
+      "mouse_cox2_uniprot_candidates": [
+        35
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 17,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 53,
+      "mouse_cox2_uniprot_candidates": [
+        36
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 18,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 54,
+      "mouse_cox2_uniprot_candidates": [
+        37
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 19,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 55,
+      "mouse_cox2_uniprot_candidates": [
+        38
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 20,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 56,
+      "mouse_cox2_uniprot_candidates": [
+        39
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 21,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 57,
+      "mouse_cox2_uniprot_candidates": [
+        40
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 22,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 58,
+      "mouse_cox2_uniprot_candidates": [
+        41
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 23,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 59,
+      "mouse_cox2_uniprot_candidates": [
+        42
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 24,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 60,
+      "mouse_cox2_uniprot_candidates": [
+        43
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 25,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 61,
+      "mouse_cox2_uniprot_candidates": [
+        44
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 26,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 62,
+      "mouse_cox2_uniprot_candidates": [
+        45
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 27,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 63,
+      "mouse_cox2_uniprot_candidates": [
+        46
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 28,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 64,
+      "mouse_cox2_uniprot_candidates": [
+        47
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 29,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 65,
+      "mouse_cox2_uniprot_candidates": [
+        48
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 30,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 66,
+      "mouse_cox2_uniprot_candidates": [
+        49
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 31,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 67,
+      "mouse_cox2_uniprot_candidates": [
+        50
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 32,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 68,
+      "mouse_cox2_uniprot_candidates": [
+        51
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 33,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 69,
+      "mouse_cox2_uniprot_candidates": [
+        52
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 34,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 70,
+      "mouse_cox2_uniprot_candidates": [
+        53
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 35,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 71,
+      "mouse_cox2_uniprot_candidates": [
+        54
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 36,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 72,
+      "mouse_cox2_uniprot_candidates": [
+        55
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 37,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 73,
+      "mouse_cox2_uniprot_candidates": [
+        56
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 38,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 74,
+      "mouse_cox2_uniprot_candidates": [
+        57
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 39,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 75,
+      "mouse_cox2_uniprot_candidates": [
+        58
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 40,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 76,
+      "mouse_cox2_uniprot_candidates": [
+        59
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 41,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 77,
+      "mouse_cox2_uniprot_candidates": [
+        60
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 42,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 78,
+      "mouse_cox2_uniprot_candidates": [
+        61
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 43,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 79,
+      "mouse_cox2_uniprot_candidates": [
+        62
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 44,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 80,
+      "mouse_cox2_uniprot_candidates": [
+        63
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 45,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 81,
+      "mouse_cox2_uniprot_candidates": [
+        64
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 46,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 82,
+      "mouse_cox2_uniprot_candidates": [
+        65
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 47,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 83,
+      "mouse_cox2_uniprot_candidates": [
+        66
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 48,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 84,
+      "mouse_cox2_uniprot_candidates": [
+        67
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 49,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 85,
+      "mouse_cox2_uniprot_candidates": [
+        68
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 50,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 86,
+      "mouse_cox2_uniprot_candidates": [
+        69
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 51,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 87,
+      "mouse_cox2_uniprot_candidates": [
+        70
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 52,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 88,
+      "mouse_cox2_uniprot_candidates": [
+        71
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 53,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 89,
+      "mouse_cox2_uniprot_candidates": [
+        72
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 54,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 90,
+      "mouse_cox2_uniprot_candidates": [
+        73
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 55,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 91,
+      "mouse_cox2_uniprot_candidates": [
+        74
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 56,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 92,
+      "mouse_cox2_uniprot_candidates": [
+        75
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 57,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 93,
+      "mouse_cox2_uniprot_candidates": [
+        76
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 58,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 94,
+      "mouse_cox2_uniprot_candidates": [
+        77
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 59,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 95,
+      "mouse_cox2_uniprot_candidates": [
+        78
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 60,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 96,
+      "mouse_cox2_uniprot_candidates": [
+        79
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 61,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 97,
+      "mouse_cox2_uniprot_candidates": [
+        80
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 62,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 98,
+      "mouse_cox2_uniprot_candidates": [
+        81
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 63,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 99,
+      "mouse_cox2_uniprot_candidates": [
+        82
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 64,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 100,
+      "mouse_cox2_uniprot_candidates": [
+        83
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 65,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 101,
+      "mouse_cox2_uniprot_candidates": [
+        84
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 66,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 102,
+      "mouse_cox2_uniprot_candidates": [
+        85
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 67,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 103,
+      "mouse_cox2_uniprot_candidates": [
+        86
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 68,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 104,
+      "mouse_cox2_uniprot_candidates": [
+        87
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 69,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 105,
+      "mouse_cox2_uniprot_candidates": [
+        88
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 70,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 106,
+      "mouse_cox2_uniprot_candidates": [
+        89,
+        90
+      ],
+      "unique_homology": false
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 71,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 107,
+      "mouse_cox2_uniprot_candidates": [
+        91
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 72,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 108,
+      "mouse_cox2_uniprot_candidates": [
+        92
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 73,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 109,
+      "mouse_cox2_uniprot_candidates": [
+        93
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 74,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 110,
+      "mouse_cox2_uniprot_candidates": [
+        94
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 75,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 111,
+      "mouse_cox2_uniprot_candidates": [
+        95
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 76,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 112,
+      "mouse_cox2_uniprot_candidates": [
+        96
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 77,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 113,
+      "mouse_cox2_uniprot_candidates": [
+        97
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 78,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 114,
+      "mouse_cox2_uniprot_candidates": [
+        98
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 79,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 115,
+      "mouse_cox2_uniprot_candidates": [
+        99
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 80,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 116,
+      "mouse_cox2_uniprot_candidates": [
+        100
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 81,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 117,
+      "mouse_cox2_uniprot_candidates": [
+        101
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 82,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 118,
+      "mouse_cox2_uniprot_candidates": [
+        102
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 83,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 119,
+      "mouse_cox2_uniprot_candidates": [
+        103
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 84,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 120,
+      "mouse_cox2_uniprot_candidates": [
+        104
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 85,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 121,
+      "mouse_cox2_uniprot_candidates": [
+        105
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 86,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 122,
+      "mouse_cox2_uniprot_candidates": [
+        106
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 87,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 123,
+      "mouse_cox2_uniprot_candidates": [
+        107
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 88,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 124,
+      "mouse_cox2_uniprot_candidates": [
+        108
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 89,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 125,
+      "mouse_cox2_uniprot_candidates": [
+        109
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 90,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 126,
+      "mouse_cox2_uniprot_candidates": [
+        110
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 91,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 127,
+      "mouse_cox2_uniprot_candidates": [
+        111
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 92,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 128,
+      "mouse_cox2_uniprot_candidates": [
+        112
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 93,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 129,
+      "mouse_cox2_uniprot_candidates": [
+        113
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 94,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 130,
+      "mouse_cox2_uniprot_candidates": [
+        114
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 95,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 131,
+      "mouse_cox2_uniprot_candidates": [
+        115
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 96,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 132,
+      "mouse_cox2_uniprot_candidates": [
+        116
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 97,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 133,
+      "mouse_cox2_uniprot_candidates": [
+        117
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 98,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 134,
+      "mouse_cox2_uniprot_candidates": [
+        118
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 99,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 135,
+      "mouse_cox2_uniprot_candidates": [
+        119
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 100,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 136,
+      "mouse_cox2_uniprot_candidates": [
+        120
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 101,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 137,
+      "mouse_cox2_uniprot_candidates": [
+        121
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 102,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 138,
+      "mouse_cox2_uniprot_candidates": [
+        122
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 103,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 139,
+      "mouse_cox2_uniprot_candidates": [
+        123
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 104,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 140,
+      "mouse_cox2_uniprot_candidates": [
+        124
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 105,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 141,
+      "mouse_cox2_uniprot_candidates": [
+        125
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 106,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 142,
+      "mouse_cox2_uniprot_candidates": [
+        126
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 107,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 143,
+      "mouse_cox2_uniprot_candidates": [
+        127
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 108,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 144,
+      "mouse_cox2_uniprot_candidates": [
+        128
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 109,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 145,
+      "mouse_cox2_uniprot_candidates": [
+        129
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 110,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 146,
+      "mouse_cox2_uniprot_candidates": [
+        130
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 111,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 147,
+      "mouse_cox2_uniprot_candidates": [
+        131
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 112,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 148,
+      "mouse_cox2_uniprot_candidates": [
+        132
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 113,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 149,
+      "mouse_cox2_uniprot_candidates": [
+        133
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 114,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 150,
+      "mouse_cox2_uniprot_candidates": [
+        134
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 115,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 151,
+      "mouse_cox2_uniprot_candidates": [
+        135
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 116,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 152,
+      "mouse_cox2_uniprot_candidates": [
+        136
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 117,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 153,
+      "mouse_cox2_uniprot_candidates": [
+        137
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 118,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 154,
+      "mouse_cox2_uniprot_candidates": [
+        138
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 119,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 155,
+      "mouse_cox2_uniprot_candidates": [
+        139
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 120,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 156,
+      "mouse_cox2_uniprot_candidates": [
+        140
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 121,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 157,
+      "mouse_cox2_uniprot_candidates": [
+        141
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 122,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 158,
+      "mouse_cox2_uniprot_candidates": [
+        142
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 123,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 159,
+      "mouse_cox2_uniprot_candidates": [
+        143
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 124,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 160,
+      "mouse_cox2_uniprot_candidates": [
+        144
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 125,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 161,
+      "mouse_cox2_uniprot_candidates": [
+        145
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 126,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 162,
+      "mouse_cox2_uniprot_candidates": [
+        146
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 127,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 163,
+      "mouse_cox2_uniprot_candidates": [
+        147
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 128,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 164,
+      "mouse_cox2_uniprot_candidates": [
+        148
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 129,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 165,
+      "mouse_cox2_uniprot_candidates": [
+        149
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 130,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 166,
+      "mouse_cox2_uniprot_candidates": [
+        150
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 131,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 167,
+      "mouse_cox2_uniprot_candidates": [
+        151
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 132,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 168,
+      "mouse_cox2_uniprot_candidates": [
+        152
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 133,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 169,
+      "mouse_cox2_uniprot_candidates": [
+        153
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 134,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 170,
+      "mouse_cox2_uniprot_candidates": [
+        154
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 135,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 171,
+      "mouse_cox2_uniprot_candidates": [
+        155
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 136,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 172,
+      "mouse_cox2_uniprot_candidates": [
+        156
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 137,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 173,
+      "mouse_cox2_uniprot_candidates": [
+        157
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 138,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 174,
+      "mouse_cox2_uniprot_candidates": [
+        158
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 139,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 175,
+      "mouse_cox2_uniprot_candidates": [
+        159
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 140,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 176,
+      "mouse_cox2_uniprot_candidates": [
+        160
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 141,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 177,
+      "mouse_cox2_uniprot_candidates": [
+        161
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 142,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 178,
+      "mouse_cox2_uniprot_candidates": [
+        162
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 143,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 179,
+      "mouse_cox2_uniprot_candidates": [
+        163
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 144,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 180,
+      "mouse_cox2_uniprot_candidates": [
+        164
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 145,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 181,
+      "mouse_cox2_uniprot_candidates": [
+        165
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 146,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 182,
+      "mouse_cox2_uniprot_candidates": [
+        166
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 147,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 183,
+      "mouse_cox2_uniprot_candidates": [
+        167
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 148,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 184,
+      "mouse_cox2_uniprot_candidates": [
+        168
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 149,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 185,
+      "mouse_cox2_uniprot_candidates": [
+        169
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 150,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 186,
+      "mouse_cox2_uniprot_candidates": [
+        170
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 151,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 187,
+      "mouse_cox2_uniprot_candidates": [
+        171
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 152,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 188,
+      "mouse_cox2_uniprot_candidates": [
+        172
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 153,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 189,
+      "mouse_cox2_uniprot_candidates": [
+        173
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 154,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 190,
+      "mouse_cox2_uniprot_candidates": [
+        174
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 155,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 191,
+      "mouse_cox2_uniprot_candidates": [
+        175
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 156,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 192,
+      "mouse_cox2_uniprot_candidates": [
+        176
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 157,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 193,
+      "mouse_cox2_uniprot_candidates": [
+        177
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 158,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 194,
+      "mouse_cox2_uniprot_candidates": [
+        178
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 159,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 195,
+      "mouse_cox2_uniprot_candidates": [
+        179
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 160,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 196,
+      "mouse_cox2_uniprot_candidates": [
+        180
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 161,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 197,
+      "mouse_cox2_uniprot_candidates": [
+        181
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 162,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 198,
+      "mouse_cox2_uniprot_candidates": [
+        182
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 163,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 199,
+      "mouse_cox2_uniprot_candidates": [
+        183
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 164,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 200,
+      "mouse_cox2_uniprot_candidates": [
+        184
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 165,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 201,
+      "mouse_cox2_uniprot_candidates": [
+        185
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 166,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 202,
+      "mouse_cox2_uniprot_candidates": [
+        186
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 167,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 203,
+      "mouse_cox2_uniprot_candidates": [
+        187
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 168,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 204,
+      "mouse_cox2_uniprot_candidates": [
+        188
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 169,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 205,
+      "mouse_cox2_uniprot_candidates": [
+        189
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 170,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 206,
+      "mouse_cox2_uniprot_candidates": [
+        190
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 171,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 207,
+      "mouse_cox2_uniprot_candidates": [
+        191
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 172,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 208,
+      "mouse_cox2_uniprot_candidates": [
+        192
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 173,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 209,
+      "mouse_cox2_uniprot_candidates": [
+        193
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 174,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 210,
+      "mouse_cox2_uniprot_candidates": [
+        194
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 175,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 211,
+      "mouse_cox2_uniprot_candidates": [
+        195
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 176,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 212,
+      "mouse_cox2_uniprot_candidates": [
+        196
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 177,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 213,
+      "mouse_cox2_uniprot_candidates": [
+        197
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 178,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 214,
+      "mouse_cox2_uniprot_candidates": [
+        198
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 179,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 215,
+      "mouse_cox2_uniprot_candidates": [
+        199
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 180,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 216,
+      "mouse_cox2_uniprot_candidates": [
+        200
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 181,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 217,
+      "mouse_cox2_uniprot_candidates": [
+        201
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 182,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 218,
+      "mouse_cox2_uniprot_candidates": [
+        202
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 183,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 219,
+      "mouse_cox2_uniprot_candidates": [
+        203
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 184,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 220,
+      "mouse_cox2_uniprot_candidates": [
+        204
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 185,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 221,
+      "mouse_cox2_uniprot_candidates": [
+        205
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 186,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 222,
+      "mouse_cox2_uniprot_candidates": [
+        206
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 187,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 223,
+      "mouse_cox2_uniprot_candidates": [
+        207
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 188,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 224,
+      "mouse_cox2_uniprot_candidates": [
+        208
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 189,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 225,
+      "mouse_cox2_uniprot_candidates": [
+        209
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 190,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 226,
+      "mouse_cox2_uniprot_candidates": [
+        210
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 191,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 227,
+      "mouse_cox2_uniprot_candidates": [
+        211
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 192,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 228,
+      "mouse_cox2_uniprot_candidates": [
+        212
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 193,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 229,
+      "mouse_cox2_uniprot_candidates": [
+        213
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 194,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 230,
+      "mouse_cox2_uniprot_candidates": [
+        214
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 195,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 231,
+      "mouse_cox2_uniprot_candidates": [
+        215
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 196,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 232,
+      "mouse_cox2_uniprot_candidates": [
+        216
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 197,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 233,
+      "mouse_cox2_uniprot_candidates": [
+        217
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 198,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 234,
+      "mouse_cox2_uniprot_candidates": [
+        218
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 199,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 235,
+      "mouse_cox2_uniprot_candidates": [
+        219
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 200,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 236,
+      "mouse_cox2_uniprot_candidates": [
+        220
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 201,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 237,
+      "mouse_cox2_uniprot_candidates": [
+        221
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 202,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 238,
+      "mouse_cox2_uniprot_candidates": [
+        222
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 203,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 239,
+      "mouse_cox2_uniprot_candidates": [
+        223
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 204,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 240,
+      "mouse_cox2_uniprot_candidates": [
+        224
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 205,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 241,
+      "mouse_cox2_uniprot_candidates": [
+        225
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 206,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 242,
+      "mouse_cox2_uniprot_candidates": [
+        226
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 207,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 243,
+      "mouse_cox2_uniprot_candidates": [
+        227
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 208,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 244,
+      "mouse_cox2_uniprot_candidates": [
+        228
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 209,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 245,
+      "mouse_cox2_uniprot_candidates": [
+        229
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 210,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 246,
+      "mouse_cox2_uniprot_candidates": [
+        230
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 211,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 247,
+      "mouse_cox2_uniprot_candidates": [
+        231
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 212,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 248,
+      "mouse_cox2_uniprot_candidates": [
+        232
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 213,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 249,
+      "mouse_cox2_uniprot_candidates": [
+        233
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 214,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 250,
+      "mouse_cox2_uniprot_candidates": [
+        234
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 215,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 251,
+      "mouse_cox2_uniprot_candidates": [
+        235
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 216,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 252,
+      "mouse_cox2_uniprot_candidates": [
+        236
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 217,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 253,
+      "mouse_cox2_uniprot_candidates": [
+        237
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 218,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 254,
+      "mouse_cox2_uniprot_candidates": [
+        238
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 219,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 255,
+      "mouse_cox2_uniprot_candidates": [
+        239
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 220,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 256,
+      "mouse_cox2_uniprot_candidates": [
+        240
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 221,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 257,
+      "mouse_cox2_uniprot_candidates": [
+        241
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 222,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 258,
+      "mouse_cox2_uniprot_candidates": [
+        242
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 223,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 259,
+      "mouse_cox2_uniprot_candidates": [
+        243
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 224,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 260,
+      "mouse_cox2_uniprot_candidates": [
+        244
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 225,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 261,
+      "mouse_cox2_uniprot_candidates": [
+        245
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 226,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 262,
+      "mouse_cox2_uniprot_candidates": [
+        246
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 227,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 263,
+      "mouse_cox2_uniprot_candidates": [
+        247
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 228,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 264,
+      "mouse_cox2_uniprot_candidates": [
+        248
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 229,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 265,
+      "mouse_cox2_uniprot_candidates": [
+        249
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 230,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 266,
+      "mouse_cox2_uniprot_candidates": [
+        250
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 231,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 267,
+      "mouse_cox2_uniprot_candidates": [
+        251
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 232,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 268,
+      "mouse_cox2_uniprot_candidates": [
+        252
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 233,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 269,
+      "mouse_cox2_uniprot_candidates": [
+        253
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 234,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 270,
+      "mouse_cox2_uniprot_candidates": [
+        254
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 235,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 271,
+      "mouse_cox2_uniprot_candidates": [
+        255
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 236,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 272,
+      "mouse_cox2_uniprot_candidates": [
+        256
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 237,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 273,
+      "mouse_cox2_uniprot_candidates": [
+        257
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 238,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 274,
+      "mouse_cox2_uniprot_candidates": [
+        258
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 239,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 275,
+      "mouse_cox2_uniprot_candidates": [
+        259
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 240,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 276,
+      "mouse_cox2_uniprot_candidates": [
+        260
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 241,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 277,
+      "mouse_cox2_uniprot_candidates": [
+        261
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 242,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 278,
+      "mouse_cox2_uniprot_candidates": [
+        262
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 243,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 279,
+      "mouse_cox2_uniprot_candidates": [
+        263
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 244,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 280,
+      "mouse_cox2_uniprot_candidates": [
+        264
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 245,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 281,
+      "mouse_cox2_uniprot_candidates": [
+        265
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 246,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 282,
+      "mouse_cox2_uniprot_candidates": [
+        266
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 247,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 283,
+      "mouse_cox2_uniprot_candidates": [
+        267
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 248,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 284,
+      "mouse_cox2_uniprot_candidates": [
+        268
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 249,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 285,
+      "mouse_cox2_uniprot_candidates": [
+        269
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 250,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 286,
+      "mouse_cox2_uniprot_candidates": [
+        270
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 251,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 287,
+      "mouse_cox2_uniprot_candidates": [
+        271
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 252,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 288,
+      "mouse_cox2_uniprot_candidates": [
+        272
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 253,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 289,
+      "mouse_cox2_uniprot_candidates": [
+        273
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 254,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 290,
+      "mouse_cox2_uniprot_candidates": [
+        274
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 255,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 291,
+      "mouse_cox2_uniprot_candidates": [
+        275
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 256,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 292,
+      "mouse_cox2_uniprot_candidates": [
+        276
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 257,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 293,
+      "mouse_cox2_uniprot_candidates": [
+        277
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 258,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 294,
+      "mouse_cox2_uniprot_candidates": [
+        278
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 259,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 295,
+      "mouse_cox2_uniprot_candidates": [
+        279
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 260,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 296,
+      "mouse_cox2_uniprot_candidates": [
+        280
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 261,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 297,
+      "mouse_cox2_uniprot_candidates": [
+        281
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 262,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 298,
+      "mouse_cox2_uniprot_candidates": [
+        282
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 263,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 299,
+      "mouse_cox2_uniprot_candidates": [
+        283
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 264,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 300,
+      "mouse_cox2_uniprot_candidates": [
+        284
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 265,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 301,
+      "mouse_cox2_uniprot_candidates": [
+        285
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 266,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 302,
+      "mouse_cox2_uniprot_candidates": [
+        286
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 267,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 303,
+      "mouse_cox2_uniprot_candidates": [
+        287
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 268,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 304,
+      "mouse_cox2_uniprot_candidates": [
+        288
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 269,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 305,
+      "mouse_cox2_uniprot_candidates": [
+        289
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 270,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 306,
+      "mouse_cox2_uniprot_candidates": [
+        290
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 271,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 307,
+      "mouse_cox2_uniprot_candidates": [
+        291
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 272,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 308,
+      "mouse_cox2_uniprot_candidates": [
+        292
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 273,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 309,
+      "mouse_cox2_uniprot_candidates": [
+        293
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 274,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 310,
+      "mouse_cox2_uniprot_candidates": [
+        294
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 275,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 311,
+      "mouse_cox2_uniprot_candidates": [
+        295
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 276,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 312,
+      "mouse_cox2_uniprot_candidates": [
+        296
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 277,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 313,
+      "mouse_cox2_uniprot_candidates": [
+        297
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 278,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 314,
+      "mouse_cox2_uniprot_candidates": [
+        298
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 279,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 315,
+      "mouse_cox2_uniprot_candidates": [
+        299
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 280,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 316,
+      "mouse_cox2_uniprot_candidates": [
+        300
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 281,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 317,
+      "mouse_cox2_uniprot_candidates": [
+        301
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 282,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 318,
+      "mouse_cox2_uniprot_candidates": [
+        302
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 283,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 319,
+      "mouse_cox2_uniprot_candidates": [
+        303
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 284,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 320,
+      "mouse_cox2_uniprot_candidates": [
+        304
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 285,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 321,
+      "mouse_cox2_uniprot_candidates": [
+        305
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 286,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 322,
+      "mouse_cox2_uniprot_candidates": [
+        306
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 287,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 323,
+      "mouse_cox2_uniprot_candidates": [
+        307
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 288,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 324,
+      "mouse_cox2_uniprot_candidates": [
+        308
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 289,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 325,
+      "mouse_cox2_uniprot_candidates": [
+        309
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 290,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 326,
+      "mouse_cox2_uniprot_candidates": [
+        310
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 291,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 327,
+      "mouse_cox2_uniprot_candidates": [
+        311
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 292,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 328,
+      "mouse_cox2_uniprot_candidates": [
+        312
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 293,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 329,
+      "mouse_cox2_uniprot_candidates": [
+        313
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 294,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 330,
+      "mouse_cox2_uniprot_candidates": [
+        314
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 295,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 331,
+      "mouse_cox2_uniprot_candidates": [
+        315
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 296,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 332,
+      "mouse_cox2_uniprot_candidates": [
+        316
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 297,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 333,
+      "mouse_cox2_uniprot_candidates": [
+        317
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 298,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 334,
+      "mouse_cox2_uniprot_candidates": [
+        318
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 299,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 335,
+      "mouse_cox2_uniprot_candidates": [
+        319
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 300,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 336,
+      "mouse_cox2_uniprot_candidates": [
+        320
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 301,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 337,
+      "mouse_cox2_uniprot_candidates": [
+        321
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 302,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 338,
+      "mouse_cox2_uniprot_candidates": [
+        322
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 303,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 339,
+      "mouse_cox2_uniprot_candidates": [
+        323
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 304,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 340,
+      "mouse_cox2_uniprot_candidates": [
+        324
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 305,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 341,
+      "mouse_cox2_uniprot_candidates": [
+        325
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 306,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 342,
+      "mouse_cox2_uniprot_candidates": [
+        326
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 307,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 343,
+      "mouse_cox2_uniprot_candidates": [
+        327
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 308,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 344,
+      "mouse_cox2_uniprot_candidates": [
+        328
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 309,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 345,
+      "mouse_cox2_uniprot_candidates": [
+        329
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 310,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 346,
+      "mouse_cox2_uniprot_candidates": [
+        330
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 311,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 347,
+      "mouse_cox2_uniprot_candidates": [
+        331
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 312,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 348,
+      "mouse_cox2_uniprot_candidates": [
+        332
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 313,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 349,
+      "mouse_cox2_uniprot_candidates": [
+        333
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 314,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 350,
+      "mouse_cox2_uniprot_candidates": [
+        334
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 315,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 351,
+      "mouse_cox2_uniprot_candidates": [
+        335
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 316,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 352,
+      "mouse_cox2_uniprot_candidates": [
+        336
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 317,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 353,
+      "mouse_cox2_uniprot_candidates": [
+        337
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 318,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 354,
+      "mouse_cox2_uniprot_candidates": [
+        338
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 319,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 355,
+      "mouse_cox2_uniprot_candidates": [
+        339
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 320,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 356,
+      "mouse_cox2_uniprot_candidates": [
+        340
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 321,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 357,
+      "mouse_cox2_uniprot_candidates": [
+        341
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 322,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 358,
+      "mouse_cox2_uniprot_candidates": [
+        342
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 323,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 359,
+      "mouse_cox2_uniprot_candidates": [
+        343
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 324,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 360,
+      "mouse_cox2_uniprot_candidates": [
+        344
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 325,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 361,
+      "mouse_cox2_uniprot_candidates": [
+        345
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 326,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 362,
+      "mouse_cox2_uniprot_candidates": [
+        346
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 327,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 363,
+      "mouse_cox2_uniprot_candidates": [
+        347
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 328,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 364,
+      "mouse_cox2_uniprot_candidates": [
+        348
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 329,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 365,
+      "mouse_cox2_uniprot_candidates": [
+        349
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 330,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 366,
+      "mouse_cox2_uniprot_candidates": [
+        350
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 331,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 367,
+      "mouse_cox2_uniprot_candidates": [
+        351
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 332,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 368,
+      "mouse_cox2_uniprot_candidates": [
+        352
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 333,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 369,
+      "mouse_cox2_uniprot_candidates": [
+        353
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 334,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 370,
+      "mouse_cox2_uniprot_candidates": [
+        354
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 335,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 371,
+      "mouse_cox2_uniprot_candidates": [
+        355
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 336,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 372,
+      "mouse_cox2_uniprot_candidates": [
+        356
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 337,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 373,
+      "mouse_cox2_uniprot_candidates": [
+        357
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 338,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 374,
+      "mouse_cox2_uniprot_candidates": [
+        358
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 339,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 375,
+      "mouse_cox2_uniprot_candidates": [
+        359
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 340,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 376,
+      "mouse_cox2_uniprot_candidates": [
+        360
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 341,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 377,
+      "mouse_cox2_uniprot_candidates": [
+        361
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 342,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 378,
+      "mouse_cox2_uniprot_candidates": [
+        362
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 343,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 379,
+      "mouse_cox2_uniprot_candidates": [
+        363
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 344,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 380,
+      "mouse_cox2_uniprot_candidates": [
+        364
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 345,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 381,
+      "mouse_cox2_uniprot_candidates": [
+        365
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 346,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 382,
+      "mouse_cox2_uniprot_candidates": [
+        366
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 347,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 383,
+      "mouse_cox2_uniprot_candidates": [
+        367
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 348,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 384,
+      "mouse_cox2_uniprot_candidates": [
+        368
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 349,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 385,
+      "mouse_cox2_uniprot_candidates": [
+        369
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 350,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 386,
+      "mouse_cox2_uniprot_candidates": [
+        370
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 351,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 387,
+      "mouse_cox2_uniprot_candidates": [
+        371
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 352,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 388,
+      "mouse_cox2_uniprot_candidates": [
+        372
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 353,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 389,
+      "mouse_cox2_uniprot_candidates": [
+        373
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 354,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 390,
+      "mouse_cox2_uniprot_candidates": [
+        374
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 355,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 391,
+      "mouse_cox2_uniprot_candidates": [
+        375
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 356,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 392,
+      "mouse_cox2_uniprot_candidates": [
+        376
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 357,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 393,
+      "mouse_cox2_uniprot_candidates": [
+        377
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 358,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 394,
+      "mouse_cox2_uniprot_candidates": [
+        378
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 359,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 395,
+      "mouse_cox2_uniprot_candidates": [
+        379
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 360,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 396,
+      "mouse_cox2_uniprot_candidates": [
+        380
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 361,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 397,
+      "mouse_cox2_uniprot_candidates": [
+        381
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 362,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 398,
+      "mouse_cox2_uniprot_candidates": [
+        382
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 363,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 399,
+      "mouse_cox2_uniprot_candidates": [
+        383
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 364,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 400,
+      "mouse_cox2_uniprot_candidates": [
+        384
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 365,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 401,
+      "mouse_cox2_uniprot_candidates": [
+        385
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 366,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 402,
+      "mouse_cox2_uniprot_candidates": [
+        386
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 367,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 403,
+      "mouse_cox2_uniprot_candidates": [
+        387
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 368,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 404,
+      "mouse_cox2_uniprot_candidates": [
+        388
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 369,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 405,
+      "mouse_cox2_uniprot_candidates": [
+        389
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 370,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 406,
+      "mouse_cox2_uniprot_candidates": [
+        390
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 371,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 407,
+      "mouse_cox2_uniprot_candidates": [
+        391
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 372,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 408,
+      "mouse_cox2_uniprot_candidates": [
+        392
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 373,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 409,
+      "mouse_cox2_uniprot_candidates": [
+        393
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 374,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 410,
+      "mouse_cox2_uniprot_candidates": [
+        394
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 375,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 411,
+      "mouse_cox2_uniprot_candidates": [
+        395
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 376,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 412,
+      "mouse_cox2_uniprot_candidates": [
+        396
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 377,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 413,
+      "mouse_cox2_uniprot_candidates": [
+        397
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 378,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 414,
+      "mouse_cox2_uniprot_candidates": [
+        398
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 379,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 415,
+      "mouse_cox2_uniprot_candidates": [
+        399
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 380,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 416,
+      "mouse_cox2_uniprot_candidates": [
+        400
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 381,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 417,
+      "mouse_cox2_uniprot_candidates": [
+        401
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 382,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 418,
+      "mouse_cox2_uniprot_candidates": [
+        402
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 383,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 419,
+      "mouse_cox2_uniprot_candidates": [
+        403
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 384,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 420,
+      "mouse_cox2_uniprot_candidates": [
+        404
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 385,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 421,
+      "mouse_cox2_uniprot_candidates": [
+        405
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 386,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 422,
+      "mouse_cox2_uniprot_candidates": [
+        406
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 387,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 423,
+      "mouse_cox2_uniprot_candidates": [
+        407
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 388,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 424,
+      "mouse_cox2_uniprot_candidates": [
+        408
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 389,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 425,
+      "mouse_cox2_uniprot_candidates": [
+        409
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 390,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 426,
+      "mouse_cox2_uniprot_candidates": [
+        410
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 391,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 427,
+      "mouse_cox2_uniprot_candidates": [
+        411
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 392,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 428,
+      "mouse_cox2_uniprot_candidates": [
+        412
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 393,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 429,
+      "mouse_cox2_uniprot_candidates": [
+        413
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 394,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 430,
+      "mouse_cox2_uniprot_candidates": [
+        414
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 395,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 431,
+      "mouse_cox2_uniprot_candidates": [
+        415
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 396,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 432,
+      "mouse_cox2_uniprot_candidates": [
+        416
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 397,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 433,
+      "mouse_cox2_uniprot_candidates": [
+        417
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 398,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 434,
+      "mouse_cox2_uniprot_candidates": [
+        418
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 399,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 435,
+      "mouse_cox2_uniprot_candidates": [
+        419
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 400,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 436,
+      "mouse_cox2_uniprot_candidates": [
+        420
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 401,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 437,
+      "mouse_cox2_uniprot_candidates": [
+        421
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 402,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 438,
+      "mouse_cox2_uniprot_candidates": [
+        422
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 403,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 439,
+      "mouse_cox2_uniprot_candidates": [
+        423
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 404,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 440,
+      "mouse_cox2_uniprot_candidates": [
+        424
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 405,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 441,
+      "mouse_cox2_uniprot_candidates": [
+        425
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 406,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 442,
+      "mouse_cox2_uniprot_candidates": [
+        426
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 407,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 443,
+      "mouse_cox2_uniprot_candidates": [
+        427
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 408,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 444,
+      "mouse_cox2_uniprot_candidates": [
+        428
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 409,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 445,
+      "mouse_cox2_uniprot_candidates": [
+        429
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 410,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 446,
+      "mouse_cox2_uniprot_candidates": [
+        430
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 411,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 447,
+      "mouse_cox2_uniprot_candidates": [
+        431
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "H",
+      "input_chain": "A",
+      "input_position": 412,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 448,
+      "mouse_cox2_uniprot_candidates": [
+        432
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 413,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 449,
+      "mouse_cox2_uniprot_candidates": [
+        433
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 414,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 450,
+      "mouse_cox2_uniprot_candidates": [
+        434
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 415,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 451,
+      "mouse_cox2_uniprot_candidates": [
+        435
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 416,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 452,
+      "mouse_cox2_uniprot_candidates": [
+        436
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 417,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 453,
+      "mouse_cox2_uniprot_candidates": [
+        437
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 418,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 454,
+      "mouse_cox2_uniprot_candidates": [
+        438
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 419,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 455,
+      "mouse_cox2_uniprot_candidates": [
+        439
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 420,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 456,
+      "mouse_cox2_uniprot_candidates": [
+        440
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 421,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 457,
+      "mouse_cox2_uniprot_candidates": [
+        441
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 422,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 458,
+      "mouse_cox2_uniprot_candidates": [
+        442
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 423,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 459,
+      "mouse_cox2_uniprot_candidates": [
+        443
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 424,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 460,
+      "mouse_cox2_uniprot_candidates": [
+        444
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 425,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 461,
+      "mouse_cox2_uniprot_candidates": [
+        445
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 426,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 462,
+      "mouse_cox2_uniprot_candidates": [
+        446
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 427,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 463,
+      "mouse_cox2_uniprot_candidates": [
+        447
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 428,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 464,
+      "mouse_cox2_uniprot_candidates": [
+        448
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 429,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 465,
+      "mouse_cox2_uniprot_candidates": [
+        449
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 430,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 466,
+      "mouse_cox2_uniprot_candidates": [
+        450
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 431,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 467,
+      "mouse_cox2_uniprot_candidates": [
+        451
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 432,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 468,
+      "mouse_cox2_uniprot_candidates": [
+        452
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 433,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 469,
+      "mouse_cox2_uniprot_candidates": [
+        453
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 434,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 470,
+      "mouse_cox2_uniprot_candidates": [
+        454
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 435,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 471,
+      "mouse_cox2_uniprot_candidates": [
+        455
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 436,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 472,
+      "mouse_cox2_uniprot_candidates": [
+        456
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 437,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 473,
+      "mouse_cox2_uniprot_candidates": [
+        457
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 438,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 474,
+      "mouse_cox2_uniprot_candidates": [
+        458
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 439,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 475,
+      "mouse_cox2_uniprot_candidates": [
+        459
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 440,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 476,
+      "mouse_cox2_uniprot_candidates": [
+        460
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 441,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 477,
+      "mouse_cox2_uniprot_candidates": [
+        461
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 442,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 478,
+      "mouse_cox2_uniprot_candidates": [
+        462
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 443,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 479,
+      "mouse_cox2_uniprot_candidates": [
+        463
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 444,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 480,
+      "mouse_cox2_uniprot_candidates": [
+        464
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 445,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 481,
+      "mouse_cox2_uniprot_candidates": [
+        465
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 446,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 482,
+      "mouse_cox2_uniprot_candidates": [
+        466
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 447,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 483,
+      "mouse_cox2_uniprot_candidates": [
+        467
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 448,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 484,
+      "mouse_cox2_uniprot_candidates": [
+        468
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 449,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 485,
+      "mouse_cox2_uniprot_candidates": [
+        469
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 450,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 486,
+      "mouse_cox2_uniprot_candidates": [
+        470
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 451,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 487,
+      "mouse_cox2_uniprot_candidates": [
+        471
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 452,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 488,
+      "mouse_cox2_uniprot_candidates": [
+        472
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 453,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 489,
+      "mouse_cox2_uniprot_candidates": [
+        473
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 454,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 490,
+      "mouse_cox2_uniprot_candidates": [
+        474
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 455,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 491,
+      "mouse_cox2_uniprot_candidates": [
+        475
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 456,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 492,
+      "mouse_cox2_uniprot_candidates": [
+        476
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 457,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 493,
+      "mouse_cox2_uniprot_candidates": [
+        477
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 458,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 494,
+      "mouse_cox2_uniprot_candidates": [
+        478
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 459,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 495,
+      "mouse_cox2_uniprot_candidates": [
+        479
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 460,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 496,
+      "mouse_cox2_uniprot_candidates": [
+        480
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 461,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 497,
+      "mouse_cox2_uniprot_candidates": [
+        481
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 462,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 498,
+      "mouse_cox2_uniprot_candidates": [
+        482
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 463,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 499,
+      "mouse_cox2_uniprot_candidates": [
+        483
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 464,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 500,
+      "mouse_cox2_uniprot_candidates": [
+        484
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 465,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 501,
+      "mouse_cox2_uniprot_candidates": [
+        485
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 466,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 502,
+      "mouse_cox2_uniprot_candidates": [
+        486
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 467,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 503,
+      "mouse_cox2_uniprot_candidates": [
+        487
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 468,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 504,
+      "mouse_cox2_uniprot_candidates": [
+        488
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 469,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 505,
+      "mouse_cox2_uniprot_candidates": [
+        489
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 470,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 506,
+      "mouse_cox2_uniprot_candidates": [
+        490
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 471,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 507,
+      "mouse_cox2_uniprot_candidates": [
+        491
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 472,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 508,
+      "mouse_cox2_uniprot_candidates": [
+        492
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 473,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 509,
+      "mouse_cox2_uniprot_candidates": [
+        493
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 474,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 510,
+      "mouse_cox2_uniprot_candidates": [
+        494
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 475,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 511,
+      "mouse_cox2_uniprot_candidates": [
+        495
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 476,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 512,
+      "mouse_cox2_uniprot_candidates": [
+        496
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 477,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 513,
+      "mouse_cox2_uniprot_candidates": [
+        497
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 478,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 514,
+      "mouse_cox2_uniprot_candidates": [
+        498
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Q",
+      "input_chain": "A",
+      "input_position": 479,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 515,
+      "mouse_cox2_uniprot_candidates": [
+        499
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 480,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 516,
+      "mouse_cox2_uniprot_candidates": [
+        500
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 481,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 517,
+      "mouse_cox2_uniprot_candidates": [
+        501
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 482,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 518,
+      "mouse_cox2_uniprot_candidates": [
+        502
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 483,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 519,
+      "mouse_cox2_uniprot_candidates": [
+        503
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 484,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 520,
+      "mouse_cox2_uniprot_candidates": [
+        504
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 485,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 521,
+      "mouse_cox2_uniprot_candidates": [
+        505
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 486,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 522,
+      "mouse_cox2_uniprot_candidates": [
+        506
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 487,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 523,
+      "mouse_cox2_uniprot_candidates": [
+        507
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 488,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 524,
+      "mouse_cox2_uniprot_candidates": [
+        508
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 489,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 525,
+      "mouse_cox2_uniprot_candidates": [
+        509
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 490,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 526,
+      "mouse_cox2_uniprot_candidates": [
+        510
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "M",
+      "input_chain": "A",
+      "input_position": 491,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 527,
+      "mouse_cox2_uniprot_candidates": [
+        511
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 492,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 528,
+      "mouse_cox2_uniprot_candidates": [
+        512
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 493,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 529,
+      "mouse_cox2_uniprot_candidates": [
+        513
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 494,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 530,
+      "mouse_cox2_uniprot_candidates": [
+        514
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 495,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 531,
+      "mouse_cox2_uniprot_candidates": [
+        515
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 496,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 532,
+      "mouse_cox2_uniprot_candidates": [
+        516
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 497,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 533,
+      "mouse_cox2_uniprot_candidates": [
+        517
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 498,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 534,
+      "mouse_cox2_uniprot_candidates": [
+        518
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 499,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 535,
+      "mouse_cox2_uniprot_candidates": [
+        519
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 500,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 536,
+      "mouse_cox2_uniprot_candidates": [
+        520
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 501,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 537,
+      "mouse_cox2_uniprot_candidates": [
+        521
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 502,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 538,
+      "mouse_cox2_uniprot_candidates": [
+        522
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 503,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 539,
+      "mouse_cox2_uniprot_candidates": [
+        523
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 504,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 540,
+      "mouse_cox2_uniprot_candidates": [
+        524
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "I",
+      "input_chain": "A",
+      "input_position": 505,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 541,
+      "mouse_cox2_uniprot_candidates": [
+        525
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 506,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 542,
+      "mouse_cox2_uniprot_candidates": [
+        526
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 507,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 543,
+      "mouse_cox2_uniprot_candidates": [
+        527
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 508,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 544,
+      "mouse_cox2_uniprot_candidates": [
+        528
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "E",
+      "input_chain": "A",
+      "input_position": 509,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 545,
+      "mouse_cox2_uniprot_candidates": [
+        529
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 510,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 546,
+      "mouse_cox2_uniprot_candidates": [
+        530
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "W",
+      "input_chain": "A",
+      "input_position": 511,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 547,
+      "mouse_cox2_uniprot_candidates": [
+        531
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 512,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 548,
+      "mouse_cox2_uniprot_candidates": [
+        532
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 513,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 549,
+      "mouse_cox2_uniprot_candidates": [
+        533
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 514,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 550,
+      "mouse_cox2_uniprot_candidates": [
+        534
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 515,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 551,
+      "mouse_cox2_uniprot_candidates": [
+        535
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 516,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 552,
+      "mouse_cox2_uniprot_candidates": [
+        536
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 517,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 553,
+      "mouse_cox2_uniprot_candidates": [
+        537
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 518,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 554,
+      "mouse_cox2_uniprot_candidates": [
+        538
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "D",
+      "input_chain": "A",
+      "input_position": 519,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 555,
+      "mouse_cox2_uniprot_candidates": [
+        539
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 520,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 556,
+      "mouse_cox2_uniprot_candidates": [
+        540
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "G",
+      "input_chain": "A",
+      "input_position": 521,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 557,
+      "mouse_cox2_uniprot_candidates": [
+        541
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 522,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 558,
+      "mouse_cox2_uniprot_candidates": [
+        542
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 523,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 559,
+      "mouse_cox2_uniprot_candidates": [
+        543
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 524,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 560,
+      "mouse_cox2_uniprot_candidates": [
+        544
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 525,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 561,
+      "mouse_cox2_uniprot_candidates": [
+        545
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 526,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 562,
+      "mouse_cox2_uniprot_candidates": [
+        546
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 527,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 563,
+      "mouse_cox2_uniprot_candidates": [
+        547
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "A",
+      "input_chain": "A",
+      "input_position": 528,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 564,
+      "mouse_cox2_uniprot_candidates": [
+        548
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 529,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 565,
+      "mouse_cox2_uniprot_candidates": [
+        549
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 530,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 566,
+      "mouse_cox2_uniprot_candidates": [
+        550
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 531,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 567,
+      "mouse_cox2_uniprot_candidates": [
+        551
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 532,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 568,
+      "mouse_cox2_uniprot_candidates": [
+        552
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 533,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 569,
+      "mouse_cox2_uniprot_candidates": [
+        553
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 534,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 570,
+      "mouse_cox2_uniprot_candidates": [
+        554
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 535,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 571,
+      "mouse_cox2_uniprot_candidates": [
+        555
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "L",
+      "input_chain": "A",
+      "input_position": 536,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 572,
+      "mouse_cox2_uniprot_candidates": [
+        556
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "N",
+      "input_chain": "A",
+      "input_position": 537,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 573,
+      "mouse_cox2_uniprot_candidates": [
+        557
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 538,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 574,
+      "mouse_cox2_uniprot_candidates": [
+        558
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "K",
+      "input_chain": "A",
+      "input_position": 539,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 575,
+      "mouse_cox2_uniprot_candidates": [
+        559
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "T",
+      "input_chain": "A",
+      "input_position": 540,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 576,
+      "mouse_cox2_uniprot_candidates": [
+        560
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "C",
+      "input_chain": "A",
+      "input_position": 541,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 577,
+      "mouse_cox2_uniprot_candidates": [
+        561
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "P",
+      "input_chain": "A",
+      "input_position": 542,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 578,
+      "mouse_cox2_uniprot_candidates": [
+        562
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "Y",
+      "input_chain": "A",
+      "input_position": 543,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 579,
+      "mouse_cox2_uniprot_candidates": [
+        563
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 544,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 580,
+      "mouse_cox2_uniprot_candidates": [
+        564
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "S",
+      "input_chain": "A",
+      "input_position": 545,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 581,
+      "mouse_cox2_uniprot_candidates": [
+        565
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "F",
+      "input_chain": "A",
+      "input_position": 546,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 582,
+      "mouse_cox2_uniprot_candidates": [
+        566
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "R",
+      "input_chain": "A",
+      "input_position": 547,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 583,
+      "mouse_cox2_uniprot_candidates": [
+        567
+      ],
+      "unique_homology": true
+    },
+    {
+      "amino_acid": "V",
+      "input_chain": "A",
+      "input_position": 548,
+      "is_expression_tag": false,
+      "mouse_cox1_uniprot_position": 584,
+      "mouse_cox2_uniprot_candidates": [
+        568
+      ],
+      "unique_homology": true
+    }
+  ]
+}

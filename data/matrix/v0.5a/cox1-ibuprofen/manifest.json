@@ -1,0 +1,114 @@
+{
+  "cofactor": {
+    "ccd": "HEM",
+    "heavy_atoms": 43,
+    "id": "H",
+    "iron_oxidation_state": null,
+    "note": "Same unmodified HEM CCD assumption as the established pilot; no specified protein–iron covalent bond."
+  },
+  "contains_prediction": false,
+  "files": [
+    {
+      "bytes": 895,
+      "path": "input.yaml",
+      "sha256": "a10cb582b35164e94867c6df3b66a1594b44c529b1e7bcefb56ab5490f6bf34d"
+    },
+    {
+      "bytes": 575,
+      "path": "protein.fasta",
+      "sha256": "a918f8a53cfadec6487072aeeae9e7d28caf6daa63392e9a15d19319af5773f4"
+    },
+    {
+      "bytes": 521,
+      "path": "ligand.json",
+      "sha256": "be04469ee227c321787f3a444a63654315e35a9e97890a4b53d1a82b668707a9"
+    }
+  ],
+  "input_sha256": "a10cb582b35164e94867c6df3b66a1594b44c529b1e7bcefb56ab5490f6bf34d",
+  "ligand": {
+    "bonds": 15,
+    "canonical_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1",
+    "expected_cip": [
+      "S"
+    ],
+    "formal_charge": -1,
+    "formula": "C13H17O2-",
+    "heavy_atoms": 15,
+    "id": "L",
+    "name": "S-Ibuprofen-Carboxylat",
+    "protonation": {
+      "context_ph": 7.4,
+      "model_form": "carboxylate, formal charge -1",
+      "rationale": "Identical explicit protonation assumption to the original and guided COX-2 pilot, not inferred from X-ray hydrogen positions."
+    },
+    "smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1"
+  },
+  "method_limits": [
+    "One monomer with one ligand and one HEM; no dimer allostery or inhibition model.",
+    "Protonation is an explicit modelling assumption; the input does not impose a pH simulation.",
+    "Historical structures may have contributed to model training; this is an educational retrospective comparison.",
+    "COX-1 comparison structures are ovine homologues of the predicted mouse protein, not identical constructs."
+  ],
+  "msa": {
+    "input_path": "msa/input_0.csv",
+    "policy": "One frozen MSA per protein sequence; reused for both ligands. Never substitute the other isoform's MSA.",
+    "provenance_path": "data/matrix/v0.5a/msa/cox1/msa-provenance.json",
+    "repository_path": "data/matrix/v0.5a/msa/cox1/input_0.csv.gz",
+    "sequence_sha256": "a1c8bba0399751bbbf52bfbab80e9d0f2e59f32f0dcb0d1dcafffde7cabbfd52"
+  },
+  "protein": {
+    "expression_tag_residues": 0,
+    "id": "A",
+    "isoform": "COX-1",
+    "natural_end": 584,
+    "natural_start": 37,
+    "residues": 548,
+    "sequence_sha256": "a1c8bba0399751bbbf52bfbab80e9d0f2e59f32f0dcb0d1dcafffde7cabbfd52",
+    "species": "Mus musculus",
+    "uniprot": "P22437"
+  },
+  "reference_candidate": {
+    "geometry_review": "pending",
+    "pdb": "1EQG",
+    "role": "Later comparison only; not a prediction input or template.",
+    "same_species": false,
+    "species": "Ovis aries"
+  },
+  "schema": "cox-matrix-input",
+  "schema_version": "0.5a",
+  "shared_ligand_provenance": "data/matrix/v0.5a/ligands/chemistry-provenance.json",
+  "shared_protein_provenance": "data/matrix/v0.5a/proteins/construct-provenance.json",
+  "source_files": [
+    {
+      "bytes": 34609,
+      "path": "data/matrix/v0.5a/source/P22437.json",
+      "sha256": "c5e5814fd79c47a2baf05b54976e8bbf7fd4d96f59c84447532f247bd513a9dc",
+      "url": "https://rest.uniprot.org/uniprotkb/P22437.json"
+    },
+    {
+      "bytes": 708,
+      "path": "data/matrix/v0.5a/source/P22437.fasta",
+      "sha256": "7072257a3f277280ce9c8dc9c8d7d8d6cb0f55ade0a7f0e589abf34b9469944a",
+      "url": "https://rest.uniprot.org/uniprotkb/P22437.fasta"
+    },
+    {
+      "bytes": 9514,
+      "path": "data/matrix/v0.5a/source/CEL.cif",
+      "sha256": "b67374467472632f8e6e0e34381caf2ea82745f25c80388f8640e55a538423f8",
+      "url": "https://files.rcsb.org/ligands/download/CEL.cif"
+    },
+    {
+      "bytes": 710,
+      "path": "data/4ph9/0.2a/source/Q05769.fasta",
+      "sha256": "a561aa47fb9fd0d6f25b4e76bdf0f8ffd39e52088e4ac8bdea63cfa50a4170db",
+      "url": "https://rest.uniprot.org/uniprotkb/Q05769.fasta"
+    },
+    {
+      "bytes": 898,
+      "path": "data/pilots/4ph9-boltz2/v0.4c-guided/input.yaml",
+      "sha256": "844ef50df40a35182c29bb3b7ffe991a16c363e86a9b6b6431f4aa8a401cd669",
+      "url": null
+    }
+  ],
+  "system_id": "cox1-ibuprofen"
+}
