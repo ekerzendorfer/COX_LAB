@@ -2,9 +2,9 @@
 import { getContactMeasurements, formatDistance } from './reference.mjs';
 import { ARTICLE_QUESTION, RESEARCH_STEPS, EVIDENCE } from './research-content.mjs';
 
-export const APP_VERSION = '0.4d';
+export const APP_VERSION = '0.4e';
 // The reference workspace remains compatible; comparison files have their own schema.
-const COMPATIBLE_VIEW_VERSIONS = new Set(['0.3', '0.4a', '0.4b', APP_VERSION]);
+const COMPATIBLE_VIEW_VERSIONS = new Set(['0.3', '0.4a', '0.4b', '0.4d', APP_VERSION]);
 export const DATASET_ID = 'cox-reference-4ph9-0.2a';
 // Keep existing notes: the notebook schema and scientific reference did not change.
 export const STORAGE_KEY = 'cox-lab:research:0.3';

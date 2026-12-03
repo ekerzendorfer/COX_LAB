@@ -1,16 +1,36 @@
 # Entwicklungsplan COX-LAB
 
-## Aktuell: V0.4d zur Autorenprüfung
+## Aktuell: V0.4d freigegeben, V0.4e zur Autorenprüfung
 
-**3. Dezember 2026:** Die Vergleichsansicht
-[Lauf 1 – Lauf 2 – Experiment](../comparison.html) ist implementiert.
-Die Prüfdaten, Kamera- und Messwertzuordnung sind automatisiert abgesichert;
-die [Autorenprüfung](V0.4d_ABNAHME.md) der sichtbaren 3D-Ausgabe steht offen.
-Der neue COX-2/Celecoxib-Lauf ist ebenfalls geprüft und für einen späteren
-gekennzeichneten Posevergleich geeignet (0,523 Å zu 3LN1-A; lokale Kontakt-
-und Häm-Abweichungen dokumentiert). Nur die beiden COX-1-GPU-Läufe fehlen
-noch. Nach V0.4d folgt die optionale schematische Annäherung in **V0.4e**;
-sie benötigt keine neue GPU-Berechnung.
+**3. Dezember 2026:** Alle fünf Prüfgruppen des Vergleichs
+[Lauf 1 – Lauf 2 – Experiment](../comparison.html) wurden vom Autor bestanden.
+V0.4d ist mit [PR #11](https://github.com/ekerzendorfer/COX_LAB/pull/11)
+auf `main` übernommen (Merge `7860f4c750e1c3dd3c912c9eca57b4a88a8febdf`).
+
+**V0.4e ist implementiert; die neue Autorenprüfung steht offen.** Die
+optionale schematische Annäherung dauert etwa sieben Sekunden und bietet
+Start, Pause/Fortsetzen, Wiederholen und die direkte Endlage. Beim
+Tabwechsel wird pausiert, ohne automatische Fortsetzung. Die starre
+Darstellungskopie im geöffneten Taschenausschnitt verändert keine
+Quelldaten. Zwischenlagen erhalten keine Messungen oder Exporte. Die
+[Prüfbeschreibung](V0.4e_ABNAHME.md) und das
+[HTML-Protokoll](COX_LAB_Pruefprotokoll_V0.4e.html) bündeln die fünf neuen
+Prüfgruppen.
+
+Auch der [COX-1/Ibuprofen-Lauf](matrix-runs/20261203T105057Z-73451450/COX1_Ibuprofen_Nachpruefung_V0.5a.md)
+ist geprüft: S erhalten, 0,624 Å Pose-RMSD zu **Schaf-1EQG-A** nach
+548-Cα-Fit. Der Vergleich des Mausmodells mit dem homologen Schafenzym
+ist keine Rangliste gegenüber dem Maus-COX-2-Piloten. Ein Wiederholungslauf
+ist für das Lernziel nicht nötig. Zusammen mit den bereits geprüften
+COX-2/Ibuprofen- und COX-2/Celecoxib-Ergebnissen sind damit drei der vier
+Kombinationen vorhanden. **Nur COX-1/Celecoxib bleibt als GPU-Lauf offen.**
+
+Nach der V0.4e-Abnahme folgt die Integration der Wirkstoff-/Enzymmatrix
+mit ausdrücklich zugeordneten Spezies, Restnamen und experimentellen
+Referenzen. [Berechnungsübersicht](V0.5a_BERECHNUNGEN.md) und
+[Gesamtkonzept](V0.5_KONZEPT_VERGLEICH_ANIMATION.md) dokumentieren diesen
+Schritt. Die folgenden Abschnitte halten **historische Planungsstände**
+fest; für den aktuellen Stand gilt diese Fortschreibung.
 
 ## Bisheriger Entwicklungsverlauf
 

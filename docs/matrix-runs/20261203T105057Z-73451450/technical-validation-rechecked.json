@@ -1,0 +1,97 @@
+{
+  "schema": "cox-matrix-return-validation",
+  "schema_version": "0.5a",
+  "system": "cox1-ibuprofen",
+  "profile": "matrix-guided-v05a",
+  "status": "technical_complete_scientific_review_pending",
+  "technical_success": true,
+  "scientific_review": "pending",
+  "result_ready": false,
+  "app_import_ready": false,
+  "checks": [
+    "Frozen combination, full file inventory, invocation, software/weights and compatible GPU evidence verified",
+    "Actual parser chemistry matches the declared ligand and protein; returned pickles were not executed",
+    "Frozen isoform CSV and typed pre-/post-inference MSA arrays agree",
+    "Original output atom identities, sequence and all confidence arrays are complete"
+  ],
+  "issues": [],
+  "remaining_review": [
+    "Review the original ligand geometry, stereochemistry where applicable, contacts and HEM.",
+    "Choose homologous protein correspondences and apply one proper fit to all atoms.",
+    "Compare with the identified experiment using chemically valid atom correspondence.",
+    "Respect species/construct differences, monomer/protonation assumptions and possible training exposure."
+  ],
+  "msa_comparison": {
+    "isoform": "COX-1",
+    "csv_sha256": "05f9fcb30a090ee44e14c537d47040d1d6b4c2bbc2808e9a758af428b73cc486",
+    "processed_arrays_match": true,
+    "processed_arrays": {
+      "sequences": {
+        "shape": [
+          8192
+        ],
+        "dtype": [
+          [
+            "seq_idx",
+            "<i2"
+          ],
+          [
+            "taxonomy",
+            "<i4"
+          ],
+          [
+            "res_start",
+            "<i4"
+          ],
+          [
+            "res_end",
+            "<i4"
+          ],
+          [
+            "del_start",
+            "<i4"
+          ],
+          [
+            "del_end",
+            "<i4"
+          ]
+        ],
+        "sha256_c_order_bytes": "149d8203b7d1e0c2b0a58af5982164ffb4647ae4024377a51db716b5b318e27b"
+      },
+      "residues": {
+        "shape": [
+          4489216
+        ],
+        "dtype": [
+          [
+            "res_type",
+            "|i1"
+          ]
+        ],
+        "sha256_c_order_bytes": "645fd673dba7ba3bde0a2a919ef4bbf94698688806070e6c22994e17814a2f0f"
+      },
+      "deletions": {
+        "shape": [
+          5154
+        ],
+        "dtype": [
+          [
+            "res_idx",
+            "<i2"
+          ],
+          [
+            "deletion",
+            "<i2"
+          ]
+        ],
+        "sha256_c_order_bytes": "0ffe1da9ff27dc54b68bdf90ee6ad3089404bc300dee3d52f2c11e2748e8f3d4"
+      }
+    }
+  },
+  "model_inventory": {
+    "protein_ca_atoms": 548,
+    "drug_heavy_atoms": 15,
+    "heme_heavy_atoms": 43
+  },
+  "confidence_token_count": 606
+}

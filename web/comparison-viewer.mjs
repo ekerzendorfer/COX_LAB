@@ -6,10 +6,11 @@
  */
 import { proteinPdb, makeLigandSpecs } from './viewer.mjs';
 import {
-  DEFAULT_COMPARISON_STATE, SOURCE_COLORS, checkedComparisonState,
+  COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS, checkedComparisonState,
   datasetFor, ligandInstance, comparisonContact,
 } from './comparison-data.mjs';
 import { formatDistance } from './reference.mjs';
+import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs';
 
 const COLORS = Object.freeze({
   background: '#101b2a', protein: '#8cabb7', context: '#506777',
@@ -88,6 +89,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
   let data, state, models = [], cache = new Map(), cameraDefaults = new Map();
   let modelKey = '', destroyed = false, contextLost = false, exporting = false, labelScale = 1;
   let maxCoordinateDelta = 0, currentMeasurement = null;
+  let approach = null, approachPlan = null;
   const canvas = element.querySelector('canvas');
   const handleContextLost = (event) => {
     event.preventDefault();
@@ -138,6 +140,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     addComponent(active, 'HEM');
     if (state.overlay && active.id !== 'experiment') addComponent(datasetFor(data, 'experiment'), 'IBP', true);
     viewer.setClickable({}, true, (atom) => {
+      if (approach) return;
       const dataset = datasetFor(data, atom.properties.coxDatasetId);
       const raw = dataset.byId.get(atom.properties.coxAtomId);
       if (raw) onAtomSelected?.(raw, dataset.id);
@@ -275,7 +278,10 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
 
   function setData(value) {
     if (destroyed || contextLost) throw new Error('Die 3D-Ansicht ist nicht verfügbar.');
+    endApproach();
     data = value;
+    approachPlan = null;
+    cameraDefaults.clear();
     cache = new Map(data.datasets.map((dataset) => [
       dataset.id, comparisonProteinSpecs(dataset.structure.atoms.filter((atom) => atom.group === 'ATOM'), mol.Parsers.pdb, dataset.id),
     ]));
@@ -289,6 +295,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
 
   function renderState(value, { resetCamera = false } = {}) {
     requireReady();
+    endApproach();
     const next = checkedComparisonState(value);
     const previous = state ? [...viewer.getView()] : null;
     const changedFocus = state?.focus !== next.focus;
@@ -307,11 +314,13 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
 
   function resetView() {
     requireReady();
+    endApproach();
     viewer.setView(cameraDefaults.get(state.focus));
     viewer.render();
   }
   function rotate(direction) {
     requireReady();
+    if (approach) throw new Error('Die Kamera bleibt während der Veranschaulichung ruhig.');
     const settings = { left: [-15, 'y'], right: [15, 'y'], up: [-15, 'x'], down: [15, 'x'] }[direction];
     if (!settings) throw new Error('Unbekannte Drehrichtung.');
     viewer.rotate(...settings);
@@ -319,6 +328,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
   }
   function zoom(factor) {
     requireReady();
+    if (approach) throw new Error('Die Kamera bleibt während der Veranschaulichung ruhig.');
     if (!Number.isFinite(factor) || factor <= 0) throw new Error('Ungültiger Zoomfaktor.');
     viewer.zoom(factor);
     viewer.render();
@@ -327,12 +337,138 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     if (!destroyed && !contextLost && !exporting) viewer.resize().render();
   }
 
+  function makeApproachCamera() {
+    if (cameraDefaults.has('approach')) return;
+    const reference = datasetFor(data, 'experiment');
+    const end = ligandInstance(reference).atoms.map((atom) => atom.xyz);
+    const start = rigidApproachCoordinates(end, approachPlan.offset, 0);
+    const contactPoints = reference.contacts.map((contact) => reference.byId.get(contact.protein_atom_id).xyz);
+    // This invisible framing helper is discarded before rendering. It never
+    // participates in source atom counts, measurements or model comparison.
+    const helper = viewer.addModel();
+    try {
+      helper.addAtoms([...end, ...start, ...contactPoints].map((xyz, index) => ({
+        serial: index + 1, atom: 'C', elem: 'C', x: xyz[0], y: xyz[1], z: xyz[2],
+        bonds: [], bondOrder: [], properties: { coxApproachFrame: true },
+      })));
+      helper.setStyle({}, {});
+      viewer.setView([0, 0, 0, 0, 0, 0, 0, 1]);
+      viewer.zoomTo({ properties: { coxApproachFrame: true } });
+      viewer.rotate(-15, 'x'); viewer.rotate(18, 'y'); viewer.zoom(.77);
+      viewer.setSlab(-150, 150);
+      cameraDefaults.set('approach', [...viewer.getView()]);
+    } finally { viewer.removeModel(helper); }
+  }
+
+  function styleApproach() {
+    const active = datasetFor(data, state.datasetId);
+    const local = pocketAtoms(active);
+    const omitted = sweptResidueIds(local, approach.endCoordinates, approachPlan.offset);
+    approach.omittedResidues = [...omitted];
+    const visible = local.filter((atom) => !omitted.has(atom.label_seq_id));
+    viewer.removeAllLabels(); viewer.removeAllShapes();
+    currentMeasurement = null;
+    for (const item of models) {
+      item.model.setStyle({}, {});
+      if (item.kind !== 'protein') continue;
+      // Deliberately opened local excerpt: no opaque cartoon, no corridor wall,
+      // no hidden assertion that the schematic path traverses the intact enzyme.
+      item.model.setStyle(byIds(visible.map((atom) => atom.id)), {
+        line: { color: '#607c8b', linewidth: 1 },
+      });
+      for (const hotspot of active.mapping.hotspots.filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))) {
+        const ids = hotspot.atom_ids.filter((id) => !omitted.has(active.byId.get(id).label_seq_id));
+        if (ids.length) item.model.setStyle(byIds(ids), {
+          stick: { radius: .12, colorfunc: colors(COLORS.protein) },
+          sphere: { scale: .17, colorfunc: colors(COLORS.protein) },
+        }, true);
+      }
+    }
+    approach.model.setStyle({}, {
+      stick: { radius: .17, colorfunc: colors(SOURCE_COLORS[active.id]) },
+      sphere: { scale: .25, colorfunc: colors(SOURCE_COLORS[active.id]) },
+    });
+    if (state.showLabels) addLabel('Bindungstasche · geöffneter Ausschnitt',
+      centroid(ligandInstance(active).atoms), { x: 16, y: -42 }, true);
+  }
+
+  /** Begin a display-only illustration; the application owns its playback clock. */
+  function beginApproach() {
+    requireReady();
+    if (!state || !['experiment', 'run2'].includes(state.datasetId) || exporting) {
+      throw new Error('Die Veranschaulichung ist nur für Experiment und KI-Lauf 2 verfügbar.');
+    }
+    endApproach();
+    verifyCoordinates();
+    const active = datasetFor(data, state.datasetId);
+    const instance = ligandInstance(active);
+    const atoms = instance.atoms.map((atom) => active.byId.get(atom.id));
+    if (!approachPlan) {
+      const reference = datasetFor(data, 'experiment');
+      approachPlan = makeApproachPlan(ligandInstance(reference).atoms, pocketAtoms(reference),
+        reference.mapping.hotspots.filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))
+          .flatMap((row) => row.atom_ids));
+    }
+    const previousCamera = [...viewer.getView()];
+    const previousPointerEvents = canvas?.style?.pointerEvents || '';
+    const model = viewer.addModel();
+    const specs = makeLigandSpecs(atoms, instance);
+    for (const atom of specs) Object.assign(atom.properties, {
+      coxDatasetId: active.id, coxApproach: true, coxDisplayOnly: true,
+    });
+    approach = { model, endCoordinates: atoms.map((atom) => [...atom.xyz]), progress: 0,
+      previousCamera, previousPointerEvents, omittedResidues: [] };
+    try {
+      model.addAtoms(specs);
+      makeApproachCamera();
+      styleApproach();
+      if (canvas?.style) canvas.style.pointerEvents = 'none';
+      setApproachProgress(0);
+      return getDiagnostics();
+    } catch (error) {
+      endApproach();
+      throw error;
+    }
+  }
+
+  function setApproachProgress(progress) {
+    requireReady();
+    if (!approach) throw new Error('Die Veranschaulichung wurde noch nicht gestartet.');
+    const coordinates = rigidApproachCoordinates(approach.endCoordinates, approachPlan.offset, progress);
+    // GLModel's supported array API invalidates its displayed geometry. Passing
+    // a fresh single frame avoids accumulation and leaves all source models alone.
+    const frames = approach.model.setCoordinates([coordinates], 'array');
+    if (frames.length !== 1) throw new Error('Die Darstellungskopie konnte nicht bewegt werden.');
+    approach.progress = progress;
+    viewer.setView(cameraDefaults.get('approach'));
+    viewer.setSlab(-150, 150);
+    viewer.render();
+    return getDiagnostics();
+  }
+
+  /** Finish or cancel; both restore the unchanged, exact original model. */
+  function endApproach() {
+    if (!approach) return getDiagnostics();
+    const previous = approach;
+    approach = null;
+    if (canvas?.style) canvas.style.pointerEvents = previous.previousPointerEvents;
+    if (!destroyed) viewer.removeModel(previous.model);
+    if (!destroyed && !contextLost && data && state) {
+      verifyCoordinates();
+      style();
+      viewer.setView(previous.previousCamera);
+      viewer.render();
+    }
+    return getDiagnostics();
+  }
+
   /**
    * Capture actual WebGL pixels with an inseparable title/limitations strip.
    * The original viewport ratio, camera and canvas styles are restored.
    */
   function exportPng({ title, lines }) {
     requireReady();
+    if (approach) throw new Error('Bitte zuerst die gespeicherte Endlage anzeigen; Zwischenbilder werden nicht exportiert.');
     if (exporting || typeof title !== 'string' || !Array.isArray(lines) || !lines.every((line) => typeof line === 'string')) {
       throw new Error('Ungültige Bildlegende.');
     }
@@ -374,7 +510,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
       context.font = 'bold 42px sans-serif';
       context.fillText(title, 55, 66, 2290);
       context.fillStyle = '#b7ccda'; context.font = '27px sans-serif';
-      context.fillText('Maus-COX-2 · Ibuprofen · COX-LAB V0.4d · aktive Quelle: ' + (active.source.run_id || 'PDB 4PH9 / A'), 55, 106, 2290);
+      context.fillText('Maus-COX-2 · Ibuprofen · COX-LAB V' + COMPARISON_VERSION + ' · aktive Quelle: ' + (active.source.run_id || 'PDB 4PH9 / A'), 55, 106, 2290);
       context.fillStyle = '#f2f6fa'; context.fillRect(0, 1410, 2400, 390);
       context.fillStyle = '#203b4d'; context.font = '26px sans-serif';
       let y = 1455;
@@ -417,13 +553,23 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
         datasetId: state.datasetId, atomAId: currentMeasurement.atomA.id,
         atomBId: currentMeasurement.atomB.id, distanceAngstrom: currentMeasurement.distance,
       } : null,
+      approachActive: Boolean(approach), approachProgress: approach?.progress ?? null,
+      approachDisplayAtomCount: approach ? approach.model.selectedAtoms({}).length : 0,
+      approachPath: approach ? {
+        kind: approachPlan.pathKind, offsetAngstrom: [...approachPlan.offset],
+        openedPocket: true, omittedResidueIds: [...approach.omittedResidues],
+        molecularDynamics: false,
+      } : null,
       comparisonProteinFitApplied: true, additionalLigandFit: false, contextLost, destroyed,
     };
   }
   function destroy() {
     if (destroyed) return;
+    if (approach && canvas?.style) canvas.style.pointerEvents = approach.previousPointerEvents;
+    approach = null;
     canvas?.removeEventListener('webglcontextlost', handleContextLost);
     viewer.destroy(); destroyed = true;
   }
-  return { setData, renderState, resetView, rotate, zoom, resize, destroy, getDiagnostics, exportPng };
+  return { setData, renderState, resetView, rotate, zoom, resize, destroy, getDiagnostics, exportPng,
+    beginApproach, setApproachProgress, endApproach };
 }

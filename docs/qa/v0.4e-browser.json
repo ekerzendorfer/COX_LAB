@@ -1,0 +1,42 @@
+{
+  "version": "0.4e",
+  "date": "2026-12-03",
+  "environment": "Chrome cloud browser, managed Sites local preview",
+  "author_acceptance": "pending",
+  "previous_v04d_author_acceptance": "all_five_groups_passed_2026-12-03",
+  "automated_checks": {
+    "javascript_tests": { "passed": 48, "failed": 0 },
+    "python_tests": { "passed": 145, "failed": 0 },
+    "new_geometry_and_renderer_tests": 6,
+    "new_playback_clock_tests": 4,
+    "new_cox1_ibuprofen_review_tests": 5,
+    "claims_webgl_pixel_verification": false
+  },
+  "browser_verified": [
+    "V0.4e reference and comparison pages render with preserved data fallback",
+    "Experiment, run1 and run2 source controls update their own labels and numbers",
+    "Approach caption distinguishes experimental endpoint, predicted endpoint and static R-error case",
+    "Animation controls are disabled when WebGL is unavailable; text notes/downloads remain enabled",
+    "A new comparison note survives reload; test note was then cleared",
+    "Desktop animation control panel is readable with no horizontal document overflow at observed 1348px client width",
+    "New protocol starts with five open groups and no approval preselected",
+    "Protocol group selection and comment survive reload",
+    "Actual protocol text download includes chosen group and comment; content read back",
+    "Temporary protocol test entry was reset to open and cleared"
+  ],
+  "code_reviewed_not_browser_demonstrated": [
+    "Legacy V0.4d comparison notes retain their storage key and accepted version",
+    "Source/focus/reset cancel running and paused playback",
+    "Measurements and scientific exports are blocked during motion and pause",
+    "Hidden tab pauses without automatic resume",
+    "Reduced-motion preference keeps static initial state and explicit opt-in"
+  ],
+  "browser_limit": {
+    "webgl_available": false,
+    "also_affects_previous_reference_viewer": true,
+    "observed_message": "Für die 3D-Ansicht wird WebGL benötigt. Die Befunde und Messwerte kannst du weiter vergleichen.",
+    "animation_pixels_verified": false,
+    "png_pixels_verified": false,
+    "remaining": "Author visual review of motion, labels, pointer interaction, narrow viewport and PNG using the working browser from V0.4d"
+  }
+}

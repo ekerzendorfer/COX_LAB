@@ -51,6 +51,7 @@ function harness() {
     models: [], shapes: [], labels: [], renderCalls: 0, destroyCalls: 0,
     view: [0, 0, 0, 1, 0, 0, 0, 1],
     addModel() { const model = new realMol.GLModel(this.models.length); this.models.push(model); return model; },
+    removeModel(model) { this.models = this.models.filter((item) => item !== model); },
     removeAllModels() { this.models = []; },
     selectedAtoms(selection) { return this.models.flatMap((model) => Array.from(model.selectedAtoms(selection))); },
     setClickable(selection, enabled, callback) { assert.equal(enabled, true); this.click = callback; },
@@ -86,6 +87,7 @@ function harness() {
       assert.deepEqual(configuration, { rows: 1, cols: 1, control_all: false });
       const listeners = new Map();
       canvases.push({
+        style: { pointerEvents: '' },
         addEventListener: (name, handler) => listeners.set(name, handler),
         removeEventListener: (name, handler) => { if (listeners.get(name) === handler) listeners.delete(name); },
         listeners,
@@ -102,7 +104,7 @@ function harness() {
   } finally {
     globalThis.$3Dmol = previous;
   }
-  return { adapter, scene, clicks, errors, cameraSelections };
+  return { adapter, scene, clicks, errors, cameraSelections, canvas: canvases[0] };
 }
 
 test('real protein parser supplies bonds while every full-precision comparison coordinate is restored', () => {
@@ -245,4 +247,85 @@ test('molecule-only focus removes active measurements and context while retainin
     assert.ok(contextAtoms.every((atom) => Object.keys(atom.style).length === 0));
   }
   adapter.destroy();
+});
+
+test('schematic playback changes only a separate rigid display copy and restores exact source and camera', () => {
+  const { adapter, scene, clicks, canvas } = harness();
+  const sourceBefore = JSON.stringify(data);
+  adapter.setData(data);
+  for (const datasetId of ['experiment', 'run2']) {
+    const initial = state(datasetId, { contactId: 'arg120', overlay: true });
+    adapter.renderState(initial);
+    adapter.rotate('left'); adapter.zoom(1.13);
+    const staticCamera = scene.getView();
+    const sourceAtoms = scene.selectedAtoms({});
+    const sourceCoordinates = sourceAtoms.map((atom) => [atom.x, atom.y, atom.z]);
+    const staticCount = scene.models.length;
+    const started = adapter.beginApproach();
+    assert.equal(started.approachActive, true);
+    assert.equal(started.approachProgress, 0);
+    assert.equal(started.approachDisplayAtomCount, 15);
+    assert.equal(started.approachPath.openedPocket, true);
+    assert.equal(started.approachPath.molecularDynamics, false);
+    assert.equal(started.activeMeasurement, null);
+    assert.equal(scene.shapes.length, 0);
+    assert.equal(scene.models.length, staticCount + 1, 'Framing helper was removed; only the display copy was added');
+    assert.equal(canvas.style.pointerEvents, 'none');
+    const fixedCamera = scene.getView();
+    const ghost = scene.models.at(-1);
+    const raw = datasetFor(data, datasetId);
+    const ghostBefore = ghost.selectedAtoms({});
+    assert.ok(ghostBefore.every((atom) => atom.properties.coxDisplayOnly && atom.properties.coxApproach));
+    assert.ok(ghostBefore.some((atom) => atom.x !== raw.byId.get(atom.properties.coxAtomId).xyz[0]
+      || atom.y !== raw.byId.get(atom.properties.coxAtomId).xyz[1]));
+    assert.throws(() => adapter.rotate('right'), /Kamera/);
+    assert.throws(() => adapter.zoom(2), /Kamera/);
+    assert.throws(() => adapter.exportPng({ title: 'test', lines: [] }), /Endlage/);
+    const beforeClick = clicks.length;
+    scene.click(sourceAtoms[0]);
+    assert.equal(clicks.length, beforeClick, 'No false static atom interpretation during motion or pause');
+    for (const t of [.2, .5, .8, 1]) {
+      const diagnostic = adapter.setApproachProgress(t);
+      assert.equal(diagnostic.approachProgress, t);
+      assert.deepEqual(scene.getView(), fixedCamera);
+      assert.deepEqual(sourceAtoms.map((atom) => [atom.x, atom.y, atom.z]), sourceCoordinates);
+      assert.equal(diagnostic.activeMeasurement, null);
+    }
+    for (const atom of ghost.selectedAtoms({})) {
+      assert.deepEqual([atom.x, atom.y, atom.z], raw.byId.get(atom.properties.coxAtomId).xyz);
+    }
+    const finished = adapter.endApproach();
+    assert.equal(finished.approachActive, false);
+    assert.equal(finished.approachDisplayAtomCount, 0);
+    assert.equal(finished.maxCoordinateDeltaAngstrom, 0);
+    assert.ok(finished.activeMeasurement);
+    assert.deepEqual(scene.getView(), staticCamera);
+    assert.equal(scene.models.length, staticCount);
+    assert.equal(canvas.style.pointerEvents, '');
+    assert.deepEqual(sourceAtoms.map((atom) => [atom.x, atom.y, atom.z]), sourceCoordinates);
+  }
+  assert.equal(JSON.stringify(data), sourceBefore);
+  adapter.destroy();
+});
+
+test('source switch, reset and destroy cancel playback without retaining a translated source or input lock', () => {
+  const { adapter, scene, canvas } = harness();
+  adapter.setData(data);
+  adapter.renderState(state('run1'));
+  assert.throws(() => adapter.beginApproach(), /nur für Experiment und KI-Lauf 2/);
+  assert.equal(adapter.getDiagnostics().approachActive, false);
+  adapter.renderState(state('run2'));
+  adapter.beginApproach(); adapter.setApproachProgress(.47);
+  adapter.renderState(state('experiment'));
+  assert.equal(adapter.getDiagnostics().approachActive, false);
+  assert.equal(scene.models.length, 3);
+  assert.equal(canvas.style.pointerEvents, '');
+  adapter.beginApproach(); adapter.setApproachProgress(.6);
+  adapter.resetView();
+  assert.equal(adapter.getDiagnostics().approachActive, false);
+  assert.equal(adapter.getDiagnostics().maxCoordinateDeltaAngstrom, 0);
+  adapter.beginApproach();
+  adapter.destroy();
+  assert.equal(canvas.style.pointerEvents, '');
+  assert.equal(adapter.getDiagnostics().approachActive, false);
 });

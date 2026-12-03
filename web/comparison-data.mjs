@@ -4,7 +4,7 @@
  */
 import { formatDistance } from './reference.mjs';
 
-export const COMPARISON_VERSION = '0.4d';
+export const COMPARISON_VERSION = '0.4e';
 export const DATASET_IDS = Object.freeze(['experiment', 'run1', 'run2']);
 export const DEFAULT_COMPARISON_STATE = Object.freeze({
   datasetId: 'experiment', focus: 'pocket', overlay: true,
@@ -205,7 +205,7 @@ export function comparisonCaption(data, rawState) {
 export function comparisonMarkdown(data, state, note = '') {
   require(typeof note === 'string' && note.length <= 10000, 'Die Notiz ist zu lang.');
   const lines = [
-    '# COX-LAB V0.4d – Mein KI-Vergleich', '', '## Meine Beobachtung und Begründung', '',
+    '# COX-LAB V' + COMPARISON_VERSION + ' – Mein KI-Vergleich', '', '## Meine Beobachtung und Begründung', '',
     note.trim() || '(Noch keine eigene Notiz.)', '', '## Drei Quellen, getrennte Aussagen', '',
     '| Quelle | Händigkeit | S-Ibuprofen-Posevergleich |', '| --- | --- | --- |',
     '| Experiment 4PH9 | S | Vergleichsgrundlage |',

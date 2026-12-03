@@ -24,6 +24,25 @@
 .comparison-view-options button[aria-pressed="true"] { color: #e4faff; background: #294858; border-color: #649caa; }
 .comparison-view-options button:focus-visible { outline-color: #8ee0ed; }
 .frame-note { position: absolute; top: 12px; left: 18px; color: #9fb6c9; font-size: .75rem; z-index: 1; pointer-events: none; background: #101b2abf; padding: 3px 7px; border-radius: 4px; }
+.approach-panel { margin: 4px 20px 14px; padding: 17px 18px; border: 1px solid #375563; border-radius: 10px; background: #172a37; color: #d7e8ee; }
+.approach-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.approach-heading h2 { color: #edf7fb; font-size: 1.05rem; line-height: 1.4; margin: 0; }
+.approach-tag { color: #a7dcd9; font-size: .875rem; border: 1px solid #41696e; border-radius: 5px; padding: 2px 6px; }
+.approach-caption { font-size: .9375rem; font-weight: 650; color: #d6efeb; line-height: 1.5; margin: 0 0 8px; }
+.approach-explanation { font-size: .875rem; line-height: 1.6; color: #b7cdd7; margin: 0 0 13px; }
+.approach-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.approach-controls .button { min-height: 42px; font-size: .875rem; white-space: normal; }
+.approach-primary { background: #a8e1da; border: 1px solid #b1ebe4; color: #143b42; }
+.approach-secondary { background: #223b4a; border: 1px solid #50717e; color: #e4f0f5; }
+.approach-controls .button:hover:not(:disabled) { filter: brightness(1.08); }
+.approach-controls .button:focus-visible { outline-color: #b8ece5; }
+.approach-progress-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.approach-progress-row progress { display: block; flex: 1; width: 100%; min-width: 40px; height: 7px; accent-color: #92d8d0; }
+.approach-progress-row span { flex-shrink: 0; font-size: .875rem; color: #d8e9ef; }
+.approach-hint { font-size: .875rem; line-height: 1.5; color: #b7cdd7; margin: 9px 0 0; }
+.approach-frame-caption { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; border: 1px solid #548486; border-radius: 6px; padding: 8px 11px; background: #102731ed; color: #d9f5ef; pointer-events: none; font-size: .875rem; line-height: 1.45; }
+#comparison-viewer[data-approach-active="true"] { pointer-events: none; touch-action: none; }
+.comparison-laboratory:has([data-approach-active="true"]) .comparison-contact > strong { visibility: hidden; }
 .comparison-protein { color: #8cabb7; }
 .reference-overlay { color: #f2bf5b; }
 .comparison-panel { gap: 13px; }
@@ -101,6 +120,13 @@
   .comparison-view-options { padding: 13px 13px 0; gap: 5px; }
   .comparison-view-options button { padding: 7px 8px; font-size: .74rem; }
   .frame-note { left: 10px; font-size: .68rem; }
+  .approach-panel { margin: 3px 12px 12px; padding: 14px 12px; }
+  .approach-heading { align-items: flex-start; }
+  .approach-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .approach-controls #approach-start { grid-column: 1 / -1; }
+  .approach-progress-row { flex-wrap: wrap; }
+  .approach-progress-row progress { flex-basis: 100%; }
+  .approach-frame-caption { left: 8px; right: 8px; bottom: 8px; }
   .comparison-panel { display: flex; }
   .comparison-explanation, .comparison-record { padding: 20px 17px; }
   .explanation-grid, .comparison-record { grid-template-columns: 1fr; }
@@ -110,7 +136,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .source-switch button:hover:not(:disabled) { transform: none; } }
 @media print {
-  .camera-tools, .comparison-view-options, .comparison-downloads, .comparison-back, .comparison-display, .interaction-hint { display: none; }
+  .camera-tools, .comparison-view-options, .comparison-downloads, .comparison-back, .comparison-display, .interaction-hint, .approach-controls, .approach-progress-row { display: none; }
   .comparison-laboratory { display: block; }
   .comparison-laboratory .viewer-card { position: static; break-inside: avoid; }
   .comparison-panel { display: block; margin-top: 20px; }
