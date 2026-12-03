@@ -1,0 +1,24 @@
+ARGV ["/content/cox-matrix-v05a/environment/bin/boltz", "predict", "input.yaml", "--out_dir", "run", "--model", "boltz2", "--accelerator", "gpu", "--devices", "1", "--seed", "20261202", "--recycling_steps", "3", "--sampling_steps", "200", "--diffusion_samples", "1", "--output_format", "mmcif", "--num_workers", "0", "--preprocessing-threads", "1", "--write_full_pae", "--write_full_pde", "--use_potentials", "--cache", "/content/cox-matrix-v05a/cache", "--checkpoint", "/content/cox-matrix-v05a/cache/boltz2_conf.ckpt"]
+Seed set to 20261202
+Checking input data.
+Processing 1 inputs with 1 threads.
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:01<00:00,  1.33s/it]
+100%|██████████| 1/1 [00:01<00:00,  1.33s/it]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/content/cox-matrix-v05a/environment/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/content/cox-matrix-v05a/environment/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/content/cox-matrix-v05a/environment/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+Predicting: |          | 0/? [00:00<?, ?it/s]
+Predicting:   0%|          | 0/1 [00:00<?, ?it/s]
+Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]
+Predicting DataLoader 0: 100%|██████████| 1/1 [07:51<00:00,  0.00it/s]Number of failed examples: 0
+
+Predicting DataLoader 0: 100%|██████████| 1/1 [07:51<00:00,  0.00it/s]

@@ -1,0 +1,148 @@
+{
+  "run_id": "20261203T154242Z-18c5c05e",
+  "original_return_archive_sha256": "a8191b3525eac60594d6cfbfa99b5e3d62a334701b9d7eac902735ef293a5d15",
+  "original_files": [
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/input_model_0.cif",
+      "original_return_path": "run/boltz_results_input/predictions/input/input_model_0.cif",
+      "bytes": 399182,
+      "sha256": "5b5b794fe47fbd65406a1e38c23b3819cbb01129ba8df81d5ac1d3949e87ec7a"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/confidence_input_model_0.json",
+      "original_return_path": "run/boltz_results_input/predictions/input/confidence_input_model_0.json",
+      "bytes": 897,
+      "sha256": "6848161817afc65d0815f3e983efb3e77629a3f092b77d94325c12faf816c9ca"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/plddt_input_model_0.npz",
+      "original_return_path": "run/boltz_results_input/predictions/input/plddt_input_model_0.npz",
+      "bytes": 2248,
+      "sha256": "d4464bfa5531b5e9883b556525c06b6918ad257e49ac81484d8e9f1ba0a4af1f"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/processed-structure.npz",
+      "original_return_path": "run/boltz_results_input/processed/structures/input.npz",
+      "bytes": 11473,
+      "sha256": "5265077bbddca4443f649f5c301ef394be05f090437c1625e3ab69c283dbae23"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/parsed-LIG1.sdf",
+      "original_return_path": "chemistry/parsed-LIG1.sdf",
+      "bytes": 2261,
+      "sha256": "9d1f86f23d5a05f5cf6d19820145b8e2d004dff75458dbd42f19f716905cd061"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/run-manifest.json",
+      "original_return_path": "run-manifest.json",
+      "bytes": 11934,
+      "sha256": "588e398dba85584470fc8414fa91324d85268eba92917cc35d126c3eecb7537d"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/runtime.json",
+      "original_return_path": "runtime.json",
+      "bytes": 4081,
+      "sha256": "2cc319e058c0cfd7305ee5056b2b31da28ef05e4efba77c99dbe0cfb5fc6724c"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/input.yaml",
+      "original_return_path": "input.yaml",
+      "bytes": 910,
+      "sha256": "6711d744ecace238840f3b0e50c0eadc5984f26937e36c7e5310231ca64f7aab"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/parser-check.json",
+      "original_return_path": "parser-check.json",
+      "bytes": 9502,
+      "sha256": "713ded08978ef921a8e3dade369f8d1f6667d6d276f8e972aa8116e1c250e205"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/boltz.log",
+      "original_return_path": "logs/boltz.log",
+      "bytes": 2404,
+      "sha256": "ea6dff81ea3ba4383b387e8bfa7a86c8d55ac299ab77ae029a80ff6df9b6c41e"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/original-validation.json",
+      "original_return_path": "validation.json",
+      "bytes": 2706,
+      "sha256": "83eecbd7bf7363793b242db47686017e27a9c7235040dc78edf268df463f7604"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/original-pose-check.json",
+      "original_return_path": "pose-check.json",
+      "bytes": 11350,
+      "sha256": "8d377772b5dda98eba3fd923451d317da1bf542d0a3717bb7c05091eacbb0b9d"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/input-package-manifest.json",
+      "original_return_path": "input-package/manifest.json",
+      "bytes": 4501,
+      "sha256": "cd6c80bd2b3cb92cdf2fc026807c5f00f6ebbe1dd0d4a6a061b42f005d215c1d"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/protein.fasta",
+      "original_return_path": "input-package/protein.fasta",
+      "bytes": 575,
+      "sha256": "98529feee28e3ce677041baeaa15ee198f5aa7e31ebe226a3f884f174f3e2201"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/ligand.json",
+      "original_return_path": "input-package/ligand.json",
+      "bytes": 851,
+      "sha256": "9146bb9d137bb733a448324375b3be49b0b856e5260bcbc88da78205091909a8"
+    }
+  ],
+  "reference": {
+    "source_url": "https://files.rcsb.org/download/3KK6.cif",
+    "metadata_url": "https://www.rcsb.org/structure/3KK6",
+    "retrieved": "2026-12-03",
+    "uncompressed_bytes": 2790734,
+    "uncompressed_sha256": "fb60c52555b5dbca2ab5dc3b1bd07111e6d0045c1b307001769b400eccc47337",
+    "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/3KK6.cif.gz",
+    "gzip_sha256": "c87062c9f1b10c1cd120bd317d88f643e80bad0806071932b528ca7d5e7d923d",
+    "compression": "gzip; mtime=0; exact retrieved bytes after decompression"
+  },
+  "additional_sources": [
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/P05979.fasta",
+      "source_url": "https://rest.uniprot.org/uniprotkb/P05979.fasta",
+      "retrieved": "2026-12-03",
+      "bytes": 702,
+      "sha256": "915ce52baedb6b27eb6333d3d907372f940f841b9cee2754983d20fc79b246c2"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/3KK6-validation.xml.gz",
+      "source_url": "https://files.rcsb.org/pub/pdb/validation_reports/kk/3kk6/3kk6_validation.xml.gz",
+      "retrieved": "2026-12-03",
+      "bytes": 57408,
+      "sha256": "5b405b8efa4b7a0978a8aab48ac634651a333f2c26940f877020e1566e20990b"
+    }
+  ],
+  "review_script": "scripts/review_cox1_celecoxib_20261203.py",
+  "full_return_required_for_reproduction": true,
+  "note": "Large MSA, inventories, PAE/PDE and unused pickles remain in the unchanged uploaded archive. No pickle executed. Original status fields unchanged. Mouse prediction / ovine reference are homologous, not identical. Reference alternate conformers, partial occupancies, current sequence discrepancies and wwPDB geometry flags are documented.",
+  "verification": {
+    "original_archive_extracted_files_byte_equal_after_review": true,
+    "review_script_sha256": "dad74962210cfb3ac93647e26f8698b347ff9b824f620a3bb8ed04f1dadb90ee",
+    "plain_and_gzip_reference_reproductions_byte_identical": true,
+    "gpu_from_original_runtime": "Tesla T4",
+    "independent_pose_rmsd_check": {
+      "method": "RDKit rdMolAlign.CalcRMS using the 26-atom chemical graph mapping and already protein-aligned coordinates; source reference coordinates verified; no ligand fit",
+      "chains_angstrom": {
+        "A": 0.8102406264867875,
+        "B": 0.7551117754004429
+      },
+      "prediction_coordinates_unchanged_by_check": true
+    },
+    "independent_protein_fit_check": {
+      "method": "Bio.PDB.Superimposer on all 548 source-identified homologous CA pairs, independent highest-occupancy alternate selection",
+      "both_reference_chains_confirmed": true,
+      "float32_parser_rmsd_tolerance_angstrom": 1e-05
+    },
+    "targeted_review_tests": {
+      "path": "tests/test_cox1_celecoxib_review.py",
+      "passed": 6
+    }
+  }
+}

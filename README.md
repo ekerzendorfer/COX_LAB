@@ -2,52 +2,58 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
-## V0.4d freigegeben; V0.4e zur Autorenprüfung vorbereitet
+## V0.4e freigegeben; V0.4e.1 mit gezieltem Animationsfeinschliff
 
-**3. Dezember 2026:** Der Autor hat alle fünf Prüfgruppen des KI-Vergleichs
-bestanden und **V0.4d ausdrücklich freigegeben**. Die Änderungen wurden mit
-[PR #11](https://github.com/ekerzendorfer/COX_LAB/pull/11) auf `main` übernommen
-(Merge `7860f4c750e1c3dd3c912c9eca57b4a88a8febdf`). Der Vergleich von
-**Lauf 1 – Lauf 2 – Experiment** ist damit einschließlich der sichtbaren
-3D-Darstellung und der Bedienung abgenommen; eine Erprobung mit einer
-Schulklasse bleibt davon getrennt.
+**3. Dezember 2026:** Der Autor hat alle fünf Prüfgruppen der Animation
+bestanden und **V0.4e ausdrücklich freigegeben**. Die Änderungen wurden mit
+[PR #12](https://github.com/ekerzendorfer/COX_LAB/pull/12) auf `main` übernommen
+(Merge `24e1ac1b48f56b951f88040831b7126b68724d80`). Auch der zugrunde liegende
+KI-Vergleich V0.4d ist abgenommen. Eine Erprobung mit einer Schulklasse
+bleibt davon getrennt.
 
-Die [Vergleichsansicht V0.4e](comparison.html) ergänzt eine optionale,
-etwa sieben Sekunden lange schematische Bewegung zur gespeicherten Endlage.
-Sie startet bewusst, lässt sich pausieren, fortsetzen und wiederholen oder
-direkt beenden. Beim Verlassen des Tabs wird pausiert; es gibt keinen
-automatischen Neustart. Eine starre Darstellungskopie des Liganden bewegt
-sich im geöffneten Taschenausschnitt. Die wissenschaftlichen Quelldaten
-bleiben unverändert; Kontakte und Exporte sind bis zur statischen Endlage
-gesperrt. Lauf 1 bleibt das statische R-Fehlerbeispiel. Die
-[Abnahme V0.4e](docs/V0.4e_ABNAHME.md) und das
-[ausfüllbare Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.4e.html) beschreiben
-die **noch offene Autorenprüfung** der neuen Animation.
+Die [Vergleichsansicht V0.4e.1](comparison.html?v=0.4e.1) greift drei
+konkrete Wünsche aus der Sichtprüfung auf:
 
-### Berechnungsmatrix: nur COX-1/Celecoxib noch offen
+- Die Proteinoption gilt auch während der schematischen Bewegung. Ohne
+  Zurücknehmen bleibt das Protein als durchscheinender Kontext sichtbar;
+  der ausdrücklich geöffnete Taschenausschnitt hält den Wirkstoff erkennbar.
+- Am regulären Ende und bei „Direkt zur Endlage“ bleibt die Blickrichtung
+  erhalten. Wirkstoff, Arg120 und Tyr355 behalten ihre räumliche Lage.
+- In dieser Ansicht erscheint der gewählte Atomabstand mit Messlinie und,
+  wenn aktiviert, Beschriftungen. Beide Aminosäuren bleiben sichtbar.
 
-Drei Kombinationen sind für den gekennzeichneten räumlichen Lernvergleich
-geprüft:
+Die Originalkoordinaten bleiben unverändert. Zwischenlagen erhalten keine
+Messwerte oder Exporte. Lauf 1 bleibt das statische R-Fehlerbeispiel.
+[Kurze Abnahme V0.4e.1](docs/V0.4e_1_ABNAHME.md) und
+[ausfüllbares HTML-Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.4e_1.html)
+bündeln **drei gezielte, noch offene Sichtprüfungen**. Die bereits
+bestandene V0.4e-Prüfung muss nicht vollständig wiederholt werden.
+
+### Berechnungsmatrix: alle vier Kombinationen geprüft
+
+Die Ergebnisse sind für den jeweils gekennzeichneten räumlichen Lernvergleich
+verwertbar. Die COX-1-Referenzen stammen vom Schaf, die KI-Modelle von der Maus.
 
 | Kombination | Befund und Prüfbericht |
 | --- | --- |
 | Maus-COX-2 / S-Ibuprofen | S erhalten; Pose-RMSD 0,715 Å zu 4PH9 nach 549-Cα-Fit. [Zweiter Pilotlauf](docs/pilots/20261203T080559Z-02e182a1/COX_Pilot_Nachpruefung_V0.4c.md). |
 | Maus-COX-2 / Celecoxib | Pose-RMSD 0,523 Å zu 3LN1-A. [Celecoxib-Nachprüfung](docs/matrix-runs/20261203T091200Z-4c7eb3dd/COX2_Celecoxib_Nachpruefung_V0.5a.md). |
 | Maus-COX-1 / S-Ibuprofen | S erhalten; Pose-RMSD 0,624 Å zu **Schaf-1EQG-A** nach 548-Cα-Fit. [COX-1/Ibuprofen-Nachprüfung](docs/matrix-runs/20261203T105057Z-73451450/COX1_Ibuprofen_Nachpruefung_V0.5a.md). |
+| Maus-COX-1 / Celecoxib | Neutraler, achiraler Ligand; Pose-RMSD 0,810 Å zu **Schaf-3KK6-A** nach 548-Cα-Fit. [COX-1/Celecoxib-Nachprüfung](docs/matrix-runs/20261203T154242Z-18c5c05e/COX1_Celecoxib_Nachpruefung_V0.5a.md). |
 
-Der COX-1-Wert beschreibt den Vergleich mit einem homologen Enzym einer
-anderen Tierart. Er ist **nicht als Rangliste der Vorhersagequalität** mit
-dem Maus-COX-2-Wert vergleichbar. Lokale Kontakte und Häm-Koordination
-bleiben dokumentierte Modellgrenzen; Hemmstärke und Selektivität werden
-nicht aus diesen Posewerten abgeleitet. Für die drei geprüften
-Kombinationen ist für dieses Lernziel keine Wiederholung nötig.
+Die Werte beschreiben jeweils den räumlichen Vergleich nach Proteinüberlagerung,
+ohne nachträgliche Anpassung des Liganden. Wegen verschiedener Experimente,
+Konstrukte und teilweise Tierarten bilden sie **keine Rangliste der
+Vorhersagequalität**. Lokale Kontakte und Häm-Koordination bleiben dokumentierte
+Modellgrenzen; Hemmstärke und Selektivität werden daraus nicht abgeleitet.
+Für das vereinbarte Lernziel ist **kein weiterer GPU-Lauf erforderlich**.
 
-Die [Berechnungsübersicht V0.5a](docs/V0.5a_BERECHNUNGEN.md) enthält die
-unverändert festgelegten Notebooks. **Nur COX-1/Celecoxib wartet noch auf
-einen GPU-Lauf.** Die geprüften COX-1- und Celecoxib-Ergebnisse werden in
-einem eigenen nächsten Schritt in die Wirkstoff-/Enzymmatrix eingebunden.
+Die [Berechnungsübersicht V0.5a](docs/V0.5a_BERECHNUNGEN.md) hält sämtliche
+Notebooks und Ergebnisse fest. Als nächster größerer Schritt folgt die
+Wirkstoff-/Enzymmatrix mit den vier geprüften Kombinationen. Die jetzige
+Vergleichsansicht zeigt weiterhin den freigegebenen COX-2/Ibuprofen-Lernweg.
 Das [fortgeschriebene Konzept](docs/V0.5_KONZEPT_VERGLEICH_ANIMATION.md)
-ordnet diese Schritte ein.
+ordnet die nächste Erweiterung ein.
 
 Die folgenden Versionsabschnitte bewahren **historische Arbeitsstände**
 und die damals getroffenen Entscheidungen. Maßgeblich für den aktuellen

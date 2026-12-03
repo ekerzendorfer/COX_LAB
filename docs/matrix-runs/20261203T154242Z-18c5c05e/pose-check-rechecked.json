@@ -1,0 +1,492 @@
+{
+  "schema": "cox-matrix-pose-check",
+  "schema_version": "0.5a",
+  "system": "cox1-celecoxib",
+  "profile": "matrix-guided-v05a",
+  "status": "passed",
+  "basic_pose_checks_passed": true,
+  "scientific_review": "pending",
+  "result_ready": false,
+  "app_import_ready": false,
+  "versions": {
+    "rdkit": "2026.09.3",
+    "numpy": "2.3.5"
+  },
+  "checks": [
+    "Exakte Eingabeidentität der ausgewählten COX-Kombination geprüft.",
+    "26 Ligandenatome, Elemente, neutrale Ladung und 28 Bindungen eindeutig der Celecoxib-Eingabe zugeordnet.",
+    "Elementspezifische grobe Bindungslängenfehler und schwere Überschneidungen geprüft; Aromaten-Planarität dokumentiert."
+  ],
+  "issues": [],
+  "source_sha256": {
+    "input.yaml": "6711d744ecace238840f3b0e50c0eadc5984f26937e36c7e5310231ca64f7aab",
+    "parser-check.json": "713ded08978ef921a8e3dade369f8d1f6667d6d276f8e972aa8116e1c250e205",
+    "run/boltz_results_input/processed/structures/input.npz": "5265077bbddca4443f649f5c301ef394be05f090437c1625e3ab69c283dbae23",
+    "run/boltz_results_input/predictions/input/input_model_0.cif": "5b5b794fe47fbd65406a1e38c23b3819cbb01129ba8df81d5ac1d3949e87ec7a",
+    "chemistry/parsed-LIG1.sdf": "9d1f86f23d5a05f5cf6d19820145b8e2d004dff75458dbd42f19f716905cd061"
+  },
+  "original_coordinates_unchanged": true,
+  "scope": "Originalkoordinaten der festgelegten COX-Kombination: Molekülidentität und begrenzte grobe Geometrieprüfung. Keine Referenzüberlagerung, Häm-Validierung, Bindungsenergie, Hemmung oder fachliche Freigabe.",
+  "input_sha256": "6711d744ecace238840f3b0e50c0eadc5984f26937e36c7e5310231ca64f7aab",
+  "input_manifest_sha256": "cd6c80bd2b3cb92cdf2fc026807c5f00f6ebbe1dd0d4a6a061b42f005d215c1d",
+  "mapping": {
+    "chain": "L",
+    "component": "LIG1",
+    "atom_names_in_graph_order": [
+      "C38",
+      "C33",
+      "C26",
+      "C22",
+      "C31",
+      "C23",
+      "C27",
+      "C35",
+      "C30",
+      "C21",
+      "N20",
+      "N37",
+      "C32",
+      "C24",
+      "C28",
+      "C34",
+      "C29",
+      "C25",
+      "S40",
+      "O15",
+      "O16",
+      "N36",
+      "C39",
+      "F17",
+      "F18",
+      "F19"
+    ],
+    "formal_charge": 0,
+    "heavy_atoms": 26,
+    "bonds": 28
+  },
+  "expected_ligand_cip": [],
+  "observed_ligand_cip": [],
+  "stereochemistry": {
+    "tetrahedral_stereocentres_expected": 0,
+    "interpretation": "Celecoxib ist im festgelegten Molekülgraphen achiral; eine S/R-Prüfung wie bei Ibuprofen ist hier nicht anwendbar."
+  },
+  "screening_thresholds": {
+    "bond_ranges_angstrom_by_element_pair": {
+      "C-C": [
+        1.1,
+        1.9
+      ],
+      "C-N": [
+        1.1,
+        1.85
+      ],
+      "C-F": [
+        1.1,
+        1.7
+      ],
+      "N-N": [
+        1.05,
+        1.75
+      ],
+      "N-S": [
+        1.3,
+        2.05
+      ],
+      "O-S": [
+        1.15,
+        1.9
+      ],
+      "C-S": [
+        1.4,
+        2.15
+      ]
+    },
+    "ligand_nonbonded_min_angstrom": 1.2,
+    "ligand_protein_gross_overlap_below_angstrom": 1.5,
+    "aromatic_ring_planarity": "reported descriptively; not a calibrated pass/fail score"
+  },
+  "geometry": {
+    "ligand_bond_lengths_angstrom": [
+      {
+        "atoms": [
+          "C38",
+          "C33"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.5026657426720025,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C33",
+          "C26"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.3828333975573481,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C33",
+          "C27"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.387493418687094,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C26",
+          "C22"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.409320285172963,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C22",
+          "C31"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.3745388987947922,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C31",
+          "C23"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.3990018881331072,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C31",
+          "C35"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.4524768099009355,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C23",
+          "C27"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.3997516120369358,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C35",
+          "C30"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.3674048151151148,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C35",
+          "N37"
+        ],
+        "element_pair": "C-N",
+        "distance_angstrom": 1.3899876330385108,
+        "screening_range_angstrom": [
+          1.1,
+          1.85
+        ]
+      },
+      {
+        "atoms": [
+          "C30",
+          "C21"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.3560491041994018,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C21",
+          "N20"
+        ],
+        "element_pair": "C-N",
+        "distance_angstrom": 1.3153765274247526,
+        "screening_range_angstrom": [
+          1.1,
+          1.85
+        ]
+      },
+      {
+        "atoms": [
+          "C21",
+          "C39"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.5106044372369627,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "N20",
+          "N37"
+        ],
+        "element_pair": "N-N",
+        "distance_angstrom": 1.3230925464607526,
+        "screening_range_angstrom": [
+          1.05,
+          1.75
+        ]
+      },
+      {
+        "atoms": [
+          "N37",
+          "C32"
+        ],
+        "element_pair": "C-N",
+        "distance_angstrom": 1.4159907819615207,
+        "screening_range_angstrom": [
+          1.1,
+          1.85
+        ]
+      },
+      {
+        "atoms": [
+          "C32",
+          "C24"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.379337462298476,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C32",
+          "C25"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.399109065012446,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C24",
+          "C28"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.4142251373101802,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C28",
+          "C34"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.3872865472929525,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C34",
+          "C29"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.388292649768053,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "C34",
+          "S40"
+        ],
+        "element_pair": "C-S",
+        "distance_angstrom": 1.7574843342402797,
+        "screening_range_angstrom": [
+          1.4,
+          2.15
+        ]
+      },
+      {
+        "atoms": [
+          "C29",
+          "C25"
+        ],
+        "element_pair": "C-C",
+        "distance_angstrom": 1.3924331685937381,
+        "screening_range_angstrom": [
+          1.1,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "S40",
+          "O15"
+        ],
+        "element_pair": "O-S",
+        "distance_angstrom": 1.4357301825203785,
+        "screening_range_angstrom": [
+          1.15,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "S40",
+          "O16"
+        ],
+        "element_pair": "O-S",
+        "distance_angstrom": 1.4452927353653997,
+        "screening_range_angstrom": [
+          1.15,
+          1.9
+        ]
+      },
+      {
+        "atoms": [
+          "S40",
+          "N36"
+        ],
+        "element_pair": "N-S",
+        "distance_angstrom": 1.5997313248167648,
+        "screening_range_angstrom": [
+          1.3,
+          2.05
+        ]
+      },
+      {
+        "atoms": [
+          "C39",
+          "F17"
+        ],
+        "element_pair": "C-F",
+        "distance_angstrom": 1.3445273348281177,
+        "screening_range_angstrom": [
+          1.1,
+          1.7
+        ]
+      },
+      {
+        "atoms": [
+          "C39",
+          "F18"
+        ],
+        "element_pair": "C-F",
+        "distance_angstrom": 1.341074377430275,
+        "screening_range_angstrom": [
+          1.1,
+          1.7
+        ]
+      },
+      {
+        "atoms": [
+          "C39",
+          "F19"
+        ],
+        "element_pair": "C-F",
+        "distance_angstrom": 1.3243722874630073,
+        "screening_range_angstrom": [
+          1.1,
+          1.7
+        ]
+      }
+    ],
+    "flagged_bonds": [],
+    "flagged_ligand_nonbonded_pairs": [],
+    "aromatic_ring_planarity": [
+      {
+        "atoms": [
+          "C35",
+          "C30",
+          "C21",
+          "N20",
+          "N37"
+        ],
+        "rms_distance_to_best_plane_angstrom": 0.004743915555015886,
+        "max_distance_to_best_plane_angstrom": 0.006522985380736262
+      },
+      {
+        "atoms": [
+          "C33",
+          "C26",
+          "C22",
+          "C31",
+          "C23",
+          "C27"
+        ],
+        "rms_distance_to_best_plane_angstrom": 0.007254917849777115,
+        "max_distance_to_best_plane_angstrom": 0.012036072915512942
+      },
+      {
+        "atoms": [
+          "C32",
+          "C24",
+          "C28",
+          "C34",
+          "C29",
+          "C25"
+        ],
+        "rms_distance_to_best_plane_angstrom": 0.0039267042793787255,
+        "max_distance_to_best_plane_angstrom": 0.005629376477944833
+      }
+    ],
+    "ligand_protein_min_heavy_atom_distance_angstrom": 2.475504479111278,
+    "ligand_protein_gross_overlap_count": 0,
+    "ligand_protein_gross_overlap_examples": [],
+    "limits_note": "Breite elementspezifische Warnschwellen für grobe Celecoxib-Fehler. Ringplanarität ist beschreibend. Kein vollständiger Winkel-, Torsions-, Wasserstoff-, Häm-, Energie- oder Clash-Score."
+  },
+  "summary_de": "Der Celecoxib-Graph stimmt mit der Eingabe überein; die begrenzte Geometrieprüfung fand keine groben Fehler. Der Vergleich mit dem Experiment und die fachliche Freigabe stehen noch aus."
+}

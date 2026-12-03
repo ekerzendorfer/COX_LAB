@@ -1,10 +1,10 @@
-import { createComparisonViewer } from './comparison-viewer.mjs?v=0.4e';
-import { createApproachPlayback } from './approach-playback.mjs?v=0.4e';
+import { createComparisonViewer } from './comparison-viewer.mjs?v=0.4e.1';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.4e.1';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS,
   decodeComparison, datasetFor, comparisonContact, comparisonCopy,
   comparisonCaption, comparisonMarkdown,
-} from './comparison-data.mjs?v=0.4e';
+} from './comparison-data.mjs?v=0.4e.1';
 import { formatDistance } from './reference.mjs';
 
 const DATA_URL = new URL('../data/comparison/v0.4d/comparison.json', import.meta.url);
@@ -30,10 +30,12 @@ const playback = createApproachPlayback({
   },
   onChange: () => { updateApproachUI(); setEnabled(); },
   onFinish: () => {
-    viewer.endApproach();
+    // Playback has already rendered the exact endpoint. Keep this camera when
+    // replacing the display copy with the unchanged source model and contacts.
+    viewer.endApproach({ preserveCamera: true });
     if (!state.contactId) state.contactId = 'arg120';
     render({ keepApproachState: true });
-    announce('Gespeicherte Endlage erreicht. Die echten Modellabstände und Exporte sind wieder verfügbar.');
+    announce('Gespeicherte Endlage erreicht. Die Blickrichtung bleibt erhalten; der ausgewählte Atomabstand und Exporte sind wieder verfügbar.');
   },
   onError: (error) => {
     try { viewer?.endApproach(); } catch { /* Context loss is handled below. */ }
@@ -55,7 +57,8 @@ function updateApproachUI() {
   $('approach-frame-caption').hidden = !active;
   $('comparison-frame-note').textContent = active
     ? 'Geöffneter Taschenausschnitt · schematische Einsetzbewegung'
-    : 'Gleiche Blickrichtung beim Umschalten';
+    : phase === 'complete' ? 'Endlage und Messung · Blickrichtung bleibt erhalten'
+      : 'Gleiche Blickrichtung beim Umschalten';
   $('comparison-viewer').dataset.approachActive = String(active);
   $('approach-progress').value = progress;
   $('approach-state').textContent = ({ running: 'Wiedergabe läuft', paused: 'Wiedergabe pausiert', complete: 'Endlage erreicht' })[phase] || 'Statische Endlage';
@@ -70,7 +73,7 @@ function updateApproachUI() {
       : active
         ? 'Der Taschenausschnitt ist für die schematische Darstellung geöffnet. Messungen und Exporte pausieren bis zur Endlage. Ein Quellen- oder Ansichtswechsel beendet die Bewegung.'
         : phase === 'complete'
-          ? 'Jetzt gelten wieder exakt die gespeicherten Atompositionen. Die sichtbare Messlinie gehört zu dieser Endlage.'
+          ? 'Wirkstoff, Arg120 und Tyr355 bleiben in derselben Blickrichtung. Die Messlinie zeigt den gewählten Atomabstand an der gespeicherten Endlage. Du kannst jetzt wieder drehen und zoomen.'
           : 'Die Endlage ist bereits sichtbar. Die Animation startet nur auf deinen Klick.';
   $('comparison-contacts').hidden = active;
   $('comparison-contact-paused').hidden = !active;
@@ -331,7 +334,7 @@ function restoreNote() {
     const raw = localStorage.getItem(NOTE_KEY);
     if (raw !== null) {
       const saved = JSON.parse(raw);
-      if (['0.4d', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
+      if (['0.4d', '0.4e', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
         $('comparison-note').value = saved.note.slice(0, 10000);
       }
     }

@@ -1,33 +1,37 @@
 # Entwicklungsplan COX-LAB
 
-## Aktuell: V0.4d freigegeben, V0.4e zur Autorenprüfung
+## Aktuell: V0.4e freigegeben, V0.4e.1 zur gezielten Sichtprüfung
 
-**3. Dezember 2026:** Alle fünf Prüfgruppen des Vergleichs
-[Lauf 1 – Lauf 2 – Experiment](../comparison.html) wurden vom Autor bestanden.
-V0.4d ist mit [PR #11](https://github.com/ekerzendorfer/COX_LAB/pull/11)
-auf `main` übernommen (Merge `7860f4c750e1c3dd3c912c9eca57b4a88a8febdf`).
+**3. Dezember 2026:** Der Autor hat alle fünf Prüfgruppen der Animation
+bestanden und V0.4e ausdrücklich freigegeben. [PR #12](https://github.com/ekerzendorfer/COX_LAB/pull/12)
+ist auf `main` übernommen (Merge `24e1ac1b48f56b951f88040831b7126b68724d80`).
+Der KI-Vergleich V0.4d war bereits zuvor abgenommen.
 
-**V0.4e ist implementiert; die neue Autorenprüfung steht offen.** Die
-optionale schematische Annäherung dauert etwa sieben Sekunden und bietet
-Start, Pause/Fortsetzen, Wiederholen und die direkte Endlage. Beim
-Tabwechsel wird pausiert, ohne automatische Fortsetzung. Die starre
-Darstellungskopie im geöffneten Taschenausschnitt verändert keine
-Quelldaten. Zwischenlagen erhalten keine Messungen oder Exporte. Die
-[Prüfbeschreibung](V0.4e_ABNAHME.md) und das
-[HTML-Protokoll](COX_LAB_Pruefprotokoll_V0.4e.html) bündeln die fünf neuen
-Prüfgruppen.
+**V0.4e.1 setzt die drei Wünsche aus dieser Prüfung um:** Die Proteinoption
+gilt während der schematischen Bewegung; die Endlage bleibt im selben
+Blickwinkel; der ausgewählte Abstand erscheint dort mit Messlinie und
+aktivierten Beschriftungen. Arg120 und Tyr355 bleiben beide als räumliche
+Orientierung sichtbar. Originalkoordinaten und die Sperre von Messungen
+während der Zwischenlagen bleiben erhalten.
 
-Auch der [COX-1/Ibuprofen-Lauf](matrix-runs/20261203T105057Z-73451450/COX1_Ibuprofen_Nachpruefung_V0.5a.md)
-ist geprüft: S erhalten, 0,624 Å Pose-RMSD zu **Schaf-1EQG-A** nach
-548-Cα-Fit. Der Vergleich des Mausmodells mit dem homologen Schafenzym
-ist keine Rangliste gegenüber dem Maus-COX-2-Piloten. Ein Wiederholungslauf
-ist für das Lernziel nicht nötig. Zusammen mit den bereits geprüften
-COX-2/Ibuprofen- und COX-2/Celecoxib-Ergebnissen sind damit drei der vier
-Kombinationen vorhanden. **Nur COX-1/Celecoxib bleibt als GPU-Lauf offen.**
+[Prüfbeschreibung](V0.4e_1_ABNAHME.md) und
+[HTML-Protokoll](COX_LAB_Pruefprotokoll_V0.4e_1.html) beschränken die noch
+offene Autorenprüfung auf drei kurze Gruppen. Eine Wiederholung aller
+bereits bestandenen Prüfgruppen ist nicht erforderlich.
 
-Nach der V0.4e-Abnahme folgt die Integration der Wirkstoff-/Enzymmatrix
-mit ausdrücklich zugeordneten Spezies, Restnamen und experimentellen
-Referenzen. [Berechnungsübersicht](V0.5a_BERECHNUNGEN.md) und
+Auch der letzte [COX-1/Celecoxib-Lauf](matrix-runs/20261203T154242Z-18c5c05e/COX1_Celecoxib_Nachpruefung_V0.5a.md)
+ist für den gekennzeichneten Lernvergleich geprüft: 26 Liganden-Schweratome,
+Pose-RMSD 0,810 Å zu **Schaf-3KK6-A** nach Fit von 548 homologen Protein-Cα,
+ohne Ligandenfit. Damit liegen alle vier Kombinationen vor. **Keine weitere
+GPU-Berechnung ist für diesen Lernumfang nötig.**
+
+Als nächster größerer Schritt folgt die Wirkstoff-/Enzymmatrix mit
+zugeordneten Spezies, Restnamen und experimentellen Referenzen. Sie soll
+zeigen, dass auch Celecoxib eine beobachtete COX-1-Bindungslage besitzt;
+Bindungslage allein erklärt keine Hemmstärke oder Selektivität. Die
+COX-1-Vergleiche mit homologen Schafenzymen dürfen nicht als Qualitätsrangliste
+gegenüber den Maus-COX-2-Vergleichen gelesen werden.
+[Berechnungsübersicht](V0.5a_BERECHNUNGEN.md) und
 [Gesamtkonzept](V0.5_KONZEPT_VERGLEICH_ANIMATION.md) dokumentieren diesen
 Schritt. Die folgenden Abschnitte halten **historische Planungsstände**
 fest; für den aktuellen Stand gilt diese Fortschreibung.
