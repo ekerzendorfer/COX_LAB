@@ -1,42 +1,83 @@
 # Entwicklungsplan COX-LAB
 
-## Aktuell: V0.4e freigegeben, V0.4e.1 zur gezielten Sichtprüfung
+## Aktuell: V0.4e.1 freigegeben, V0.5b mit offener Autorenprüfung
 
-**3. Dezember 2026:** Der Autor hat alle fünf Prüfgruppen der Animation
-bestanden und V0.4e ausdrücklich freigegeben. [PR #12](https://github.com/ekerzendorfer/COX_LAB/pull/12)
-ist auf `main` übernommen (Merge `24e1ac1b48f56b951f88040831b7126b68724d80`).
-Der KI-Vergleich V0.4d war bereits zuvor abgenommen.
+**3. Dezember 2026:** Der Autor hat alle drei Prüfgruppen des
+Animationsfeinschliffs bestanden und V0.4e.1 ausdrücklich freigegeben.
+[PR #13](https://github.com/ekerzendorfer/COX_LAB/pull/13) ist auf `main`
+übernommen (Merge `ff4f39c746370385fb9d37637371955278b8832f`). Die
+[Abnahme](V0.4e_1_ABNAHME.md) hält die Rückmeldung fest. Der KI-Vergleich
+V0.4d und die grundlegende Animation V0.4e waren bereits zuvor abgenommen.
 
-**V0.4e.1 setzt die drei Wünsche aus dieser Prüfung um:** Die Proteinoption
-gilt während der schematischen Bewegung; die Endlage bleibt im selben
-Blickwinkel; der ausgewählte Abstand erscheint dort mit Messlinie und
-aktivierten Beschriftungen. Arg120 und Tyr355 bleiben beide als räumliche
-Orientierung sichtbar. Originalkoordinaten und die Sperre von Messungen
-während der Zwischenlagen bleiben erhalten.
+**V0.5b, die Enzym-Wirkstoff-Matrix, ist als neuer Entwicklungsstand
+implementiert.** Alle vier dafür benötigten KI-Berechnungen liegen fachlich geprüft vor;
+eine weitere GPU-Berechnung ist für diesen Lernumfang nicht nötig. Die neue
+Oberfläche verbindet diese Modelle mit vier experimentellen Referenzen und
+unabhängigen Daten zur Enzymhemmung. Ihre fünf gezielten Autoren-Prüfgruppen
+sind noch offen.
 
-[Prüfbeschreibung](V0.4e_1_ABNAHME.md) und
-[HTML-Protokoll](COX_LAB_Pruefprotokoll_V0.4e_1.html) beschränken die noch
-offene Autorenprüfung auf drei kurze Gruppen. Eine Wiederholung aller
-bereits bestandenen Prüfgruppen ist nicht erforderlich.
+| Etappe | Aktueller Stand | Nachweis oder nächster Schritt |
+| --- | --- | --- |
+| V0.4d · KI und Experiment | Vom Autor abgenommen | Lauf 1 als R-Fehlerbeispiel, Lauf 2 mit S-Geometrie und experimentelle Referenz bleiben getrennt zugänglich. |
+| V0.4e.1 · Animationsfeinschliff | Drei Gruppen bestanden; auf `main` | Proteinoption wirkt während der Bewegung; Endlage und gewählte Messlinie bleiben im selben Blickwinkel. |
+| V0.5a · Vier Berechnungen | Für den gekennzeichneten Posevergleich geprüft | [Berechnungsübersicht und Fachberichte](V0.5a_BERECHNUNGEN.md) bewahren Originaldaten und Grenzen. |
+| V0.5b · Vergleichsmatrix | Implementiert; Autorenprüfung offen | [Fünf Prüfgruppen](V0.5b_ABNAHME.md) auf einem WebGL-fähigen Gerät durchlaufen. |
 
-Auch der letzte [COX-1/Celecoxib-Lauf](matrix-runs/20261203T154242Z-18c5c05e/COX1_Celecoxib_Nachpruefung_V0.5a.md)
-ist für den gekennzeichneten Lernvergleich geprüft: 26 Liganden-Schweratome,
-Pose-RMSD 0,810 Å zu **Schaf-3KK6-A** nach Fit von 548 homologen Protein-Cα,
-ohne Ligandenfit. Damit liegen alle vier Kombinationen vor. **Keine weitere
-GPU-Berechnung ist für diesen Lernumfang nötig.**
+### Umfang von V0.5b
 
-Als nächster größerer Schritt folgt die Wirkstoff-/Enzymmatrix mit
-zugeordneten Spezies, Restnamen und experimentellen Referenzen. Sie soll
-zeigen, dass auch Celecoxib eine beobachtete COX-1-Bindungslage besitzt;
-Bindungslage allein erklärt keine Hemmstärke oder Selektivität. Die
-COX-1-Vergleiche mit homologen Schafenzymen dürfen nicht als Qualitätsrangliste
-gegenüber den Maus-COX-2-Vergleichen gelesen werden.
-[Berechnungsübersicht](V0.5a_BERECHNUNGEN.md) und
-[Gesamtkonzept](V0.5_KONZEPT_VERGLEICH_ANIMATION.md) dokumentieren diesen
-Schritt. Die folgenden Abschnitte halten **historische Planungsstände**
-fest; für den aktuellen Stand gilt diese Fortschreibung.
+Die [Matrix](../matrix.html?v=0.5b) umfasst COX-1/COX-2 mit jeweils
+S-Ibuprofen und Celecoxib: **vier Kombinationen, acht Strukturmodelle**.
+Alle KI-Eingaben verwenden Maus-Sequenzen; die experimentellen
+COX-1-Referenzen 1EQG/3KK6 stammen vom Schaf und die COX-2-Referenzen
+4PH9/3LN1 von der Maus. Die Datenart und Tierart bleiben in jeder Ansicht
+sichtbar.
 
-## Bisheriger Entwicklungsverlauf
+Ein gemeinsamer räumlicher Bezugsrahmen erlaubt Quellen- und
+Kombinationswechsel bei erhaltener Blickrichtung. Die Geometrie der
+Moleküle bleibt dabei erhalten; Liganden werden nicht getrennt an ihre
+Referenz angepasst. Die historische Vergleichsstelle 523 hebt Isoleucin
+in COX-1 und Valin in COX-2 hervor. Tatsächliche Originalnummern und
+Sequenzidentitäten werden weiterhin pro Datensatz zugeordnet.
+
+Die Lernbegleitung beschränkt den Pflichtweg auf drei Aufgaben:
+
+1. Bindungslagen bei festgehaltener Blickrichtung beobachten.
+2. Die Seitenketten an der zugeordneten Vergleichsstelle untersuchen.
+3. Unabhängige Hemmungsdaten zur Beurteilung einer Aussage über Wirkung heranziehen.
+
+Die Datenkarte verwendet Warner et al. (1999), Tabelle 1, Spalten COX-1
+und WHMA-COX-2. Sie erklärt IC50, die menschlichen Probenkontexte und die
+Grenzen der Übertragung auf die Mausmodelle. Die experimentelle
+COX-1/Celecoxib-Struktur wird ausdrücklich als mögliche Bindungslage
+behandelt. Selektivität wird weder als starres „passt nicht“ noch als
+Rangfolge aus RMSD oder Atomabständen erklärt.
+
+Die optionale schematische Bewegung wird auf die vier Kombinationen
+übertragen. Eigene Notizen sowie Bild-, Legenden- und Protokollexporte
+bleiben quellenbezogen. Weg und Geschwindigkeit sind gestaltet;
+Zwischenlagen erhalten keine wissenschaftlichen Messwerte oder Exporte.
+
+### Gezielte Abnahme und anschließende Entscheidung
+
+[Abnahmebeschreibung](V0.5b_ABNAHME.md) und
+[ausfüllbares HTML-Prüfprotokoll](COX_LAB_Pruefprotokoll_V0.5b.html)
+prüfen Kombinationen und Quellen, Chemie und Markierung, Kontakte und
+Exporte, Animation sowie Lernweg und Hemmungsdaten. Frühere bestandene
+Forschungs- und Animationsprüfungen müssen nicht vollständig wiederholt
+werden. Die [Lernbegleitung](unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.html)
+ist eigenständig les- und druckbar; ihre [Markdown-Fassung](unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.md)
+erlaubt die weitere redaktionelle Bearbeitung.
+
+Die sichtbare WebGL-Prüfung bleibt beim Autor. Eine Autorenfreigabe und
+eine spätere Erprobung mit einer SEK2-Lerngruppe sind verschiedene Schritte.
+Die Rückmeldung zu diesen fünf Gruppen bestimmt die nächste gezielte
+Überarbeitung. Das [Gesamtkonzept](V0.5_KONZEPT_VERGLEICH_ANIMATION.md)
+dokumentiert die fachlichen Entscheidungen.
+
+Die folgenden Abschnitte halten **historische Planungsstände** fest;
+für den aktuellen Stand gilt ausschließlich die Fortschreibung oben.
+
+## Historischer Entwicklungsverlauf
 
 **Arbeitsstand vom 03.12.2026 nach dem zweiten GPU-Lauf:** Der geführte
 Ibuprofen-Lauf ist technisch vollständig und für den gekennzeichneten
@@ -73,7 +114,7 @@ daraus eine verständliche SEK2-Lerneinheit zur kritischen Modellprüfung
 entwickeln. Ein [kompakter Begleittext](unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md)
 liegt mit ausdrücklich offenen Ergebnissen des zweiten Laufs vor.
 
-**Aktueller Pilotbefund V0.4b.2:** Der erste reale GPU-Lauf ist vorhanden und
+**Damals aktueller Pilotbefund V0.4b.2:** Der erste reale GPU-Lauf ist vorhanden und
 nach Korrektur des NPZ-Ladefehlers technisch vollständig. Seine Ibuprofenpose
 besitzt jedoch R- statt vorgegebener S-Konfiguration und bleibt fachlich sowie
 für den App-Import gesperrt. Die gute Proteinüberlagerung hebt die falsche
@@ -85,7 +126,7 @@ als reguläres S-Ibuprofen-Modell gesperrt. Siehe
 
 COX-LAB soll Lernenden der Sekundarstufe II einen nachvollziehbaren Zugang zu Bindungstaschen, molekularen Wechselwirkungen und den Grenzen von Strukturmodellen geben. Die Entwicklung beginnt mit einer gekennzeichneten experimentellen Referenz. KI-Vorhersagen werden später mit eigener Herkunft und eigenen Qualitätsangaben ergänzt.
 
-## Vereinbarte Etappen
+## Ursprünglich vereinbarte Etappen
 
 | Etappe | Ergebnis | Abnahmekriterium |
 |---|---|---|

@@ -1,10 +1,10 @@
-import { createComparisonViewer } from './comparison-viewer.mjs?v=0.4e.1';
-import { createApproachPlayback } from './approach-playback.mjs?v=0.4e.1';
+import { createComparisonViewer } from './comparison-viewer.mjs?v=0.5b';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.5b';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS,
   decodeComparison, datasetFor, comparisonContact, comparisonCopy,
   comparisonCaption, comparisonMarkdown,
-} from './comparison-data.mjs?v=0.4e.1';
+} from './comparison-data.mjs?v=0.5b';
 import { formatDistance } from './reference.mjs';
 
 const DATA_URL = new URL('../data/comparison/v0.4d/comparison.json', import.meta.url);
@@ -334,7 +334,7 @@ function restoreNote() {
     const raw = localStorage.getItem(NOTE_KEY);
     if (raw !== null) {
       const saved = JSON.parse(raw);
-      if (['0.4d', '0.4e', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
+      if (['0.4d', '0.4e', '0.4e.1', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
         $('comparison-note').value = saved.note.slice(0, 10000);
       }
     }

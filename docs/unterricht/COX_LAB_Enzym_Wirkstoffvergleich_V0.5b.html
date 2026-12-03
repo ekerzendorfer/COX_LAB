@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <title>COX-LAB V0.5b · Vier Kombinationen, drei Forschungsfragen</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#182b3c;background:#f1f5f8;line-height:1.6;font-synthesis:none;--ink:#182b3c;--muted:#536678;--accent:#126d80;--line:#dce5ec}
+    *{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.18em}header{background:#101b2a;color:#edf6fb;padding:34px max(24px,calc((100vw - 960px)/2)) 32px}header p{max-width:76ch;color:#c3d6e2;margin:13px 0 0}.eyebrow{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#7bd1df;margin:0 0 9px}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin:0}h2{font-size:1.22rem;line-height:1.35;margin:0 0 13px}h3{font-size:1rem;margin:18px 0 9px}p{margin:0 0 14px}main{max-width:1008px;margin:auto;padding:26px 24px 48px}.card,.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}.intro{border-top:4px solid #58bdce}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:17px 0 0}.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid #aebfcb;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-weight:650;font-size:.9rem;text-decoration:none;cursor:pointer}.primary{background:var(--accent);border-color:var(--accent);color:#fff}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #167f99;outline-offset:3px}.muted,.hint{color:var(--muted);font-size:.92rem}.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}.legend article{padding:16px;background:#eef5f8;border-radius:9px}.legend h3{margin:0 0 7px}.legend p{font-size:.92rem;margin:0}.task-heading{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px}.number{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;height:32px;border-radius:9px;background:#e6f3f6;color:var(--accent);font-weight:750}.task-heading h2{padding-top:2px;margin:0}.assignment{padding:15px 17px;border-left:3px solid #5babbc;background:#f0f7f9;margin:17px 0}.assignment p:last-child{margin:0}.idea{font-size:.94rem;color:#3d5667}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#edf5f7;font-size:.9rem}td.numeric,th.numeric{text-align:right}details{border:1px solid var(--line);border-radius:9px;padding:15px 17px;margin:17px 0;background:#fff}summary{cursor:pointer;font-weight:700;color:#195668}details[open] summary{margin-bottom:13px}.details-list{padding-left:22px;margin-bottom:0}.details-list li{margin-bottom:11px}.details-list li:last-child{margin-bottom:0}.sources{font-size:.86rem;color:#465d6e}.sources li{margin-bottom:9px}.sources a{overflow-wrap:anywhere}.footer{font-size:.88rem;color:var(--muted);margin:24px 0 0}.print-note{display:none}.no-break{break-inside:avoid}sup{font-size:.72em}.task p:last-child,.card p:last-child{margin-bottom:0}
+    @media(max-width:650px){main{padding:18px 14px 32px}header{padding:26px 20px}.card,.task{padding:18px}.legend{grid-template-columns:1fr}.actions .button,.actions button{flex:1 1 190px}th,td{padding:9px 7px;font-size:.9rem}}
+    @media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10pt;line-height:1.45}header{background:#fff;color:#182b3c;padding:0 0 5mm;border-bottom:1pt solid #aebfcb}header p,.eyebrow{color:#536678}header h1{font-size:21pt}main{max-width:none;padding:5mm 0 0}.card,.task{padding:4mm;border:1pt solid #c7d4dc;border-radius:0;margin-bottom:4mm;break-inside:avoid}h2{font-size:13pt}h3{font-size:11pt}.actions,.no-print{display:none!important}.legend{grid-template-columns:repeat(3,1fr);gap:3mm}.legend article{padding:3mm;background:#f5f7f8;border:1pt solid #dce5ec}.legend p,.hint,.idea,.muted{font-size:9pt}.assignment{padding:3mm;border-left:2pt solid #8da7b3;background:#fff}.task-heading{gap:3mm;margin-bottom:3mm}.number{height:7mm;flex-basis:7mm;background:#fff;border:1pt solid #b7cbd4}.sources{font-size:8pt}.sources li{margin-bottom:2mm}table{margin:3mm 0}th,td{padding:2mm 3mm;font-size:9pt}details{padding:3mm;border-radius:0;break-inside:avoid}summary{color:#182b3c}.footer{font-size:8pt}a{color:#182b3c}.print-note{display:block;color:#536678;font-size:8pt;margin-top:3mm}}
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">COX-LAB · SEK2 · Lernbegleitung V0.5b</p>
+    <h1>Vier Kombinationen,<br>drei Forschungsfragen</h1>
+    <p>Wie unterscheiden sich COX-1 und COX-2 beim Kontakt mit Ibuprofen und Celecoxib? Untersuche Bindungslagen und ergänze deine Beobachtungen durch unabhängige Hemmungsdaten.</p>
+  </header>
+  <main>
+    <section class="card intro" aria-labelledby="start">
+      <h2 id="start">Die Frage hinter der Matrix</h2>
+      <p>Wie kann ein Wirkstoff an beide COX-Enzyme binden und trotzdem eines bevorzugt hemmen? Die räumliche Passung liefert einen Teil der Erklärung. Um Hemmung zu beurteilen, brauchen wir zusätzlich einen Versuch, der die Enzymaktivität erfasst.</p>
+      <p>Celecoxib wurde auch in einem experimentellen COX-1-Komplex beobachtet. „Es passt nur in COX-2“ wäre deshalb eine zu einfache Erklärung. <a href="#quelle2" aria-label="Quelle 2">[2]</a></p>
+      <p class="hint">Vorwissen: Proteinaufbau und die vorgestellten Wirkstoffe. Plane etwa 15–20 Minuten ein. Halte deine Beobachtungen mit eigenen Worten fest. COX-1 und COX-2 sind verwandte Enzymtypen; A/B bezeichnet dagegen Untereinheiten eines Komplexes.</p>
+      <div class="actions no-print">
+        <a class="button primary" href="https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5b" target="_blank" rel="noopener">Vergleichsmatrix öffnen</a>
+        <a class="button" href="COX_LAB_Forschungsskriptum_SEK2_V1.1.html" target="_blank" rel="noopener">Forschungsskriptum</a>
+        <button id="print" type="button">Drucken / als PDF sichern</button>
+      </div>
+      <p class="print-note">App: https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5b</p>
+    </section>
+
+    <section class="card" aria-labelledby="befunde">
+      <h2 id="befunde">Drei Arten von Befunden</h2>
+      <div class="legend">
+        <article><h3>Experiment</h3><p>Ein Strukturmodell aus Messdaten: Wo liegen die Atome in dieser untersuchten Probe?</p></article>
+        <article><h3>KI</h3><p>Eine berechnete Vorhersage des Komplexes: Welche Lage schlägt das Modell vor?</p></article>
+        <article><h3>Hemmungsdaten</h3><p>Eine unabhängige Messung: Wie verändert eine Wirkstoffkonzentration die Produktbildung?</p></article>
+      </div>
+      <p class="hint">Quelle und Tierart stehen an der Ansicht. Alle KI-Eingaben verwenden Maus-Sequenzen. Die experimentellen COX-1-Referenzen stammen vom Schaf, die COX-2-Referenzen von der Maus. Die Hemmungsdaten wurden dagegen an menschlichem Material erhoben. <a href="#quellen">[1, 3–7]</a></p>
+    </section>
+
+    <section class="task" aria-labelledby="task1">
+      <div class="task-heading"><span class="number" aria-hidden="true">1</span><h2 id="task1">Beobachten: gleiche Frage, andere Kombination</h2></div>
+      <p>Wähle zunächst <strong>Ibuprofen</strong> und <strong>Experiment</strong>. Wechsle zwischen COX-1 und COX-2 und orientiere dich an der Bindungstasche. Wähle anschließend eine Kombination und wechsle zwischen Experiment und KI. Die gemeinsame Blickrichtung hilft beim Vergleichen.</p>
+      <div class="assignment"><p><strong>Dein Auftrag:</strong> Beschreibe eine Gemeinsamkeit und einen räumlichen Unterschied, den du tatsächlich erkennen kannst. Notiere jeweils Wirkstoff, Enzymtyp und Quelle. Trenne dabei deine Beobachtung von einer möglichen Erklärung.</p></div>
+      <p class="idea">Optional kannst du die Bewegung zur Bindungslage starten. Die Endlage stammt aus dem ausgewählten Datensatz. <strong>Weg und Geschwindigkeit sind gestaltet</strong>; die Animation zeigt keinen berechneten biologischen Bindungsweg. Beurteile Atomabstände erst an der gespeicherten Endlage.</p>
+    </section>
+
+    <section class="task" aria-labelledby="task2">
+      <div class="task-heading"><span class="number" aria-hidden="true">2</span><h2 id="task2">Erklären: eine Seitenkette genauer ansehen</h2></div>
+      <p>Wähle <strong>Celecoxib</strong> und aktiviere <strong>„Vergleichsstelle 523 hervorheben“</strong>. Vergleiche COX-1 und COX-2. Die Markierung hebt Isoleucin beziehungsweise Valin an den einander zugeordneten Positionen hervor. Die App nennt zusätzlich die tatsächliche Restnummer des jeweiligen Datensatzes.</p>
+      <div class="assignment"><p><strong>Dein Auftrag:</strong> Vergleiche die Form und Ausdehnung der beiden Seitenketten sowie ihre Lage zum Wirkstoff. Formuliere eine begründete Vermutung, wie dieser Unterschied mögliche Kontakte beeinflussen könnte. Prüfe deine Vermutung anschließend an der experimentellen COX-1/Celecoxib-Ansicht.</p></div>
+      <p class="idea"><strong>Denkhilfe:</strong> Seitenketten können verschiedene räumliche Stellungen einnehmen. Die COX-1/Celecoxib-Struktur zeigt eine veränderte Stellung von Ile523, die Platz für den Wirkstoff schafft. Ein einzelnes Standbild beschreibt deshalb keine starre Zugangssperre. <a href="#quelle2">[2]</a></p>
+    </section>
+
+    <section class="task" aria-labelledby="task3">
+      <div class="task-heading"><span class="number" aria-hidden="true">3</span><h2 id="task3">Beurteilen: Bindung und Hemmung zusammenbringen</h2></div>
+      <p>Öffne unter <strong>„Was zeigt erst ein Hemmungsversuch?“</strong> die experimentellen Hemmungsdaten. Die Zahlen stammen aus einer eigenen Versuchsreihe; sie wurden nicht aus unseren KI-Modellen berechnet. <a href="#quelle1">[1]</a></p>
+      <p><strong>IC50</strong> ist die Wirkstoffkonzentration, bei der die Bildung des gemessenen Produkts gegenüber der Kontrolle ohne Wirkstoff auf die Hälfte sinkt. Ein kleinerer Wert bedeutet: <strong>In diesem Assay genügte eine geringere Konzentration für diesen Effekt.</strong> Das ist keine Medikamentendosis und keine allgemeine Rangliste klinischer Wirksamkeit.</p>
+      <details class="data-card"><summary>Messwerte aus der Studie nachschlagen</summary>
+        <div class="table-wrap"><table><caption class="hint">Warner et al. (1999), Tabelle 1 · IC50 in µM</caption><thead><tr><th scope="col">Wirkstoff der Studie</th><th class="numeric" scope="col">COX-1</th><th class="numeric" scope="col">WHMA-COX-2</th></tr></thead><tbody><tr><th scope="row">Ibuprofen</th><td class="numeric">7,6</td><td class="numeric">20</td></tr><tr><th scope="row">Celecoxib</th><td class="numeric">1,2</td><td class="numeric">0,34</td></tr></tbody></table></div>
+        <p class="hint">µM = Mikromol pro Liter. COX-1 wurde in menschlichem Vollblut untersucht; WHMA-COX-2 mit vorinduzierten humanen A549-Zellen und zugesetztem menschlichem Blut. Gemessen wurden unterschiedliche Produkte als Anzeichen der jeweiligen Enzymaktivität. Ausgewählt sind ausschließlich die Spalten COX-1 und WHMA-COX-2. <a href="#quelle1">[1]</a></p>
+      </details>
+      <div class="assignment"><p><strong>Dein Auftrag:</strong> Vergleiche für jeden Wirkstoff die beiden Werte. Was legt die Versuchsreihe über die bevorzugte Hemmung nahe? Beurteile anschließend die Aussage: „Die KI zeigt eine passende Bindungslage; damit ist bewiesen, wie gut das Medikament wirkt.“ Begründe deine Einschätzung mit mindestens zwei verschiedenen Arten von Befunden.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="auswertung"><h2 id="auswertung">Für deine Auswertung</h2><p>Halte drei kurze Aussagen fest: <strong>Was beobachte ich? Wie erkläre ich es? Was bleibt damit noch ungeklärt?</strong> Du musst keine Bindungsenergie oder Wirkung im menschlichen Körper aus einem Atomabstand berechnen. Deine eigenen Notizen bleiben deine Auswertung.</p></section>
+
+    <details id="grenzen"><summary>Vertiefung: Chemie, Referenzen und Grenzen des Vergleichs</summary>
+      <ul class="details-list">
+        <li><strong>Chemische Eingaben:</strong> Unsere KI-Modelle verwenden S-Ibuprofen als Carboxylat mit Gesamtladung −1 und Celecoxib neutral. Diese festgelegten Protonierungsannahmen dienen dem Modell bei einem biologischen Milieu nahe neutralem pH; der Lauf berechnet kein pH-Gleichgewicht. Am Carboxylat ist die negative Ladung über beide Sauerstoffatome verteilt. Ein kurzer Abstand allein legt weder die Art noch die Stärke einer Wechselwirkung fest.</li>
+        <li><strong>Tierarten und Nummern:</strong> Die historische Vergleichsposition 523 ist eine Zuordnung zwischen Strukturen, keine überall identische Sequenznummer. Auch andere Stellen unterscheiden sich: Der Schaf-Rest His513 entspricht im verwendeten Maus-COX-1 Gln515. Eine Beschriftung darf daher nicht einfach übertragen werden. <a href="#quelle7">[7]</a></li>
+        <li><strong>Abweichung ist keine Wirkungsstärke:</strong> Eine kleinere Pose-RMSD beschreibt eine geringere Lageabweichung zu einer bestimmten Referenz nach dem Proteinvergleich. Unterschiedliche Tierarten, Referenzen und Konstrukte erlauben daraus keine Rangliste der Wirkstoffstärke oder der Qualität aller vier Vorhersagen. <a href="#quelle7">[7]</a></li>
+        <li><strong>Strukturmodelle haben Grenzen:</strong> Ungewöhnlich kurze Kontakte und unsichere Atomlagen müssen kritisch betrachtet werden. Auch experimentelle Referenzen sind Modelle aus Messdaten. Die vollständigen Prüfberichte dokumentieren solche Stellen, einschließlich des Häms. <a href="#quelle7">[7]</a></li>
+        <li><strong>Hemmung braucht einen benannten Versuch:</strong> COX-1 und WHMA-COX-2 wurden in verschiedenen biologischen Präparationen untersucht. Die Studie enthält außerdem einen anderen COX-2-Vollblutassay; dessen Zahlen werden hier nicht mit WHMA vermischt. Eine enantiomerenreine S-Ibuprofen-Probe ist im Methodentext nicht belegt. Die Human-Daten sind daher keine quantitative Prüfung unserer Maus-S-Ibuprofen-Modelle. <a href="#quelle1">[1]</a></li>
+        <li><strong>Ein Komplex ist kein ganzer Organismus:</strong> Die KI-Eingaben betrachten jeweils eine Proteinuntereinheit mit Wirkstoff und Häm. Das bildet die Kopplung des natürlichen Dimers und die Verteilung eines Medikaments im Körper nicht vollständig ab. <a href="#quelle7">[7]</a></li>
+      </ul>
+    </details>
+
+    <section class="card sources" aria-labelledby="quellen"><h2 id="quellen">Quellen und Datengrundlage</h2><ol>
+      <li id="quelle1"><strong>Warner TD et al. (1999).</strong> PNAS 96(13), 7563–7568. Tabelle 1 und Methoden; DOI: 10.1073/pnas.96.13.7563. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC22126/">https://pmc.ncbi.nlm.nih.gov/articles/PMC22126/</a></li>
+      <li id="quelle2"><strong>Rimon G et al. (2010).</strong> <em>Coxibs interfere with the action of aspirin by binding tightly to one monomer of cyclooxygenase-1.</em> PNAS 107(1), 28–33. DOI: 10.1073/pnas.0909765106. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2806742/">https://pmc.ncbi.nlm.nih.gov/articles/PMC2806742/</a></li>
+      <li id="quelle3"><strong>RCSB PDB 1EQG:</strong> COX-1/Ibuprofen, Schaf. <a href="https://www.rcsb.org/structure/1EQG">https://www.rcsb.org/structure/1EQG</a></li>
+      <li id="quelle4"><strong>RCSB PDB 3KK6:</strong> COX-1/Celecoxib, Schaf. <a href="https://www.rcsb.org/structure/3KK6">https://www.rcsb.org/structure/3KK6</a></li>
+      <li id="quelle5"><strong>RCSB PDB 4PH9:</strong> COX-2/Ibuprofen, Maus. <a href="https://www.rcsb.org/structure/4PH9">https://www.rcsb.org/structure/4PH9</a></li>
+      <li id="quelle6"><strong>RCSB PDB 3LN1:</strong> COX-2/Celecoxib, Maus. <a href="https://www.rcsb.org/structure/3LN1">https://www.rcsb.org/structure/3LN1</a></li>
+      <li id="quelle7"><strong>COX-LAB: Berechnungsübersicht und Prüfberichte.</strong> <a href="../V0.5a_BERECHNUNGEN.md">V0.5a-Berechnungen</a>; <a href="../V0.5_KONZEPT_VERGLEICH_ANIMATION.md">Konzept und dokumentierte Zuordnung</a>. Projektspezifische Nachweise für Eingaben, Sequenzen und Modellgrenzen.</li>
+    </ol></section>
+    <p class="footer">COX-LAB · Lernbegleitung V0.5b · Stand 03.12.2026<br>Diese Ergänzung begleitet die Vergleichsmatrix. Den allgemeinen medizinischen Einstieg und die Grundlagen der Wechselwirkungen enthält weiterhin das Forschungsskriptum V1.1. Diese Seite lässt sich ohne Internet lesen und drucken; externe Quellen und die App benötigen eine Verbindung.</p>
+    <noscript><p class="hint">Zum Drucken öffne die beiden Vertiefungsbereiche und verwende die Druckfunktion deines Browsers.</p></noscript>
+  </main>
+  <script>
+    (() => {
+      const details = [...document.querySelectorAll('details')];
+      let previousOpen = null;
+      function preparePrint() {
+        if (previousOpen === null) previousOpen = details.map((detail) => detail.open);
+        details.forEach((detail) => { detail.open = true; });
+      }
+      function restorePrint() {
+        if (previousOpen !== null) details.forEach((detail, index) => { detail.open = previousOpen[index]; });
+        previousOpen = null;
+      }
+      document.getElementById('print').addEventListener('click', () => { preparePrint(); window.print(); });
+      window.addEventListener('beforeprint', preparePrint);
+      window.addEventListener('afterprint', restorePrint);
+    })();
+  </script>
+</body>
+</html>

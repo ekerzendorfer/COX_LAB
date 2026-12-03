@@ -2,37 +2,56 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
-## V0.4e freigegeben; V0.4e.1 mit gezieltem Animationsfeinschliff
+## V0.5b · Vier Kombinationen vergleichen, Autorenprüfung offen
 
-**3. Dezember 2026:** Der Autor hat alle fünf Prüfgruppen der Animation
-bestanden und **V0.4e ausdrücklich freigegeben**. Die Änderungen wurden mit
-[PR #12](https://github.com/ekerzendorfer/COX_LAB/pull/12) auf `main` übernommen
-(Merge `24e1ac1b48f56b951f88040831b7126b68724d80`). Auch der zugrunde liegende
-KI-Vergleich V0.4d ist abgenommen. Eine Erprobung mit einer Schulklasse
-bleibt davon getrennt.
+**3. Dezember 2026:** V0.4e.1 ist vom Autor mit **„1–3 bestanden,
+V0.4e.1-Animationsfeinschliff freigegeben.“** abgenommen und mit
+[PR #13](https://github.com/ekerzendorfer/COX_LAB/pull/13) auf `main`
+übernommen (Merge `ff4f39c746370385fb9d37637371955278b8832f`). Damit sind
+Proteinkontext, ruhiger Übergang zur Endlage und die gewählte Messlinie im
+bisherigen COX-2/Ibuprofen-Vergleich bestätigt. Die
+[Abnahme V0.4e.1](docs/V0.4e_1_ABNAHME.md) hält die Freigabe fest.
 
-Die [Vergleichsansicht V0.4e.1](comparison.html?v=0.4e.1) greift drei
-konkrete Wünsche aus der Sichtprüfung auf:
+**V0.5b ist als neuer Entwicklungsstand implementiert.** Die Enzym-Wirkstoff-Matrix
+verbindet COX-1 und COX-2 mit S-Ibuprofen und Celecoxib. Zu den
+vier Kombinationen gehören vier geprüfte KI-Modelle und vier experimentelle
+Strukturmodelle. Die neue Autorenprüfung umfasst fünf gezielte Gruppen und
+ist noch offen; eine Erprobung mit einer Schulklasse bleibt davon getrennt.
 
-- Die Proteinoption gilt auch während der schematischen Bewegung. Ohne
-  Zurücknehmen bleibt das Protein als durchscheinender Kontext sichtbar;
-  der ausdrücklich geöffnete Taschenausschnitt hält den Wirkstoff erkennbar.
-- Am regulären Ende und bei „Direkt zur Endlage“ bleibt die Blickrichtung
-  erhalten. Wirkstoff, Arg120 und Tyr355 behalten ihre räumliche Lage.
-- In dieser Ansicht erscheint der gewählte Atomabstand mit Messlinie und,
-  wenn aktiviert, Beschriftungen. Beide Aminosäuren bleiben sichtbar.
+| Einstieg in V0.5b | Zweck |
+| --- | --- |
+| [Vergleichsmatrix](https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5b) | Kombination, KI-Modell und Experiment bei gemeinsamer Blickrichtung wechseln |
+| [Ausfüllbares HTML-Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.5b.html) | Fünf neue Prüfgruppen festhalten; Textdownload und Druckansicht |
+| [Abnahmebeschreibung](docs/V0.5b_ABNAHME.md) | Erwartetes Verhalten und Grenzen der Freigabe |
+| [Lernbegleitung als HTML](docs/unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.html) · [Markdown](docs/unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.md) | Drei kurze SEK2-Aufgaben mit unabhängigen Hemmungsdaten und Quellen |
 
-Die Originalkoordinaten bleiben unverändert. Zwischenlagen erhalten keine
-Messwerte oder Exporte. Lauf 1 bleibt das statische R-Fehlerbeispiel.
-[Kurze Abnahme V0.4e.1](docs/V0.4e_1_ABNAHME.md) und
-[ausfüllbares HTML-Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.4e_1.html)
-bündeln **drei gezielte, noch offene Sichtprüfungen**. Die bereits
-bestandene V0.4e-Prüfung muss nicht vollständig wiederholt werden.
+### Was der neue Lernweg verbindet
 
-### Berechnungsmatrix: alle vier Kombinationen geprüft
+- **Bindungslagen beobachten:** Alle acht Darstellungen verwenden einen
+  gemeinsamen räumlichen Bezugsrahmen. Quellen- und Kombinationswechsel
+  erhalten die Blickrichtung; die experimentelle Wirkstofflage lässt sich
+  im jeweiligen KI-Modell überlagern. Enzym, Wirkstoff und Tierart bleiben
+  sichtbar zugeordnet.
+- **Eine Seitenkette vergleichen:** Isoleucin in COX-1 und Valin in COX-2
+  werden an der historischen Vergleichsposition 523 hervorgehoben. Die
+  tatsächlichen Restnummern stammen aus dem jeweiligen Datensatz.
+- **Hemmung gesondert beurteilen:** Die Karte mit experimentellen
+  IC50-Werten aus Warner et al. (1999) verwendet ausschließlich COX-1 und
+  WHMA-COX-2. Die Studie untersucht menschliches Material; ihre Werte werden
+  nicht aus den Mausmodellen oder deren RMSD berechnet.
+
+Eigene Notizen bleiben frei formuliert. Atomabstände, Matrixprotokoll,
+Bild und Bildlegende nennen ihre Quellen. Die optionale Animation erreicht
+jeweils die gespeicherte Endlage; Weg und Geschwindigkeit bleiben gestaltet.
+Zwischenlagen erhalten keine wissenschaftlichen Messwerte oder Exporte.
+Der bereits freigegebene [KI-Vergleich](comparison.html?v=0.5b) bewahrt
+Lauf 1 als statisches R-Fehlerbeispiel und den geprüften zweiten S-Lauf.
+
+### Berechnungsstand: alle vier Kombinationen geprüft
 
 Die Ergebnisse sind für den jeweils gekennzeichneten räumlichen Lernvergleich
-verwertbar. Die COX-1-Referenzen stammen vom Schaf, die KI-Modelle von der Maus.
+verwertbar. Alle KI-Eingaben verwenden Maus-Sequenzen. Die COX-1-Referenzen
+stammen vom Schaf, die COX-2-Referenzen von der Maus.
 
 | Kombination | Befund und Prüfbericht |
 | --- | --- |
@@ -44,16 +63,15 @@ verwertbar. Die COX-1-Referenzen stammen vom Schaf, die KI-Modelle von der Maus.
 Die Werte beschreiben jeweils den räumlichen Vergleich nach Proteinüberlagerung,
 ohne nachträgliche Anpassung des Liganden. Wegen verschiedener Experimente,
 Konstrukte und teilweise Tierarten bilden sie **keine Rangliste der
-Vorhersagequalität**. Lokale Kontakte und Häm-Koordination bleiben dokumentierte
-Modellgrenzen; Hemmstärke und Selektivität werden daraus nicht abgeleitet.
-Für das vereinbarte Lernziel ist **kein weiterer GPU-Lauf erforderlich**.
+Vorhersagequalität oder Hemmwirkung**. Lokale Kontakte und Häm-Koordination
+bleiben dokumentierte Modellgrenzen. Für das vereinbarte Lernziel ist
+**kein weiterer GPU-Lauf erforderlich**.
 
-Die [Berechnungsübersicht V0.5a](docs/V0.5a_BERECHNUNGEN.md) hält sämtliche
-Notebooks und Ergebnisse fest. Als nächster größerer Schritt folgt die
-Wirkstoff-/Enzymmatrix mit den vier geprüften Kombinationen. Die jetzige
-Vergleichsansicht zeigt weiterhin den freigegebenen COX-2/Ibuprofen-Lernweg.
-Das [fortgeschriebene Konzept](docs/V0.5_KONZEPT_VERGLEICH_ANIMATION.md)
-ordnet die nächste Erweiterung ein.
+Die [Berechnungsübersicht V0.5a](docs/V0.5a_BERECHNUNGEN.md) bewahrt
+Notebooks und Ergebnisse. Das [fortgeschriebene Konzept](docs/V0.5_KONZEPT_VERGLEICH_ANIMATION.md)
+ordnet die gemeinsame Darstellung, die drei Aufgaben und die unabhängigen
+Hemmungsdaten ein. Die früheren wissenschaftlichen Prüfberichte werden
+durch die neue Oberfläche nicht nachträglich umgeschrieben.
 
 Die folgenden Versionsabschnitte bewahren **historische Arbeitsstände**
 und die damals getroffenen Entscheidungen. Maßgeblich für den aktuellen
@@ -79,7 +97,7 @@ In Station 3 zeigt eine eigens erzeugte Strukturabbildung S-Ibuprofen als neutra
 | [Materialpaket als ZIP](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1_Material.zip) | Markdown mit zugehöriger Abbildung, PDF und eigenständiger HTML-Datei |
 | [Abbildungsquellen und Konventionen](docs/unterricht/IBUPROFEN_ABBILDUNG_QUELLEN.md) | Stereochemie, Ladung, Darstellungsregeln und Reproduktion nachvollziehen |
 
-Die App verlinkt auf V1.1 und nennt V0.4b in neuen Exporten. V0.3- und V0.4a-Ansichtsdateien bleiben bei gültigen Referenzwerten importierbar. Der Speicherbereich für Forschungsnotizen bleibt gleich; bei derselben Website-Adresse und demselben Browserprofil bleiben vorhandene Notizen erhalten. Experimentelle Daten und 3D-Viewer bleiben unverändert.
+Die App verlinkt auf V1.1 und nennt V0.4b in neuen Exporten. V0.3- und V0.4a-Ansichtsdateien bleiben bei gültigen Referenzwerten importierbar. Der damalige Speicherbereich für Forschungsnotizen bleibt gleich; bei derselben Website-Adresse und demselben Browserprofil bleiben vorhandene Notizen erhalten. Experimentelle Daten und 3D-Viewer bleiben unverändert.
 
 Für den KI-Piloten gibt es ein [GPU-Notebook V0.4b.1](notebooks/COX_LAB_Boltz2_Pilot_V0.4b.1.ipynb), einen Lauf-Runner und einen getrennten Rückgabevalidator. **Der Startweg wurde korrigiert:** aktuelle Colab-Laufzeit verwenden; das passende Python 3.12 wird getrennt eingerichtet. Die zuvor empfohlene ältere Laufzeit blieb bei der Autorenprüfung vor der Codeausführung hängen. [Kurzanleitung und Prüfstand](docs/V0.4b1_COLAB_START.md) erklären die Änderung. Der Ablauf fixiert Eingaben und Softwarequellen und bereitet ein überprüfbares Rückgabepaket vor. Der inzwischen tatsächlich ausgeführte erste Lauf und seine fehlende fachliche Freigabe sind oben unter V0.4b.2 dokumentiert. Ein technisch vollständiges Paket ist noch keine Freigabe einer KI-Pose. Einzelheiten zum Laufweg stehen im [Pilotprotokoll V0.4b](docs/V0.4b_KI_PILOT.md), die kurze Autorenprüfung im [Abnahmeprotokoll V0.4b](docs/V0.4b_ABNAHME.md).
 
@@ -105,9 +123,9 @@ Ein direkt verwendbarer **Abbildungsentwurf mit 3600 × 2000 Pixeln und passende
 
 Prüfungen und konkrete Grenzen stehen in [V0.3_ABNAHME.md](docs/V0.3_ABNAHME.md). Der Forschungsweg wurde im Browser einschließlich Notizen, Neuladen, A/B-Übernahme und tatsächlichem Markdown-Download geprüft. Die ergänzende Autorenprüfung bestätigt die interaktive PNG-Ausgabe und die Wiederherstellung gespeicherter Ansichten. Die separate Artikelabbildung wurde visuell geprüft und ist reproduzierbar.
 
-## Experimentelle Grundlage
+## Experimentelle Grundlage des Referenzlabors
 
-Die Oberfläche verwendet den geprüften **V0.2a-Datensatz von Maus-COX-2 mit S-Ibuprofen, PDB 4PH9**. Sie lädt ursprüngliche Atomkoordinaten, explizite Ligandenbindungen und geprüfte Restzuordnungen. Die freie Darstellung bietet drei Ansichten:
+Das Referenzlabor (`index.html`) verwendet den geprüften **V0.2a-Datensatz von Maus-COX-2 mit S-Ibuprofen, PDB 4PH9**. Sie lädt ursprüngliche Atomkoordinaten, explizite Ligandenbindungen und geprüfte Restzuordnungen. Die freie Darstellung bietet drei Ansichten:
 
 1. **Orientieren:** Protein, S-Ibuprofen und Häm im Überblick erkennen.
 2. **Bindungstasche:** Die ursprüngliche Bindungslage mit benachbarten Proteinresten untersuchen.
@@ -146,7 +164,7 @@ python3 -m http.server 8000 --directory dist
 
 Danach `http://localhost:8000/` im Browser öffnen. Ein Doppelklick auf `index.html` mit `file://` genügt nicht, weil der Browser die Referenzdateien per `fetch` lädt. Das Build-Skript kopiert die benötigten Dateien nach `dist/`; es verändert keine wissenschaftlichen Quellen. Die Dateien funktionieren auch unter einem Unterverzeichnis wie einer GitHub-Pages-Projektadresse.
 
-Die 3D-Darstellung benötigt einen funktionsfähigen WebGL-Renderpfad. Bei einem Grafikfehler bleiben Quellenangaben, Untereinheitenwechsel und die Abstände als Tabelle verfügbar. Die Anwendung verwendet keinen Analyse- oder Telemetriedienst.
+Die 3D-Darstellung benötigt einen funktionsfähigen WebGL-Renderpfad. Bei einem Grafikfehler bleiben im Referenzlabor Quellenangaben, Untereinheitenwechsel und die Abstände als Tabelle verfügbar. Die Matrix stellt Quellen und Hemmungsdaten auch unabhängig von der 3D-Darstellung bereit. Die Anwendung verwendet keinen Analyse- oder Telemetriedienst.
 
 ## Prüfungen
 
