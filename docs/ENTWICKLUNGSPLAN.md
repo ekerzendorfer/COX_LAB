@@ -1,5 +1,15 @@
 # Entwicklungsplan COX-LAB
 
+**Konzeptfortschreibung vom 03.12.2026:** Während der zweite Pilot auf eine
+GPU wartet, ist der weitere Lernweg als
+[Berechnungsmatrix und Animationskonzept](V0.5_KONZEPT_VERGLEICH_ANIMATION.md)
+festgehalten. Vorgeschlagen sind S-Ibuprofen und Celecoxib mit jeweils
+COX-1/COX-2 aus einem einheitlichen Maus-Modellsystem, gekennzeichnete
+experimentelle Referenzen und eine optionale schematische Annäherung an die
+gespeicherte Bindungslage. Umfang: der vorbereitete Folgelauf plus drei neue
+Kombinationen. Neue Vorhersagen oder eine implementierte Animation liegen
+damit noch nicht vor.
+
 Stand: 2. Dezember 2026. Arbeitsgrundlage sind die angenommene Konzeptprüfung V0.2, die erfolgreiche Autorenprüfung von V0.3 und die Autorenfreigaben der Lernbegleitung V0.4a/V0.4b.
 
 **Beauftragter nächster Schritt V0.4c:** Ein gezielter zweiter Boltz-Lauf mit
