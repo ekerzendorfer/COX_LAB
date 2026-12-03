@@ -1,0 +1,248 @@
+/**
+ * Uses the actual pinned 3Dmol parser and GLModel. The scene/camera stub only
+ * records adapter contracts; these checks do not prove visible WebGL rendering,
+ * clipping, label legibility, pointer interaction or correct PNG pixels.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import vm from 'node:vm';
+import { createComparisonViewer, comparisonProteinSpecs } from '../web/comparison-viewer.mjs';
+import { decodeComparison, datasetFor, comparisonContact, DEFAULT_COMPARISON_STATE } from '../web/comparison-data.mjs';
+
+const root = new URL('../', import.meta.url);
+const read = (file) => readFileSync(new URL(file, root), 'utf8');
+const packed = JSON.parse(read('data/comparison/v0.4d/comparison.json'));
+const data = decodeComparison(packed);
+const state = (datasetId, overrides = {}) => ({ ...DEFAULT_COMPARISON_STATE, datasetId, ...overrides });
+const point = (atom) => ({ x: atom.xyz[0], y: atom.xyz[1], z: atom.xyz[2] });
+
+function deepFreeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    if (value instanceof Map) for (const item of value.values()) deepFreeze(item);
+    else for (const item of Object.values(value)) deepFreeze(item);
+  }
+  return value;
+}
+deepFreeze(data);
+deepFreeze(packed);
+
+const vendorSource = read('vendor/3dmol-3.0.0.min.js');
+const vendorManifest = JSON.parse(read('vendor/3dmol-manifest.json'));
+const sandbox = {
+  console, TextDecoder, TextEncoder, setTimeout, clearTimeout, URL, Blob,
+  document: {}, navigator: { userAgent: 'node-comparison-adapter-test' },
+};
+sandbox.window = sandbox;
+sandbox.self = sandbox;
+vm.runInNewContext(vendorSource, sandbox, { filename: '3dmol-3.0.0.min.js' });
+const realMol = sandbox['3Dmol'];
+
+function harness() {
+  const canvases = [], clicks = [], errors = [], cameraSelections = [];
+  const element = {
+    offsetWidth: 800, offsetHeight: 600,
+    querySelectorAll: (selector) => { assert.equal(selector, 'canvas'); return [...canvases]; },
+    querySelector: (selector) => { assert.equal(selector, 'canvas'); return canvases[0] || null; },
+  };
+  const scene = {
+    models: [], shapes: [], labels: [], renderCalls: 0, destroyCalls: 0,
+    view: [0, 0, 0, 1, 0, 0, 0, 1],
+    addModel() { const model = new realMol.GLModel(this.models.length); this.models.push(model); return model; },
+    removeAllModels() { this.models = []; },
+    selectedAtoms(selection) { return this.models.flatMap((model) => Array.from(model.selectedAtoms(selection))); },
+    setClickable(selection, enabled, callback) { assert.equal(enabled, true); this.click = callback; },
+    removeAllLabels() { this.labels = []; }, removeAllShapes() { this.shapes = []; },
+    addLabel(text, options) { this.labels.push({ text, options }); },
+    addLine(spec) { this.shapes.push({ kind: 'line', ...spec }); },
+    addCylinder(spec) { this.shapes.push({ kind: 'cylinder', ...spec }); },
+    getView() { return [...this.view]; },
+    setView(value) { assert.equal(value.length, 8); this.view = [...value]; },
+    zoomTo(selection) {
+      const atoms = this.selectedAtoms(selection);
+      assert.ok(atoms.length > 0, 'Camera selection resolves to loaded atoms');
+      cameraSelections.push(atoms.map((atom) => atom.properties.coxAtomId));
+      this.view = ['x', 'y', 'z'].map((axis) => atoms.reduce((sum, atom) => sum + atom[axis], 0) / atoms.length)
+        .concat([atoms.length, 0, 0, 0, 1]);
+    },
+    rotate(degrees, axis) {
+      this.view[axis === 'x' ? 4 : 5] += degrees / 180;
+      const norm = Math.hypot(...this.view.slice(4));
+      this.view = this.view.slice(0, 4).concat(this.view.slice(4).map((number) => number / norm));
+    },
+    zoom(factor) { this.view[3] *= factor; },
+    setSlab(near, far) { this.slab = [near, far]; },
+    render() { this.renderCalls += 1; return this; },
+    resize() { return this; },
+    destroy() { this.destroyCalls += 1; },
+  };
+  const previous = globalThis.$3Dmol;
+  globalThis.$3Dmol = {
+    Parsers: realMol.Parsers, buildInfo: realMol.buildInfo,
+    createViewerGrid(target, configuration) {
+      assert.strictEqual(target, element);
+      assert.deepEqual(configuration, { rows: 1, cols: 1, control_all: false });
+      const listeners = new Map();
+      canvases.push({
+        addEventListener: (name, handler) => listeners.set(name, handler),
+        removeEventListener: (name, handler) => { if (listeners.get(name) === handler) listeners.delete(name); },
+        listeners,
+      });
+      return [[scene]];
+    },
+  };
+  let adapter;
+  try {
+    adapter = createComparisonViewer(element, {
+      onAtomSelected: (atom, datasetId) => clicks.push({ atom, datasetId }),
+      onError: (error) => errors.push(error),
+    });
+  } finally {
+    globalThis.$3Dmol = previous;
+  }
+  return { adapter, scene, clicks, errors, cameraSelections };
+}
+
+test('real protein parser supplies bonds while every full-precision comparison coordinate is restored', () => {
+  assert.equal(realMol.buildInfo.version, '3.0.0');
+  assert.equal(createHash('sha256').update(vendorSource).digest('hex'),
+    vendorManifest.files.find((file) => file.file === '3dmol-3.0.0.min.js').sha256);
+  for (const dataset of data.datasets) {
+    const raw = dataset.structure.atoms.filter((atom) => atom.group === 'ATOM');
+    const before = JSON.stringify(raw);
+    const specs = comparisonProteinSpecs(raw, realMol.Parsers.pdb, dataset.id);
+    assert.equal(specs.length, 4472);
+    let restoredPrecision = 0;
+    for (let index = 0; index < specs.length; index += 1) {
+      const spec = specs[index], source = raw[index];
+      assert.deepEqual([spec.x, spec.y, spec.z], source.xyz);
+      assert.equal(spec.properties.coxAtomId, source.id);
+      assert.equal(spec.properties.coxDatasetId, dataset.id);
+      assert.equal(spec.properties.coxAuthResidue, source.auth_seq_id);
+      assert.equal(spec.atom, source.label_atom_id);
+      assert.equal(spec.resi, Number(source.auth_seq_id));
+      assert.ok(spec.bonds.every((at) => Number.isInteger(at) && at >= 0 && at < specs.length));
+      assert.equal(spec.bondOrder.length, spec.bonds.length);
+      if (source.xyz.some((number) => number !== Number(number.toFixed(3)))) restoredPrecision += 1;
+    }
+    if (dataset.id !== 'experiment') assert.equal(restoredPrecision, 4472);
+    assert.equal(JSON.stringify(raw), before);
+  }
+});
+
+test('scene contains only the active full model plus an optional 15-atom experimental overlay', () => {
+  const { adapter, scene, clicks } = harness();
+  const before = JSON.stringify(data);
+  adapter.setData(data);
+  for (const datasetId of ['experiment', 'run1', 'run2']) {
+    for (const overlay of [false, true]) {
+      const diagnostics = adapter.renderState(state(datasetId, { overlay }));
+      const hasOverlay = overlay && datasetId !== 'experiment';
+      assert.equal(diagnostics.atomCount, hasOverlay ? 4545 : 4530);
+      assert.deepEqual(diagnostics.loadedSources, hasOverlay ? [datasetId, 'experiment'] : [datasetId]);
+      assert.equal(diagnostics.maxCoordinateDeltaAngstrom, 0);
+      assert.equal(diagnostics.additionalLigandFit, false);
+      assert.equal(scene.models.length, hasOverlay ? 4 : 3);
+      const displayed = scene.selectedAtoms({});
+      const overlayAtoms = displayed.filter((atom) => atom.properties.coxOverlay);
+      assert.equal(overlayAtoms.length, hasOverlay ? 15 : 0);
+      for (const atom of displayed) {
+        const source = datasetFor(data, atom.properties.coxDatasetId).byId.get(atom.properties.coxAtomId);
+        assert.ok(source);
+        assert.deepEqual([atom.x, atom.y, atom.z], source.xyz);
+        if (atom.properties.coxOverlay) {
+          assert.equal(atom.properties.coxDatasetId, 'experiment');
+          assert.equal(atom.properties.coxKind, 'IBP');
+        } else assert.equal(atom.properties.coxDatasetId, datasetId);
+      }
+      const chosen = overlayAtoms[0] || displayed[0];
+      scene.click(chosen);
+      assert.equal(clicks.at(-1).datasetId, chosen.properties.coxDatasetId);
+      assert.strictEqual(clicks.at(-1).atom, datasetFor(data, chosen.properties.coxDatasetId).byId.get(chosen.properties.coxAtomId));
+    }
+  }
+  assert.equal(JSON.stringify(data), before, 'GLModel and styling did not mutate the source datasets');
+  adapter.destroy();
+});
+
+test('camera survives model, overlay and label switches and resets to identical reference-based defaults', () => {
+  const { adapter, scene, cameraSelections } = harness();
+  adapter.setData(data);
+  assert.equal(cameraSelections.length, 3);
+  assert.ok(cameraSelections.flat().every((id) => id.startsWith('4ph9:1:')),
+    'Default framing comes from the same experimental model only');
+  adapter.renderState(state('experiment'));
+  adapter.rotate('left');
+  adapter.zoom(1.25);
+  const camera = scene.getView();
+  for (const settings of [
+    state('run1'), state('run2'), state('run2', { overlay: false }),
+    state('run2', { overlay: true, showLabels: false }),
+    state('experiment', { showLabels: false, dimProtein: false }),
+  ]) {
+    adapter.renderState(settings);
+    assert.deepEqual(scene.getView(), camera);
+    assert.equal(cameraSelections.length, 3, 'Switching a model does not refocus or refit it');
+  }
+  for (const focus of ['pocket', 'molecule', 'overview']) {
+    adapter.renderState(state('experiment', { focus }), { resetCamera: true });
+    const referenceCamera = scene.getView();
+    for (const datasetId of ['run1', 'run2', 'experiment']) {
+      adapter.renderState(state(datasetId, { focus }));
+      adapter.rotate('right');
+      adapter.zoom(0.9);
+      assert.notDeepEqual(scene.getView(), referenceCamera);
+      adapter.resetView();
+      assert.deepEqual(scene.getView(), referenceCamera);
+    }
+  }
+  assert.equal(cameraSelections.length, 3);
+  adapter.destroy();
+});
+
+test('measurement cylinder always joins atoms of the active source even with reference overlay visible', () => {
+  const { adapter, scene } = harness();
+  adapter.setData(data);
+  for (const datasetId of ['experiment', 'run1', 'run2']) {
+    const dataset = datasetFor(data, datasetId);
+    for (const contactId of ['arg120', 'tyr355']) {
+      const diagnostic = adapter.renderState(state(datasetId, { overlay: true, contactId }));
+      const contact = comparisonContact(dataset, contactId);
+      assert.deepEqual(diagnostic.activeMeasurement, {
+        datasetId, atomAId: contact.atomA.id, atomBId: contact.atomB.id, distanceAngstrom: contact.distance,
+      });
+      const cylinders = scene.shapes.filter((shape) => shape.kind === 'cylinder');
+      assert.equal(cylinders.length, 1);
+      assert.deepEqual(cylinders[0].start, point(contact.atomA));
+      assert.deepEqual(cylinders[0].end, point(contact.atomB));
+      assert.equal(cylinders[0].dashed, true);
+      if (datasetId !== 'experiment') {
+        assert.ok(diagnostic.activeMeasurement.atomAId.startsWith(datasetId + ':1:'));
+        assert.ok(diagnostic.activeMeasurement.atomBId.startsWith(datasetId + ':1:'));
+        const referenceContact = comparisonContact(datasetFor(data, 'experiment'), contactId);
+        assert.notDeepEqual(cylinders[0].end, point(referenceContact.atomB));
+      }
+    }
+  }
+  adapter.destroy();
+});
+
+test('molecule-only focus removes active measurements and context while retaining the real chiral center', () => {
+  const { adapter, scene } = harness();
+  adapter.setData(data);
+  for (const datasetId of ['run1', 'run2']) {
+    adapter.renderState(state(datasetId, { contactId: 'arg120' }));
+    assert.ok(adapter.getDiagnostics().activeMeasurement);
+    const diagnostic = adapter.renderState(state(datasetId, { focus: 'molecule', contactId: 'arg120', overlay: false }));
+    assert.equal(diagnostic.activeMeasurement, null);
+    assert.equal(scene.shapes.length, 0);
+    assert.equal(scene.labels.some((label) => label.text.includes('Å')), false);
+    assert.ok(scene.labels.some((label) => label.text === 'C* · ' + (datasetId === 'run1' ? 'R' : 'S')));
+    const contextAtoms = scene.selectedAtoms({}).filter((atom) => ['protein', 'HEM'].includes(atom.properties.coxKind));
+    assert.equal(contextAtoms.length, 4515);
+    assert.ok(contextAtoms.every((atom) => Object.keys(atom.style).length === 0));
+  }
+  adapter.destroy();
+});

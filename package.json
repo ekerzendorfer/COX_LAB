@@ -1,8 +1,8 @@
 {
   "name": "cox-lab",
-  "version": "0.4.0-alpha.2",
+  "version": "0.4.0-alpha.4",
   "private": true,
-  "description": "COX-2-Referenz mit medizinischem Einstieg, Ibuprofenchemie und dokumentiertem Weg zum KI-Pilotlauf",
+  "description": "COX-2-Lernlabor mit geprüfter Referenz und Vergleich zweier realer KI-Ibuprofen-Vorhersagen",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {

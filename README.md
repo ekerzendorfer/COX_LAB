@@ -2,7 +2,14 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
-## Zweiter KI-Lauf geprüft; drei weitere Notebooks vorbereitet
+## V0.4d zur Autorenprüfung vorbereitet; Celecoxib-Lauf geprüft
+
+Die [Vergleichsansicht V0.4d](comparison.html) stellt **Lauf 1 – Lauf 2 –
+Experiment** bei gleicher Blickrichtung gegenüber. Der erste Ibuprofen-Lauf
+ist als R-Fehlerbeispiel gekennzeichnet, der zweite als geprüfte
+S-Ibuprofen-Vorhersage. Die Implementierung ist **zur Autorenprüfung
+vorbereitet**; die [Abnahme V0.4d](docs/V0.4d_ABNAHME.md) beschreibt fünf kurze
+Prüfgruppen und den noch offenen Freigabeschritt.
 
 **Lauf 2 erhält die vorgegebene S-Konfiguration.** Nach dem vorher festgelegten
 549-Cα-Fit beträgt der stereochemisch zulässige Ibuprofen-Pose-RMSD **0,715 Å**.
@@ -13,19 +20,29 @@ Der [Prüfbericht](docs/pilots/20261203T080559Z-02e182a1/COX_Pilot_Nachpruefung_
 und der [kompakte SEK2-Text](docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md)
 enthalten die tatsächlichen Befunde beider Versuche.
 
-Die [Berechnungsübersicht V0.5a](docs/V0.5a_BERECHNUNGEN.md) führt zu drei
-unabhängig ausführbaren Colab-Notebooks: **COX-2/Celecoxib,
-COX-1/S-Ibuprofen und COX-1/Celecoxib**, jeweils als Maus-Modellsystem mit Häm.
-Die Eingaben und beide Isoform-Alignments sind fertig enthalten. Die
-zusätzliche Geometrieunterstützung des erfolgreichen Folgelaufs bleibt aktiv;
-pro Kombination wird ein neues Modell erzeugt. Die drei zusätzlichen
-GPU-Vorhersagen entstehen erst beim Ausführen dieser Notebooks.
+Auch **Maus-COX-2/Celecoxib** wurde inzwischen auf einer GPU berechnet und
+unabhängig geprüft. Der Liganden-Pose-RMSD zu **3LN1-A beträgt 0,523 Å**.
+Das Ergebnis ist für einen gekennzeichneten Posevergleich geeignet;
+abweichende lokale Kontakte und die Häm-Koordination bleiben Grenzen.
+Der [Celecoxib-Prüfbericht](docs/matrix-runs/20261203T091200Z-4c7eb3dd/COX2_Celecoxib_Nachpruefung_V0.5a.md)
+dokumentiert die Einzelbefunde. Eine Aussage über Selektivität oder Hemmstärke
+wird daraus nicht abgeleitet. Die spätere Darstellung dieses Datensatzes in
+der Wirkstoffmatrix ist ein eigener Entwicklungsschritt.
 
-Nächster App-Schritt ist die Vergleichsansicht **Lauf 1 – Lauf 2 – Experiment**;
-anschließend folgt die optionale schematische Bewegung zur gespeicherten
-Endlage. Das [Konzept](docs/V0.5_KONZEPT_VERGLEICH_ANIMATION.md) legt den
-begrenzten Ausbau fest. Die [Vorbereitung des zweiten Laufs](docs/V0.4c_FOLGELAUF.md)
-bleibt als Protokoll der vor dem Versuch festgelegten Entscheidungen erhalten.
+Die [Berechnungsübersicht V0.5a](docs/V0.5a_BERECHNUNGEN.md) enthält weiterhin
+alle drei vorbereiteten Notebooks. **Nur COX-1/S-Ibuprofen und
+COX-1/Celecoxib stehen als GPU-Läufe noch aus.** Die Eingaben und beide
+Isoform-Alignments sind enthalten; die zusätzliche Geometrieunterstützung
+bleibt aktiv. Der abgeschlossene COX-2/Celecoxib-Lauf muss für dieses Lernziel
+nicht wiederholt werden.
+
+Auf die V0.4d-Autorenprüfung folgt **V0.4e mit der optionalen schematischen
+Bewegung zur gespeicherten Endlage**. Die weitere App-Entwicklung hängt nicht
+von einer sofort verfügbaren GPU für die beiden COX-1-Läufe ab. Das
+[fortgeschriebene Konzept](docs/V0.5_KONZEPT_VERGLEICH_ANIMATION.md) ordnet die
+Schritte ein. Die [Vorbereitung des zweiten Laufs](docs/V0.4c_FOLGELAUF.md)
+und die folgenden historischen Versionsabschnitte halten die jeweils
+damaligen Entscheidungen und Prüfstände fest.
 
 ## V0.4b.2 – erster GPU-Pilot und getrennte Ergebnisprüfung
 

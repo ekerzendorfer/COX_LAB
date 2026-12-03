@@ -1,5 +1,19 @@
 # Entwicklungsplan COX-LAB
 
+## Aktuell: V0.4d zur Autorenprüfung
+
+**3. Dezember 2026:** Die Vergleichsansicht
+[Lauf 1 – Lauf 2 – Experiment](../comparison.html) ist implementiert.
+Die Prüfdaten, Kamera- und Messwertzuordnung sind automatisiert abgesichert;
+die [Autorenprüfung](V0.4d_ABNAHME.md) der sichtbaren 3D-Ausgabe steht offen.
+Der neue COX-2/Celecoxib-Lauf ist ebenfalls geprüft und für einen späteren
+gekennzeichneten Posevergleich geeignet (0,523 Å zu 3LN1-A; lokale Kontakt-
+und Häm-Abweichungen dokumentiert). Nur die beiden COX-1-GPU-Läufe fehlen
+noch. Nach V0.4d folgt die optionale schematische Annäherung in **V0.4e**;
+sie benötigt keine neue GPU-Berechnung.
+
+## Bisheriger Entwicklungsverlauf
+
 **Arbeitsstand vom 03.12.2026 nach dem zweiten GPU-Lauf:** Der geführte
 Ibuprofen-Lauf ist technisch vollständig und für den gekennzeichneten
 S-Ibuprofen-Posevergleich geprüft: S-Konfiguration erhalten, zulässiger
