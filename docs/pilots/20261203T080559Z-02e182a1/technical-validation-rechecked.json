@@ -1,0 +1,96 @@
+{
+  "schema": "cox-pilot-return-validation",
+  "schema_version": "0.4c",
+  "status": "technical_complete_scientific_review_pending",
+  "technical_success": true,
+  "scientific_review": "pending",
+  "result_ready": false,
+  "app_import_ready": false,
+  "checks": [
+    "Unchanged input, fixed command, code/asset identities, GPU inventory and complete file hashes",
+    "Actual parser/input chemistry and all processed component names are covered; returned pickles were not executed",
+    "Archived first-run CSV retained; typed processed sequences/residues/deletions exactly match the baseline",
+    "Original model atom identities/coordinates and confidence arrays are structurally complete"
+  ],
+  "issues": [],
+  "remaining_review": [
+    "Validate predicted ligand stereochemistry, geometry, clashes and heme representation.",
+    "Align the predefined 549 protein C-alpha atoms, then apply the same transform to all atoms.",
+    "Map ligand atoms with chirality/resonance-aware symmetry; calculate pose RMSD and inspect local confidence.",
+    "Review monomer/protonation assumptions and possible training exposure before educational publication."
+  ],
+  "profile": "guided-v04c",
+  "msa_comparison": {
+    "source_run_id": "20261202T211155Z-d6261d9c",
+    "csv_sha256": "9b03b4632ca295637efd15c85b6b78e7e91dddf792c4be7a689f64111be22a40",
+    "processed_arrays_match": true,
+    "processed_arrays": {
+      "sequences": {
+        "shape": [
+          8192
+        ],
+        "dtype": [
+          [
+            "seq_idx",
+            "<i2"
+          ],
+          [
+            "taxonomy",
+            "<i4"
+          ],
+          [
+            "res_start",
+            "<i4"
+          ],
+          [
+            "res_end",
+            "<i4"
+          ],
+          [
+            "del_start",
+            "<i4"
+          ],
+          [
+            "del_end",
+            "<i4"
+          ]
+        ],
+        "sha256_c_order_bytes": "7e32e5681d1c5dbc190a9def7a22bc92185d587030d5889f3f07f3dc968f4df7"
+      },
+      "residues": {
+        "shape": [
+          4513792
+        ],
+        "dtype": [
+          [
+            "res_type",
+            "|i1"
+          ]
+        ],
+        "sha256_c_order_bytes": "8a9130b359e73b0bbfc8cf97683a60898215d3120288035c0eb129ba71643bb8"
+      },
+      "deletions": {
+        "shape": [
+          6435
+        ],
+        "dtype": [
+          [
+            "res_idx",
+            "<i2"
+          ],
+          [
+            "deletion",
+            "<i2"
+          ]
+        ],
+        "sha256_c_order_bytes": "cab1b307ba8c4e18aff64c94443b057d8ed65a496e6ddcfa9d24729a14cc6d3a"
+      }
+    }
+  },
+  "model_inventory": {
+    "protein_ca_atoms": 551,
+    "drug_heavy_atoms": 15,
+    "heme_heavy_atoms": 43
+  },
+  "confidence_token_count": 609
+}

@@ -1,0 +1,3376 @@
+{
+  "schema_version": "cox-pilot-scientific-review-v1",
+  "status": "reviewed_for_educational_comparison",
+  "app_import_ready": true,
+  "educational_comparison_ready": true,
+  "independent_benchmark": false,
+  "app_import_scope": "Labelled S-ibuprofen pose comparison only; heme coordination caveat must remain available. Not a pharmacological validation or a perfect full-complex model.",
+  "author_acceptance": "pending",
+  "review_scope": "Approved as this labelled retrospective educational comparison; viewer integration and author acceptance remain separate.",
+  "sources": {
+    "prediction_mmcif": {
+      "root": "original-return",
+      "path": "run/boltz_results_input/predictions/input/input_model_0.cif",
+      "sha256": "038258822b909fd3fa97f4f6f59a0b3a8b7ff24433ddbffa183be65b1d69036f"
+    },
+    "comparison": {
+      "root": "original-return",
+      "path": "baseline-input-package/comparison.json",
+      "sha256": "7a2c92d0038d11ae955d36c0cf0ebae30ea742c3c2e8b305b3511a476d8f666c"
+    },
+    "residue_map": {
+      "root": "original-return",
+      "path": "baseline-input-package/residue-map.json",
+      "sha256": "f4217c04fcb09b34756645cbc4897026d6d521b6453c8a9134a5add5c12d9cb8"
+    },
+    "processed_typed_arrays": {
+      "root": "original-return",
+      "path": "run/boltz_results_input/processed/structures/input.npz",
+      "sha256": "31a90d2381cdef3c09fb9fad33c4ed274221979217d7e2e8b2f0e5afe5c73764"
+    },
+    "parser_ligand_graph": {
+      "root": "original-return",
+      "path": "chemistry/parsed-LIG1.sdf",
+      "sha256": "b0482652e7b6ab029a3f98867d52486b266918b92fac92df5cdd122f28147ae6"
+    },
+    "reference_mmcif": {
+      "root": "repository",
+      "path": "data/4ph9/0.2a/source/4PH9.cif",
+      "sha256": "07ed04f5f0fb7248131c2158deb53afdbc091d7ed9db9ba696b858b35be48d34"
+    },
+    "reference_ligand_sdf": {
+      "root": "repository",
+      "path": "data/4ph9/0.2a/ibuprofen-A601.sdf",
+      "sha256": "b8e4dc0e7927e5d81df11ea88892005a865d51435e9a5c431c22bb8d81d1e737"
+    },
+    "reference_numbering": {
+      "root": "repository",
+      "path": "data/4ph9/0.2a/residue-mapping.json",
+      "sha256": "e5f61ba0a9b74d267d88266ad3ea8a85442d4496aadca12535d41fd36bc6d24d"
+    },
+    "confidence_json": {
+      "root": "original-return",
+      "path": "run/boltz_results_input/predictions/input/confidence_input_model_0.json",
+      "sha256": "a82674860954e8b2b107286a042f58bc7d0523100c18a7783bec5afd0f72feea"
+    }
+  },
+  "software": {
+    "rdkit": "2026.09.3",
+    "numpy": "2.3.5"
+  },
+  "safe_loading": {
+    "pickle_files_loaded": [],
+    "allow_pickle": false,
+    "processed_npz_keys_used": [
+      "atoms",
+      "bonds",
+      "residues",
+      "chains"
+    ],
+    "confidence_npz_keys_used": [
+      "plddt",
+      "pae",
+      "pde"
+    ]
+  },
+  "protein_alignment": {
+    "selection_source": "comparison.json fit",
+    "atom_count": 549,
+    "input_position_range": [
+      3,
+      551
+    ],
+    "expression_tags_in_fit": false,
+    "protein_ca_rmsd_angstrom": 0.2883171710863976,
+    "max_ca_deviation_angstrom": 0.9680750278897606,
+    "median_ca_deviation_angstrom": 0.22164596518021043,
+    "reference_pocket_ca_rmsd_under_same_fit_angstrom": 0.22840403533078468,
+    "reference_pocket_positions": [
+      85,
+      89,
+      318,
+      321,
+      322,
+      324,
+      328,
+      350,
+      353,
+      354,
+      356,
+      487,
+      491,
+      492,
+      495,
+      496,
+      499,
+      500
+    ],
+    "row_vector_transform": "aligned_xyz = original_xyz @ rotation + translation",
+    "rotation": [
+      [
+        0.10018655557653502,
+        -0.992830941091756,
+        0.06518724179291589
+      ],
+      [
+        0.6444740855553678,
+        0.014839542293884744,
+        -0.7644821391190769
+      ],
+      [
+        0.7580341727978235,
+        0.11860232036248779,
+        0.6413405354999409
+      ]
+    ],
+    "translation_angstrom": [
+      18.844753587249198,
+      28.312514885844134,
+      28.84019803043325
+    ],
+    "determinant": 0.9999999999999984,
+    "scaling_or_reflection": false,
+    "ligand_in_fit_or_separately_fitted": false
+  },
+  "ligand_chemistry": {
+    "source_graph": "parser SDF verified against typed NPZ bonds and atom order",
+    "heavy_atoms": 15,
+    "bonds": 15,
+    "formal_charge": -1,
+    "npz_atom_names_in_sdf_order": [
+      "C27",
+      "C30",
+      "C28",
+      "C29",
+      "C25",
+      "C21",
+      "C23",
+      "C26",
+      "C32",
+      "C31",
+      "C20",
+      "O18",
+      "O19",
+      "C24",
+      "C22"
+    ],
+    "sdf_npz_ordered_graph_equal": true,
+    "input_sdf_stereo_reassigned_from_its_conformer": [
+      {
+        "index_zero_based": 8,
+        "atom_name": "C32",
+        "cip": "S"
+      }
+    ],
+    "prediction_stereo_reassigned_from_original_mmcif": [
+      {
+        "index_zero_based": 8,
+        "atom_name": "C32",
+        "cip": "S"
+      }
+    ],
+    "second_algorithm_stereo": [
+      {
+        "index_zero_based": 8,
+        "atom_name": "C32",
+        "cip": "S"
+      }
+    ],
+    "reference_stereo_reassigned_from_original_xyz": [
+      {
+        "index_zero_based": 5,
+        "atom_name": "C6",
+        "cip": "S"
+      }
+    ],
+    "input_sdf_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1",
+    "prediction_geometry_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1",
+    "priority_order_for_heavy_triple": [
+      "carboxyl_C20",
+      "aryl_C26",
+      "methyl_C31"
+    ],
+    "center_name": "C32",
+    "input_triple_product_angstrom3": 2.5128880234040003,
+    "prediction_triple_product_angstrom3": 2.289935451003625,
+    "near_planar_center": false,
+    "coordinate_modification_for_stereo": false,
+    "inherited_stereo_tags_removed": true,
+    "whole_protein_handedness_check": {
+      "N_CA_C_CB_positive": 514,
+      "negative": 0
+    }
+  },
+  "ligand_comparison": {
+    "reference_frame": "4ph9:deposited",
+    "heavy_atom_count": 15,
+    "centroid_displacement_angstrom": 0.6618187062408994,
+    "reference_dictionary_normalization": "COOH to COO- for graph comparison only; does not determine crystal protonation",
+    "comparison_only_changed_reference_oxygen": [
+      "O1"
+    ],
+    "carboxylate_resonance_forms_enumerated": 2,
+    "chirality_respecting_mapping_count": 8,
+    "chirality_respecting_pose_rmsd_angstrom": 0.714752161518816,
+    "chirality_respecting_status": "mapped",
+    "chirality_respecting_atom_mapping": [
+      {
+        "reference_atom_name": "C1",
+        "reference_atom_site_id": "9111",
+        "prediction_atom_name": "C20",
+        "prediction_atom_site_id": "4483",
+        "reference_xyz_angstrom": [
+          10.826,
+          20.933,
+          25.878
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          11.392294368178497,
+          21.149679698103213,
+          25.99365665986643
+        ],
+        "deviation_angstrom": 0.6172648264499135
+      },
+      {
+        "reference_atom_name": "C2",
+        "reference_atom_site_id": "9112",
+        "prediction_atom_name": "C29",
+        "prediction_atom_site_id": "4476",
+        "reference_xyz_angstrom": [
+          15.101,
+          25.781,
+          24.665
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          15.751057946248832,
+          25.963229224178633,
+          24.730240671877304
+        ],
+        "deviation_angstrom": 0.6782618733888828
+      },
+      {
+        "reference_atom_name": "C3",
+        "reference_atom_site_id": "9113",
+        "prediction_atom_name": "C30",
+        "prediction_atom_site_id": "4474",
+        "reference_xyz_angstrom": [
+          16.391,
+          24.988,
+          24.665
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          17.076173284694,
+          25.215251199039596,
+          24.714678299742864
+        ],
+        "deviation_angstrom": 0.7235837691578251
+      },
+      {
+        "reference_atom_name": "C4",
+        "reference_atom_site_id": "9114",
+        "prediction_atom_name": "C28",
+        "prediction_atom_site_id": "4475",
+        "reference_xyz_angstrom": [
+          16.472,
+          24.146,
+          23.393
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          17.263220489489683,
+          24.45093744119691,
+          23.417584568800294
+        ],
+        "deviation_angstrom": 0.848304843234498
+      },
+      {
+        "reference_atom_name": "C5",
+        "reference_atom_site_id": "9115",
+        "prediction_atom_name": "C27",
+        "prediction_atom_site_id": "4473",
+        "reference_xyz_angstrom": [
+          17.536,
+          25.99,
+          24.761
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          18.248215090553472,
+          26.172952996283662,
+          24.92212909456696
+        ],
+        "deviation_angstrom": 0.75278464329264
+      },
+      {
+        "reference_atom_name": "C6",
+        "reference_atom_site_id": "9116",
+        "prediction_atom_name": "C32",
+        "prediction_atom_site_id": "4481",
+        "reference_xyz_angstrom": [
+          10.455,
+          22.395,
+          25.628
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          11.148244952447548,
+          22.579023730979046,
+          25.450566518763104
+        ],
+        "deviation_angstrom": 0.7388747782414121
+      },
+      {
+        "reference_atom_name": "C7",
+        "reference_atom_site_id": "9117",
+        "prediction_atom_name": "C31",
+        "prediction_atom_site_id": "4482",
+        "reference_xyz_angstrom": [
+          9.619,
+          22.939,
+          26.769
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          9.920317652414214,
+          23.152741515180693,
+          26.067659268699117
+        ],
+        "deviation_angstrom": 0.7926894627467977
+      },
+      {
+        "reference_atom_name": "C8",
+        "reference_atom_site_id": "9118",
+        "prediction_atom_name": "C26",
+        "prediction_atom_site_id": "4480",
+        "reference_xyz_angstrom": [
+          11.677,
+          23.272,
+          25.42
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          12.379114157802602,
+          23.41578693234935,
+          25.53521269316651
+        ],
+        "deviation_angstrom": 0.7258876890869379
+      },
+      {
+        "reference_atom_name": "C9",
+        "reference_atom_site_id": "9119",
+        "prediction_atom_name": "C24",
+        "prediction_atom_site_id": "4486",
+        "reference_xyz_angstrom": [
+          12.039,
+          23.629,
+          24.126
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          12.805765354592566,
+          23.673437052547882,
+          24.19044491163716
+        ],
+        "deviation_angstrom": 0.7707508723825932
+      },
+      {
+        "reference_atom_name": "C10",
+        "reference_atom_site_id": "9120",
+        "prediction_atom_name": "C22",
+        "prediction_atom_site_id": "4487",
+        "reference_xyz_angstrom": [
+          13.148,
+          24.427,
+          23.874
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          13.893593775351192,
+          24.483688592092594,
+          23.961519993257316
+        ],
+        "deviation_angstrom": 0.7528501999306674
+      },
+      {
+        "reference_atom_name": "C11",
+        "reference_atom_site_id": "9121",
+        "prediction_atom_name": "C25",
+        "prediction_atom_site_id": "4477",
+        "reference_xyz_angstrom": [
+          13.9,
+          24.893,
+          24.944
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          14.586935294588326,
+          25.07485138822897,
+          25.023249477008314
+        ],
+        "deviation_angstrom": 0.7150038503099438
+      },
+      {
+        "reference_atom_name": "C12",
+        "reference_atom_site_id": "9122",
+        "prediction_atom_name": "C21",
+        "prediction_atom_site_id": "4478",
+        "reference_xyz_angstrom": [
+          13.554,
+          24.547,
+          26.246
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          14.156554011314817,
+          24.83595068638299,
+          26.327498703945153
+        ],
+        "deviation_angstrom": 0.6732056702505687
+      },
+      {
+        "reference_atom_name": "C13",
+        "reference_atom_site_id": "9123",
+        "prediction_atom_name": "C23",
+        "prediction_atom_site_id": "4479",
+        "reference_xyz_angstrom": [
+          12.438,
+          23.738,
+          26.498
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          13.036976972354012,
+          24.011892803259535,
+          26.572583527004106
+        ],
+        "deviation_angstrom": 0.6628373734092823
+      },
+      {
+        "reference_atom_name": "O1",
+        "reference_atom_site_id": "9124",
+        "prediction_atom_name": "O18",
+        "prediction_atom_site_id": "4484",
+        "reference_xyz_angstrom": [
+          11.237,
+          20.572,
+          27.017
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          11.45059548322167,
+          20.756853475597847,
+          27.11349210487471
+        ],
+        "deviation_angstrom": 0.298503876350802
+      },
+      {
+        "reference_atom_name": "O2",
+        "reference_atom_site_id": "9125",
+        "prediction_atom_name": "O19",
+        "prediction_atom_site_id": "4485",
+        "reference_xyz_angstrom": [
+          10.729,
+          20.058,
+          24.95
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          11.470641414922683,
+          20.384887820842067,
+          24.96725397502883
+        ],
+        "deviation_angstrom": 0.8106696832851787
+      }
+    ],
+    "diagnostic_stereo_unrestricted_mapping_count": 8,
+    "diagnostic_stereo_unrestricted_min_rmsd_angstrom": 0.714752161518816,
+    "diagnostic_stereo_unrestricted_rmsd_range_angstrom": [
+      0.714752161518816,
+      1.871582990867837
+    ],
+    "diagnostic_atom_mapping": [
+      {
+        "reference_atom_name": "C1",
+        "reference_atom_site_id": "9111",
+        "prediction_atom_name": "C20",
+        "prediction_atom_site_id": "4483",
+        "reference_xyz_angstrom": [
+          10.826,
+          20.933,
+          25.878
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          11.392294368178497,
+          21.149679698103213,
+          25.99365665986643
+        ],
+        "deviation_angstrom": 0.6172648264499135
+      },
+      {
+        "reference_atom_name": "C2",
+        "reference_atom_site_id": "9112",
+        "prediction_atom_name": "C29",
+        "prediction_atom_site_id": "4476",
+        "reference_xyz_angstrom": [
+          15.101,
+          25.781,
+          24.665
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          15.751057946248832,
+          25.963229224178633,
+          24.730240671877304
+        ],
+        "deviation_angstrom": 0.6782618733888828
+      },
+      {
+        "reference_atom_name": "C3",
+        "reference_atom_site_id": "9113",
+        "prediction_atom_name": "C30",
+        "prediction_atom_site_id": "4474",
+        "reference_xyz_angstrom": [
+          16.391,
+          24.988,
+          24.665
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          17.076173284694,
+          25.215251199039596,
+          24.714678299742864
+        ],
+        "deviation_angstrom": 0.7235837691578251
+      },
+      {
+        "reference_atom_name": "C4",
+        "reference_atom_site_id": "9114",
+        "prediction_atom_name": "C28",
+        "prediction_atom_site_id": "4475",
+        "reference_xyz_angstrom": [
+          16.472,
+          24.146,
+          23.393
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          17.263220489489683,
+          24.45093744119691,
+          23.417584568800294
+        ],
+        "deviation_angstrom": 0.848304843234498
+      },
+      {
+        "reference_atom_name": "C5",
+        "reference_atom_site_id": "9115",
+        "prediction_atom_name": "C27",
+        "prediction_atom_site_id": "4473",
+        "reference_xyz_angstrom": [
+          17.536,
+          25.99,
+          24.761
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          18.248215090553472,
+          26.172952996283662,
+          24.92212909456696
+        ],
+        "deviation_angstrom": 0.75278464329264
+      },
+      {
+        "reference_atom_name": "C6",
+        "reference_atom_site_id": "9116",
+        "prediction_atom_name": "C32",
+        "prediction_atom_site_id": "4481",
+        "reference_xyz_angstrom": [
+          10.455,
+          22.395,
+          25.628
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          11.148244952447548,
+          22.579023730979046,
+          25.450566518763104
+        ],
+        "deviation_angstrom": 0.7388747782414121
+      },
+      {
+        "reference_atom_name": "C7",
+        "reference_atom_site_id": "9117",
+        "prediction_atom_name": "C31",
+        "prediction_atom_site_id": "4482",
+        "reference_xyz_angstrom": [
+          9.619,
+          22.939,
+          26.769
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          9.920317652414214,
+          23.152741515180693,
+          26.067659268699117
+        ],
+        "deviation_angstrom": 0.7926894627467977
+      },
+      {
+        "reference_atom_name": "C8",
+        "reference_atom_site_id": "9118",
+        "prediction_atom_name": "C26",
+        "prediction_atom_site_id": "4480",
+        "reference_xyz_angstrom": [
+          11.677,
+          23.272,
+          25.42
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          12.379114157802602,
+          23.41578693234935,
+          25.53521269316651
+        ],
+        "deviation_angstrom": 0.7258876890869379
+      },
+      {
+        "reference_atom_name": "C9",
+        "reference_atom_site_id": "9119",
+        "prediction_atom_name": "C24",
+        "prediction_atom_site_id": "4486",
+        "reference_xyz_angstrom": [
+          12.039,
+          23.629,
+          24.126
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          12.805765354592566,
+          23.673437052547882,
+          24.19044491163716
+        ],
+        "deviation_angstrom": 0.7707508723825932
+      },
+      {
+        "reference_atom_name": "C10",
+        "reference_atom_site_id": "9120",
+        "prediction_atom_name": "C22",
+        "prediction_atom_site_id": "4487",
+        "reference_xyz_angstrom": [
+          13.148,
+          24.427,
+          23.874
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          13.893593775351192,
+          24.483688592092594,
+          23.961519993257316
+        ],
+        "deviation_angstrom": 0.7528501999306674
+      },
+      {
+        "reference_atom_name": "C11",
+        "reference_atom_site_id": "9121",
+        "prediction_atom_name": "C25",
+        "prediction_atom_site_id": "4477",
+        "reference_xyz_angstrom": [
+          13.9,
+          24.893,
+          24.944
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          14.586935294588326,
+          25.07485138822897,
+          25.023249477008314
+        ],
+        "deviation_angstrom": 0.7150038503099438
+      },
+      {
+        "reference_atom_name": "C12",
+        "reference_atom_site_id": "9122",
+        "prediction_atom_name": "C21",
+        "prediction_atom_site_id": "4478",
+        "reference_xyz_angstrom": [
+          13.554,
+          24.547,
+          26.246
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          14.156554011314817,
+          24.83595068638299,
+          26.327498703945153
+        ],
+        "deviation_angstrom": 0.6732056702505687
+      },
+      {
+        "reference_atom_name": "C13",
+        "reference_atom_site_id": "9123",
+        "prediction_atom_name": "C23",
+        "prediction_atom_site_id": "4479",
+        "reference_xyz_angstrom": [
+          12.438,
+          23.738,
+          26.498
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          13.036976972354012,
+          24.011892803259535,
+          26.572583527004106
+        ],
+        "deviation_angstrom": 0.6628373734092823
+      },
+      {
+        "reference_atom_name": "O1",
+        "reference_atom_site_id": "9124",
+        "prediction_atom_name": "O18",
+        "prediction_atom_site_id": "4484",
+        "reference_xyz_angstrom": [
+          11.237,
+          20.572,
+          27.017
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          11.45059548322167,
+          20.756853475597847,
+          27.11349210487471
+        ],
+        "deviation_angstrom": 0.298503876350802
+      },
+      {
+        "reference_atom_name": "O2",
+        "reference_atom_site_id": "9125",
+        "prediction_atom_name": "O19",
+        "prediction_atom_site_id": "4485",
+        "reference_xyz_angstrom": [
+          10.729,
+          20.058,
+          24.95
+        ],
+        "prediction_aligned_xyz_angstrom": [
+          11.470641414922683,
+          20.384887820842067,
+          24.96725397502883
+        ],
+        "deviation_angstrom": 0.8106696832851787
+      }
+    ],
+    "all_diagnostic_mappings": [
+      {
+        "rmsd_angstrom": 0.714752161518816,
+        "reference_to_prediction_indices": [
+          10,
+          3,
+          1,
+          2,
+          0,
+          8,
+          9,
+          7,
+          13,
+          14,
+          4,
+          5,
+          6,
+          11,
+          12
+        ]
+      },
+      {
+        "rmsd_angstrom": 1.0613708821205676,
+        "reference_to_prediction_indices": [
+          10,
+          3,
+          1,
+          2,
+          0,
+          8,
+          9,
+          7,
+          13,
+          14,
+          4,
+          5,
+          6,
+          12,
+          11
+        ]
+      },
+      {
+        "rmsd_angstrom": 1.161216473837058,
+        "reference_to_prediction_indices": [
+          10,
+          3,
+          1,
+          0,
+          2,
+          8,
+          9,
+          7,
+          13,
+          14,
+          4,
+          5,
+          6,
+          11,
+          12
+        ]
+      },
+      {
+        "rmsd_angstrom": 1.4014496766306461,
+        "reference_to_prediction_indices": [
+          10,
+          3,
+          1,
+          0,
+          2,
+          8,
+          9,
+          7,
+          13,
+          14,
+          4,
+          5,
+          6,
+          12,
+          11
+        ]
+      },
+      {
+        "rmsd_angstrom": 1.4316537109138767,
+        "reference_to_prediction_indices": [
+          10,
+          3,
+          1,
+          2,
+          0,
+          8,
+          9,
+          7,
+          6,
+          5,
+          4,
+          14,
+          13,
+          11,
+          12
+        ]
+      },
+      {
+        "rmsd_angstrom": 1.6325654182883593,
+        "reference_to_prediction_indices": [
+          10,
+          3,
+          1,
+          2,
+          0,
+          8,
+          9,
+          7,
+          6,
+          5,
+          4,
+          14,
+          13,
+          12,
+          11
+        ]
+      },
+      {
+        "rmsd_angstrom": 1.699171973252921,
+        "reference_to_prediction_indices": [
+          10,
+          3,
+          1,
+          0,
+          2,
+          8,
+          9,
+          7,
+          6,
+          5,
+          4,
+          14,
+          13,
+          11,
+          12
+        ]
+      },
+      {
+        "rmsd_angstrom": 1.871582990867837,
+        "reference_to_prediction_indices": [
+          10,
+          3,
+          1,
+          0,
+          2,
+          8,
+          9,
+          7,
+          6,
+          5,
+          4,
+          14,
+          13,
+          12,
+          11
+        ]
+      }
+    ],
+    "interpretation": "The S-conserving value uses all 15 heavy atoms, full graph mapping and carboxylate resonance equivalence after protein-only alignment. There is no ligand fit."
+  },
+  "heme": {
+    "named_heavy_atom_rmsd_angstrom": 0.550212090238517,
+    "atom_count": 43,
+    "ligand_or_heme_refit": false,
+    "Fe_position_deviation_angstrom": 0.7665788245954581,
+    "Fe_His_auth_A389_NE2_angstrom": {
+      "prediction": 2.868583987823958,
+      "reference": 2.1193274876715056
+    },
+    "Fe_porphyrin_N_distances_angstrom": {
+      "NA": {
+        "prediction": 2.0714143429309355,
+        "reference": 2.0164436515806705
+      },
+      "NB": {
+        "prediction": 2.0774724954376635,
+        "reference": 2.064325797930162
+      },
+      "NC": {
+        "prediction": 2.054459365453598,
+        "reference": 2.0193808457049416
+      },
+      "ND": {
+        "prediction": 2.0437695697167046,
+        "reference": 2.100953355027186
+      }
+    },
+    "interpretation": "Geometry of the supplied HEM model only; no oxidation-state or protonation inference.",
+    "planarity": {
+      "ring_atom_names": [
+        "CHA",
+        "CHB",
+        "CHC",
+        "CHD",
+        "NA",
+        "C1A",
+        "C2A",
+        "C3A",
+        "C4A",
+        "NB",
+        "C1B",
+        "C2B",
+        "C3B",
+        "C4B",
+        "NC",
+        "C1C",
+        "C2C",
+        "C3C",
+        "C4C",
+        "ND",
+        "C1D",
+        "C2D",
+        "C3D",
+        "C4D"
+      ],
+      "prediction_ring24": {
+        "atom_count": 24,
+        "rms_distance_to_best_plane_angstrom": 0.15515021102703822,
+        "max_distance_to_best_plane_angstrom": 0.28146248112887784,
+        "Fe_distance_to_plane_angstrom": 0.3633495066986295
+      },
+      "reference_ring24": {
+        "atom_count": 24,
+        "rms_distance_to_best_plane_angstrom": 0.1502971012448341,
+        "max_distance_to_best_plane_angstrom": 0.33974489609134695,
+        "Fe_distance_to_plane_angstrom": 0.21771427334627075
+      },
+      "prediction_N4": {
+        "atom_count": 4,
+        "rms_distance_to_best_plane_angstrom": 0.0034600745046942756,
+        "max_distance_to_best_plane_angstrom": 0.0034818593314843616,
+        "Fe_distance_to_plane_angstrom": 0.4169511528592654
+      },
+      "reference_N4": {
+        "atom_count": 4,
+        "rms_distance_to_best_plane_angstrom": 0.02247846389041567,
+        "max_distance_to_best_plane_angstrom": 0.022602279346635303,
+        "Fe_distance_to_plane_angstrom": 0.1217309345925262
+      },
+      "interpretation": "Ring puckering is comparable; Fe is farther out of the N4 plane and farther from His than in the reference. This is a material limitation of the heme coordination, not a fully validated catalytic geometry."
+    }
+  },
+  "contacts": {
+    "prediction_ibuprofen_protein": {
+      "scope": "heavy atoms of this ligand versus protein chain A only; no added hydrogens",
+      "minimum_distance_angstrom": 2.6440807570685125,
+      "heavy_atom_pair_counts": {
+        "3.0": 2,
+        "3.5": 7,
+        "4.0": 46,
+        "5.0": 173
+      },
+      "residue_minimum_distances_within_5_angstrom": [
+        {
+          "protein_atom": {
+            "atom_site_id": "2639",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "OH",
+            "auth_seq_id": "324",
+            "element": "O",
+            "input_position": 324,
+            "reference_auth_seq_id": "356"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4485",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "O19",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 2.6440807570685125
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "720",
+            "chain": "A",
+            "component": "ARG",
+            "atom_name": "NH2",
+            "auth_seq_id": "89",
+            "element": "N",
+            "input_position": 89,
+            "reference_auth_seq_id": "121"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4485",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "O19",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 2.7003866888651324
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2589",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG1",
+            "auth_seq_id": "318",
+            "element": "C",
+            "input_position": 318,
+            "reference_auth_seq_id": "350"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4479",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C23",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.4650106116720623
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4056",
+            "chain": "A",
+            "component": "ALA",
+            "atom_name": "CB",
+            "auth_seq_id": "496",
+            "element": "C",
+            "input_position": 496,
+            "reference_auth_seq_id": "528"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4484",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "O18",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 3.4878749548399814
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4019",
+            "chain": "A",
+            "component": "MET",
+            "atom_name": "O",
+            "auth_seq_id": "491",
+            "element": "O",
+            "input_position": 491,
+            "reference_auth_seq_id": "523"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4475",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C28",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.50539481315586
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4087",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "500",
+            "element": "C",
+            "input_position": 500,
+            "reference_auth_seq_id": "532"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4484",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "O18",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 3.564182593330482
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4050",
+            "chain": "A",
+            "component": "GLY",
+            "atom_name": "C",
+            "auth_seq_id": "495",
+            "element": "C",
+            "input_position": 495,
+            "reference_auth_seq_id": "527"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4474",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C30",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.589376115162634
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2905",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "CE1",
+            "auth_seq_id": "354",
+            "element": "C",
+            "input_position": 354,
+            "reference_auth_seq_id": "386"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4473",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C27",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.645711133290733
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2616",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "321",
+            "element": "C",
+            "input_position": 321,
+            "reference_auth_seq_id": "353"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4476",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C29",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.678871149401675
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2930",
+            "chain": "A",
+            "component": "TRP",
+            "atom_name": "CZ2",
+            "auth_seq_id": "356",
+            "element": "C",
+            "input_position": 356,
+            "reference_auth_seq_id": "388"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4473",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C27",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.7586965638902003
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2676",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "328",
+            "element": "C",
+            "input_position": 328,
+            "reference_auth_seq_id": "360"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4482",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C31",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.7888820403517443
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4079",
+            "chain": "A",
+            "component": "SER",
+            "atom_name": "CB",
+            "auth_seq_id": "499",
+            "element": "C",
+            "input_position": 499,
+            "reference_auth_seq_id": "531"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4478",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C21",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.844685556076075
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "687",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG1",
+            "auth_seq_id": "85",
+            "element": "C",
+            "input_position": 85,
+            "reference_auth_seq_id": "117"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4484",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "O18",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 3.979803481429705
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4025",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CA",
+            "auth_seq_id": "492",
+            "element": "C",
+            "input_position": 492,
+            "reference_auth_seq_id": "524"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4475",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C28",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.999436709037912
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2871",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CE1",
+            "auth_seq_id": "350",
+            "element": "C",
+            "input_position": 350,
+            "reference_auth_seq_id": "382"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4473",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C27",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.116933420423508
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2622",
+            "chain": "A",
+            "component": "SER",
+            "atom_name": "CB",
+            "auth_seq_id": "322",
+            "element": "C",
+            "input_position": 322,
+            "reference_auth_seq_id": "354"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4482",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C31",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.183771364164155
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2895",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "353",
+            "element": "C",
+            "input_position": 353,
+            "reference_auth_seq_id": "385"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4473",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C27",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.208986486245828
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3994",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CE2",
+            "auth_seq_id": "487",
+            "element": "C",
+            "input_position": 487,
+            "reference_auth_seq_id": "519"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4475",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "C28",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.44818547499989
+        }
+      ],
+      "vdw_overlap_threshold_angstrom": 0.4,
+      "candidate_overlap_count": 2,
+      "unexcluded_heavy_pairs_below_2_angstrom": 0,
+      "overlap_candidates": [
+        {
+          "ligand_atom": {
+            "atom_site_id": "4485",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "O19",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "protein_atom": {
+            "atom_site_id": "2639",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "OH",
+            "auth_seq_id": "324",
+            "element": "O",
+            "input_position": 324,
+            "reference_auth_seq_id": "356"
+          },
+          "distance_angstrom": 2.6440807570685125,
+          "vdw_overlap_angstrom": 0.45591924293148756,
+          "classification": "short_polar_contact_not_automatically_a_clash"
+        },
+        {
+          "ligand_atom": {
+            "atom_site_id": "4485",
+            "chain": "L",
+            "component": "LIG1",
+            "atom_name": "O19",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "protein_atom": {
+            "atom_site_id": "720",
+            "chain": "A",
+            "component": "ARG",
+            "atom_name": "NH2",
+            "auth_seq_id": "89",
+            "element": "N",
+            "input_position": 89,
+            "reference_auth_seq_id": "121"
+          },
+          "distance_angstrom": 2.7003866888651324,
+          "vdw_overlap_angstrom": 0.4496133111348679,
+          "classification": "short_polar_contact_not_automatically_a_clash"
+        }
+      ],
+      "excluded_expected_metal_coordination": [],
+      "interpretation": "VDW radii and 0.4 A overlap are broad flags; short polar contacts can be favorable. These are not validated clash scores or hydrogen-bond/energy calculations."
+    },
+    "reference_ibuprofen_protein": {
+      "scope": "heavy atoms of this ligand versus protein chain A only; no added hydrogens",
+      "minimum_distance_angstrom": 2.42420419931985,
+      "heavy_atom_pair_counts": {
+        "3.0": 2,
+        "3.5": 9,
+        "4.0": 46,
+        "5.0": 174
+      },
+      "residue_minimum_distances_within_5_angstrom": [
+        {
+          "protein_atom": {
+            "atom_site_id": "2667",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "OH",
+            "auth_seq_id": "356",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9125",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "O2",
+            "auth_seq_id": "601",
+            "element": "O"
+          },
+          "distance_angstrom": 2.42420419931985
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "728",
+            "chain": "A",
+            "component": "ARG",
+            "atom_name": "NE",
+            "auth_seq_id": "121",
+            "element": "N"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9124",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "O1",
+            "auth_seq_id": "601",
+            "element": "O"
+          },
+          "distance_angstrom": 2.971835964517556
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4117",
+            "chain": "A",
+            "component": "SER",
+            "atom_name": "OG",
+            "auth_seq_id": "531",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9115",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C5",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 3.3617645664144895
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2617",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG1",
+            "auth_seq_id": "350",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9123",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C13",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 3.3641281188444667
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4093",
+            "chain": "A",
+            "component": "ALA",
+            "atom_name": "CB",
+            "auth_seq_id": "528",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9124",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "O1",
+            "auth_seq_id": "601",
+            "element": "O"
+          },
+          "distance_angstrom": 3.4439745934022223
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4087",
+            "chain": "A",
+            "component": "GLY",
+            "atom_name": "C",
+            "auth_seq_id": "527",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9113",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C3",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 3.5812740749627086
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4124",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "532",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9124",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "O1",
+            "auth_seq_id": "601",
+            "element": "O"
+          },
+          "distance_angstrom": 3.7155754601407316
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "698",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG1",
+            "auth_seq_id": "117",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9124",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "O1",
+            "auth_seq_id": "601",
+            "element": "O"
+          },
+          "distance_angstrom": 3.7556332355542934
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4056",
+            "chain": "A",
+            "component": "MET",
+            "atom_name": "O",
+            "auth_seq_id": "523",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9114",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C4",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 3.7825115994534646
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4062",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CA",
+            "auth_seq_id": "524",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9114",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C4",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 3.8108026713541614
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2958",
+            "chain": "A",
+            "component": "TRP",
+            "atom_name": "CZ2",
+            "auth_seq_id": "388",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9115",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C5",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 3.8937047910698115
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2704",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "360",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9117",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C7",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 3.9197433589458393
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2644",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "353",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9112",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C2",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 4.00790069737263
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2934",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "CE2",
+            "auth_seq_id": "386",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9115",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C5",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 4.009138685553295
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2650",
+            "chain": "A",
+            "component": "SER",
+            "atom_name": "CB",
+            "auth_seq_id": "354",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9119",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C9",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 4.05769343346685
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "4031",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CE2",
+            "auth_seq_id": "519",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9114",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C4",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 4.452551852589703
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2899",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CE1",
+            "auth_seq_id": "382",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9115",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C5",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 4.785106163921548
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2923",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "385",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9115",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "C5",
+            "auth_seq_id": "601",
+            "element": "C"
+          },
+          "distance_angstrom": 4.869546693481847
+        }
+      ],
+      "vdw_overlap_threshold_angstrom": 0.4,
+      "candidate_overlap_count": 1,
+      "unexcluded_heavy_pairs_below_2_angstrom": 0,
+      "overlap_candidates": [
+        {
+          "ligand_atom": {
+            "atom_site_id": "9125",
+            "chain": "F",
+            "component": "IBP",
+            "atom_name": "O2",
+            "auth_seq_id": "601",
+            "element": "O"
+          },
+          "protein_atom": {
+            "atom_site_id": "2667",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "OH",
+            "auth_seq_id": "356",
+            "element": "O"
+          },
+          "distance_angstrom": 2.42420419931985,
+          "vdw_overlap_angstrom": 0.6757958006801501,
+          "classification": "short_polar_contact_not_automatically_a_clash"
+        }
+      ],
+      "excluded_expected_metal_coordination": [],
+      "interpretation": "VDW radii and 0.4 A overlap are broad flags; short polar contacts can be favorable. These are not validated clash scores or hydrogen-bond/energy calculations."
+    },
+    "prediction_heme_protein": {
+      "scope": "heavy atoms of this ligand versus protein chain A only; no added hydrogens",
+      "minimum_distance_angstrom": 2.438744204401109,
+      "heavy_atom_pair_counts": {
+        "3.0": 7,
+        "3.5": 29,
+        "4.0": 112,
+        "5.0": 447
+      },
+      "residue_minimum_distances_within_5_angstrom": [
+        {
+          "protein_atom": {
+            "atom_site_id": "1472",
+            "chain": "A",
+            "component": "THR",
+            "atom_name": "OG1",
+            "auth_seq_id": "181",
+            "element": "O",
+            "input_position": 181,
+            "reference_auth_seq_id": "213"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4524",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O1D",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 2.438744204401109
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2881",
+            "chain": "A",
+            "component": "ASN",
+            "atom_name": "ND2",
+            "auth_seq_id": "351",
+            "element": "N",
+            "input_position": 351,
+            "reference_auth_seq_id": "383"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4524",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O1D",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 2.844251348175825
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2942",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "NE2",
+            "auth_seq_id": "357",
+            "element": "N",
+            "input_position": 357,
+            "reference_auth_seq_id": "389"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4530",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "FE",
+            "auth_seq_id": "1",
+            "element": "FE"
+          },
+          "distance_angstrom": 2.868583987823958
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1450",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "O",
+            "auth_seq_id": "179",
+            "element": "O",
+            "input_position": 179,
+            "reference_auth_seq_id": "211"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4525",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O2D",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 2.9439727792389654
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1490",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "CE1",
+            "auth_seq_id": "183",
+            "element": "C",
+            "input_position": 183,
+            "reference_auth_seq_id": "215"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4500",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O1A",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 2.955045269264077
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2918",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "NE2",
+            "auth_seq_id": "355",
+            "element": "N",
+            "input_position": 355,
+            "reference_auth_seq_id": "387"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4521",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CAD",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.2425476492104166
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2137",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG1",
+            "auth_seq_id": "264",
+            "element": "C",
+            "input_position": 264,
+            "reference_auth_seq_id": "296"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4508",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CBB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.2779607252833283
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1388",
+            "chain": "A",
+            "component": "GLN",
+            "atom_name": "NE2",
+            "auth_seq_id": "172",
+            "element": "N",
+            "input_position": 172,
+            "reference_auth_seq_id": "204"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4490",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CHC",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.304490348238288
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1351",
+            "chain": "A",
+            "component": "ALA",
+            "atom_name": "O",
+            "auth_seq_id": "168",
+            "element": "O",
+            "input_position": 168,
+            "reference_auth_seq_id": "200"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4513",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CMC",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.376572994413123
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1425",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "CE1",
+            "auth_seq_id": "176",
+            "element": "C",
+            "input_position": 176,
+            "reference_auth_seq_id": "208"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4516",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "C1D",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.4465850975422034
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2900",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "O",
+            "auth_seq_id": "354",
+            "element": "O",
+            "input_position": 354,
+            "reference_auth_seq_id": "386"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4520",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CMD",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.450880373426468
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1459",
+            "chain": "A",
+            "component": "LYS",
+            "atom_name": "CA",
+            "auth_seq_id": "180",
+            "element": "C",
+            "input_position": 180,
+            "reference_auth_seq_id": "212"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4525",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O2D",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 3.454152964461765
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3413",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG2",
+            "auth_seq_id": "416",
+            "element": "C",
+            "input_position": 416,
+            "reference_auth_seq_id": "448"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4496",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CMA",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.5632281532621506
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2964",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "360",
+            "element": "C",
+            "input_position": 360,
+            "reference_auth_seq_id": "392"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4507",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CAB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.611924802207265
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3463",
+            "chain": "A",
+            "component": "GLN",
+            "atom_name": "NE2",
+            "auth_seq_id": "423",
+            "element": "N",
+            "input_position": 423,
+            "reference_auth_seq_id": "455"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4501",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O2A",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 3.6223772698464187
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3432",
+            "chain": "A",
+            "component": "ALA",
+            "atom_name": "CB",
+            "auth_seq_id": "419",
+            "element": "C",
+            "input_position": 419,
+            "reference_auth_seq_id": "451"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4501",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O2A",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 3.6886237757055143
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1377",
+            "chain": "A",
+            "component": "ALA",
+            "atom_name": "C",
+            "auth_seq_id": "171",
+            "element": "C",
+            "input_position": 171,
+            "reference_auth_seq_id": "203"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4515",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CBC",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.8175210830328106
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "960",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "OH",
+            "auth_seq_id": "117",
+            "element": "O",
+            "input_position": 117,
+            "reference_auth_seq_id": "149"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4524",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O1D",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "distance_angstrom": 3.821612775177516
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2998",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CZ",
+            "auth_seq_id": "364",
+            "element": "C",
+            "input_position": 364,
+            "reference_auth_seq_id": "396"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4508",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CBB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.894728519640362
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2923",
+            "chain": "A",
+            "component": "TRP",
+            "atom_name": "CB",
+            "auth_seq_id": "356",
+            "element": "C",
+            "input_position": 356,
+            "reference_auth_seq_id": "388"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4514",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CAC",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.901617738579729
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1415",
+            "chain": "A",
+            "component": "THR",
+            "atom_name": "OG1",
+            "auth_seq_id": "175",
+            "element": "O",
+            "input_position": 175,
+            "reference_auth_seq_id": "207"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4515",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CBC",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 3.9644426553300023
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2131",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD2",
+            "auth_seq_id": "263",
+            "element": "C",
+            "input_position": 263,
+            "reference_auth_seq_id": "295"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4506",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CMB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.115399761882193
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3391",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG1",
+            "auth_seq_id": "413",
+            "element": "C",
+            "input_position": 413,
+            "reference_auth_seq_id": "445"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4506",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CMB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.184281158681859
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3114",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "377",
+            "element": "C",
+            "input_position": 377,
+            "reference_auth_seq_id": "409"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4506",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CMB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.196766649826985
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3077",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CE2",
+            "auth_seq_id": "373",
+            "element": "C",
+            "input_position": 373,
+            "reference_auth_seq_id": "405"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4508",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CBB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.259757815369322
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2956",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "359",
+            "element": "C",
+            "input_position": 359,
+            "reference_auth_seq_id": "391"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4514",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CAC",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.34788160671378
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1361",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CE1",
+            "auth_seq_id": "169",
+            "element": "C",
+            "input_position": 169,
+            "reference_auth_seq_id": "201"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4507",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CAB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.446269697814113
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3104",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CD2",
+            "auth_seq_id": "376",
+            "element": "C",
+            "input_position": 376,
+            "reference_auth_seq_id": "408"
+          },
+          "ligand_atom": {
+            "atom_site_id": "4508",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "CBB",
+            "auth_seq_id": "1",
+            "element": "C"
+          },
+          "distance_angstrom": 4.770275788033644
+        }
+      ],
+      "vdw_overlap_threshold_angstrom": 0.4,
+      "candidate_overlap_count": 1,
+      "unexcluded_heavy_pairs_below_2_angstrom": 0,
+      "overlap_candidates": [
+        {
+          "ligand_atom": {
+            "atom_site_id": "4524",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "O1D",
+            "auth_seq_id": "1",
+            "element": "O"
+          },
+          "protein_atom": {
+            "atom_site_id": "1472",
+            "chain": "A",
+            "component": "THR",
+            "atom_name": "OG1",
+            "auth_seq_id": "181",
+            "element": "O",
+            "input_position": 181,
+            "reference_auth_seq_id": "213"
+          },
+          "distance_angstrom": 2.438744204401109,
+          "vdw_overlap_angstrom": 0.6612557955988909,
+          "classification": "short_polar_contact_not_automatically_a_clash"
+        }
+      ],
+      "excluded_expected_metal_coordination": [
+        {
+          "ligand_atom": {
+            "atom_site_id": "4530",
+            "chain": "H",
+            "component": "HEM",
+            "atom_name": "FE",
+            "auth_seq_id": "1",
+            "element": "FE"
+          },
+          "protein_atom": {
+            "atom_site_id": "2942",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "NE2",
+            "auth_seq_id": "357",
+            "element": "N",
+            "input_position": 357,
+            "reference_auth_seq_id": "389"
+          },
+          "distance_angstrom": 2.868583987823958,
+          "vdw_overlap_angstrom": 0.7814160121760421,
+          "classification": "expected_Fe_His_coordination_excluded_from_clash_counts"
+        }
+      ],
+      "interpretation": "VDW radii and 0.4 A overlap are broad flags; short polar contacts can be favorable. These are not validated clash scores or hydrogen-bond/energy calculations."
+    },
+    "reference_heme_protein": {
+      "scope": "heavy atoms of this ligand versus protein chain A only; no added hydrogens",
+      "minimum_distance_angstrom": 2.1193274876715056,
+      "heavy_atom_pair_counts": {
+        "3.0": 4,
+        "3.5": 28,
+        "4.0": 118,
+        "5.0": 452
+      },
+      "residue_minimum_distances_within_5_angstrom": [
+        {
+          "protein_atom": {
+            "atom_site_id": "2970",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "NE2",
+            "auth_seq_id": "389",
+            "element": "N"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9168",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "FE",
+            "auth_seq_id": "602",
+            "element": "FE"
+          },
+          "distance_angstrom": 2.1193274876715056
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1483",
+            "chain": "A",
+            "component": "THR",
+            "atom_name": "OG1",
+            "auth_seq_id": "213",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9162",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O1D",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "distance_angstrom": 2.5321307233237382
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2909",
+            "chain": "A",
+            "component": "ASN",
+            "atom_name": "ND2",
+            "auth_seq_id": "383",
+            "element": "N"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9162",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O1D",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "distance_angstrom": 2.9691557722692803
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2928",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "O",
+            "auth_seq_id": "386",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9153",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CBC",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.213993310509527
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1399",
+            "chain": "A",
+            "component": "GLN",
+            "atom_name": "NE2",
+            "auth_seq_id": "204",
+            "element": "N"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9143",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "C4B",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.2200402171401543
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2946",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "NE2",
+            "auth_seq_id": "387",
+            "element": "N"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9159",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CAD",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.2262034963715474
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1436",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "CE1",
+            "auth_seq_id": "208",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9154",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "C1D",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.346918134642675
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1362",
+            "chain": "A",
+            "component": "ALA",
+            "atom_name": "O",
+            "auth_seq_id": "200",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9151",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CMC",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.408133066651007
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1461",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "O",
+            "auth_seq_id": "211",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9163",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O2D",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "distance_angstrom": 3.445736641126246
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2992",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "392",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9145",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CAB",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.47165565688765
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1470",
+            "chain": "A",
+            "component": "LYS",
+            "atom_name": "CA",
+            "auth_seq_id": "212",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9163",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O2D",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "distance_angstrom": 3.573437840511571
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1501",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "CE1",
+            "auth_seq_id": "215",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9139",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O2A",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "distance_angstrom": 3.5775339271626767
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3491",
+            "chain": "A",
+            "component": "GLN",
+            "atom_name": "NE2",
+            "auth_seq_id": "455",
+            "element": "N"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9139",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O2A",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "distance_angstrom": 3.6413382155465825
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3460",
+            "chain": "A",
+            "component": "ALA",
+            "atom_name": "CB",
+            "auth_seq_id": "451",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9138",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O1A",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "distance_angstrom": 3.663633305886385
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3441",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG2",
+            "auth_seq_id": "448",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9132",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "C3A",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.667864910271368
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3143",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD2",
+            "auth_seq_id": "409",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9144",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CMB",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.8340310379547002
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3026",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CZ",
+            "auth_seq_id": "396",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9146",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CBB",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.9237958662499235
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1390",
+            "chain": "A",
+            "component": "ALA",
+            "atom_name": "CB",
+            "auth_seq_id": "203",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9153",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CBC",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.947170758910741
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "971",
+            "chain": "A",
+            "component": "TYR",
+            "atom_name": "OH",
+            "auth_seq_id": "149",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9162",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O1D",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "distance_angstrom": 3.959207749032625
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2951",
+            "chain": "A",
+            "component": "TRP",
+            "atom_name": "CB",
+            "auth_seq_id": "388",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9152",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CAC",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 3.9694276665534565
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3105",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CE2",
+            "auth_seq_id": "405",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9146",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CBB",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 4.070172232228017
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2151",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD2",
+            "auth_seq_id": "295",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9144",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CMB",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 4.143775331747609
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1426",
+            "chain": "A",
+            "component": "THR",
+            "atom_name": "OG1",
+            "auth_seq_id": "207",
+            "element": "O"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9153",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CBC",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 4.150563094328287
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "3419",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CG1",
+            "auth_seq_id": "445",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9144",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CMB",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 4.2883723019346185
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2984",
+            "chain": "A",
+            "component": "LEU",
+            "atom_name": "CD1",
+            "auth_seq_id": "391",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9151",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CMC",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 4.439508643983029
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "2156",
+            "chain": "A",
+            "component": "VAL",
+            "atom_name": "CB",
+            "auth_seq_id": "296",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9146",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CBB",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 4.526862158272549
+        },
+        {
+          "protein_atom": {
+            "atom_site_id": "1372",
+            "chain": "A",
+            "component": "PHE",
+            "atom_name": "CE1",
+            "auth_seq_id": "201",
+            "element": "C"
+          },
+          "ligand_atom": {
+            "atom_site_id": "9145",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "CAB",
+            "auth_seq_id": "602",
+            "element": "C"
+          },
+          "distance_angstrom": 4.652951214014607
+        }
+      ],
+      "vdw_overlap_threshold_angstrom": 0.4,
+      "candidate_overlap_count": 3,
+      "unexcluded_heavy_pairs_below_2_angstrom": 0,
+      "overlap_candidates": [
+        {
+          "ligand_atom": {
+            "atom_site_id": "9162",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "O1D",
+            "auth_seq_id": "602",
+            "element": "O"
+          },
+          "protein_atom": {
+            "atom_site_id": "1483",
+            "chain": "A",
+            "component": "THR",
+            "atom_name": "OG1",
+            "auth_seq_id": "213",
+            "element": "O"
+          },
+          "distance_angstrom": 2.5321307233237382,
+          "vdw_overlap_angstrom": 0.5678692766762619,
+          "classification": "short_polar_contact_not_automatically_a_clash"
+        },
+        {
+          "ligand_atom": {
+            "atom_site_id": "9168",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "FE",
+            "auth_seq_id": "602",
+            "element": "FE"
+          },
+          "protein_atom": {
+            "atom_site_id": "2968",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "CD2",
+            "auth_seq_id": "389",
+            "element": "C"
+          },
+          "distance_angstrom": 3.019076680046402,
+          "vdw_overlap_angstrom": 0.730923319953598,
+          "classification": "metal_radius_overlap_not_a_valid_covalent_clash_call"
+        },
+        {
+          "ligand_atom": {
+            "atom_site_id": "9168",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "FE",
+            "auth_seq_id": "602",
+            "element": "FE"
+          },
+          "protein_atom": {
+            "atom_site_id": "2969",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "CE1",
+            "auth_seq_id": "389",
+            "element": "C"
+          },
+          "distance_angstrom": 3.106893947337118,
+          "vdw_overlap_angstrom": 0.643106052662882,
+          "classification": "metal_radius_overlap_not_a_valid_covalent_clash_call"
+        }
+      ],
+      "excluded_expected_metal_coordination": [
+        {
+          "ligand_atom": {
+            "atom_site_id": "9168",
+            "chain": "G",
+            "component": "HEM",
+            "atom_name": "FE",
+            "auth_seq_id": "602",
+            "element": "FE"
+          },
+          "protein_atom": {
+            "atom_site_id": "2970",
+            "chain": "A",
+            "component": "HIS",
+            "atom_name": "NE2",
+            "auth_seq_id": "389",
+            "element": "N"
+          },
+          "distance_angstrom": 2.1193274876715056,
+          "vdw_overlap_angstrom": 1.5306725123284943,
+          "classification": "expected_Fe_His_coordination_excluded_from_clash_counts"
+        }
+      ],
+      "interpretation": "VDW radii and 0.4 A overlap are broad flags; short polar contacts can be favorable. These are not validated clash scores or hydrogen-bond/energy calculations."
+    },
+    "carboxyl_oxygen_contacts": [
+      {
+        "target": "Arg120, ARG auth A121 NE",
+        "prediction_ligand_atom": "O18",
+        "prediction_distance_angstrom": 3.0286616947093967
+      },
+      {
+        "target": "Arg120, ARG auth A121 NE",
+        "prediction_ligand_atom": "O19",
+        "prediction_distance_angstrom": 3.469284388011452
+      },
+      {
+        "target": "Arg120, ARG auth A121 NE",
+        "reference_ligand_atom": "O1",
+        "reference_distance_angstrom": 2.971835964517556
+      },
+      {
+        "target": "Arg120, ARG auth A121 NE",
+        "reference_ligand_atom": "O2",
+        "reference_distance_angstrom": 3.6740114316643067
+      },
+      {
+        "target": "Arg120, ARG auth A121 NH1",
+        "prediction_ligand_atom": "O18",
+        "prediction_distance_angstrom": 5.003037201380778
+      },
+      {
+        "target": "Arg120, ARG auth A121 NH1",
+        "prediction_ligand_atom": "O19",
+        "prediction_distance_angstrom": 4.624655909978601
+      },
+      {
+        "target": "Arg120, ARG auth A121 NH1",
+        "reference_ligand_atom": "O1",
+        "reference_distance_angstrom": 5.051939627509417
+      },
+      {
+        "target": "Arg120, ARG auth A121 NH1",
+        "reference_ligand_atom": "O2",
+        "reference_distance_angstrom": 5.081137963094488
+      },
+      {
+        "target": "Arg120, ARG auth A121 NH2",
+        "prediction_ligand_atom": "O18",
+        "prediction_distance_angstrom": 3.778123851132993
+      },
+      {
+        "target": "Arg120, ARG auth A121 NH2",
+        "prediction_ligand_atom": "O19",
+        "prediction_distance_angstrom": 2.7003866888651324
+      },
+      {
+        "target": "Arg120, ARG auth A121 NH2",
+        "reference_ligand_atom": "O1",
+        "reference_distance_angstrom": 3.784019027436303
+      },
+      {
+        "target": "Arg120, ARG auth A121 NH2",
+        "reference_ligand_atom": "O2",
+        "reference_distance_angstrom": 3.0074529090245115
+      },
+      {
+        "target": "Tyr355, TYR auth A356 OH",
+        "prediction_ligand_atom": "O18",
+        "prediction_distance_angstrom": 4.415677928857583
+      },
+      {
+        "target": "Tyr355, TYR auth A356 OH",
+        "prediction_ligand_atom": "O19",
+        "prediction_distance_angstrom": 2.6440807570685125
+      },
+      {
+        "target": "Tyr355, TYR auth A356 OH",
+        "reference_ligand_atom": "O1",
+        "reference_distance_angstrom": 4.552778162836401
+      },
+      {
+        "target": "Tyr355, TYR auth A356 OH",
+        "reference_ligand_atom": "O2",
+        "reference_distance_angstrom": 2.42420419931985
+      }
+    ]
+  },
+  "confidence": {
+    "reported_json": {
+      "confidence_score": 0.9491953253746033,
+      "ptm": 0.9645466804504395,
+      "iptm": 0.8230815529823303,
+      "ligand_iptm": 0.8230815529823303,
+      "protein_iptm": 0.0,
+      "complex_plddt": 0.9807237386703491,
+      "complex_iplddt": 0.9626196026802063,
+      "complex_pde": 1.0674701929092407,
+      "complex_ipde": 6.720974445343018,
+      "chains_ptm": {
+        "0": 0.9818093180656433,
+        "1": 0.9451259970664978,
+        "2": 0.9845186471939087
+      },
+      "pair_chains_iptm": {
+        "0": {
+          "0": 0.9818093180656433,
+          "1": 0.41480743885040283,
+          "2": 0.7902616262435913
+        },
+        "1": {
+          "0": 0.8283863663673401,
+          "1": 0.9451259970664978,
+          "2": 0.7654568552970886
+        },
+        "2": {
+          "0": 0.8423845767974854,
+          "1": 0.5292609930038452,
+          "2": 0.9845186471939087
+        }
+      }
+    },
+    "processed_chain_index_to_name": {
+      "0": "A",
+      "1": "L",
+      "2": "H"
+    },
+    "local": {
+      "A_protein": {
+        "n_tokens": 551,
+        "mean_plddt": 0.9848253726959229,
+        "min_plddt": 0.7798855900764465,
+        "max_plddt": 0.989954948425293
+      },
+      "L_ibuprofen": {
+        "n_tokens": 15,
+        "mean_plddt": 0.8814907073974609,
+        "min_plddt": 0.8109050393104553,
+        "max_plddt": 0.9477106332778931
+      },
+      "H_heme": {
+        "n_tokens": 43,
+        "mean_plddt": 0.9627822041511536,
+        "min_plddt": 0.741661548614502,
+        "max_plddt": 0.9887867569923401
+      },
+      "reference_pocket_to_ligand_pae_mean_angstrom": 7.756373882293701,
+      "ligand_to_reference_pocket_pae_mean_angstrom": 13.171053886413574,
+      "pocket_definition": "Reference protein chain A residues with any heavy atom within 5 A of reference ligand; no selection by prediction quality"
+    },
+    "interpretation": "Structural confidence is not a measured affinity, stereochemical guarantee, or empirical probability that this binding pose is correct."
+  },
+  "limitations": [
+    "One returned sample and one retrospectively known structure; no general model-quality inference.",
+    "Training exposure of the known reference structure is unresolved; this is not an independent benchmark.",
+    "Monomer with heme; no second protomer, crystallographic waters or glycans were predicted.",
+    "Input and original predicted coordinates agree on S chirality; no coordinates are repaired.",
+    "Heme Fe-His coordination differs materially from the experiment and is not approved as an accurate catalytic-geometry example.",
+    "Reference dictionary COOH and input COO- are compared with explicit heavy-atom/resonance normalization; this does not establish protonation.",
+    "No energies, affinity, inhibition or COX isoform selectivity are inferred.",
+    "Educational review is complete for this case; app integration and author acceptance remain separate."
+  ],
+  "comparison_with_first_run": {
+    "source": "docs/pilots/20261202T211155Z-d6261d9c/scientific-review.json",
+    "sha256": "a9b5119945327d90b9a9abfe2056da07d9b1d8f9eeaa98f221ecf5e3d6f6c79f",
+    "protein_ca_rmsd_angstrom": 0.25805502581128414,
+    "centroid_displacement_angstrom": 0.6469304325603016,
+    "stereo_ignored_diagnostic_rmsd_angstrom": 0.8056536119447284,
+    "chirality_respecting_pose_rmsd_angstrom": null,
+    "heme_named_heavy_atom_rmsd_angstrom": 0.5050394188539108,
+    "Fe_His_auth_A389_NE2_angstrom": 2.1619409331663064,
+    "interpretation": "The major improvement is S chirality. Not every geometric/confidence quantity improves. Baseline 0.806 A is not a valid S-pose RMSD and cannot support a percentage improvement claim."
+  },
+  "technical_validation": {
+    "technical_success": true,
+    "issues": []
+  },
+  "pose_check": {
+    "basic_pose_checks_passed": true,
+    "issues": [],
+    "geometry": {
+      "ligand_bond_lengths_angstrom": [
+        {
+          "atoms": [
+            "C27",
+            "C30"
+          ],
+          "distance_angstrom": 1.5277141615498628
+        },
+        {
+          "atoms": [
+            "C30",
+            "C28"
+          ],
+          "distance_angstrom": 1.5171072223478466
+        },
+        {
+          "atoms": [
+            "C30",
+            "C29"
+          ],
+          "distance_angstrom": 1.5217240136437353
+        },
+        {
+          "atoms": [
+            "C29",
+            "C25"
+          ],
+          "distance_angstrom": 1.493402453259
+        },
+        {
+          "atoms": [
+            "C25",
+            "C21"
+          ],
+          "distance_angstrom": 1.3940472159507367
+        },
+        {
+          "atoms": [
+            "C25",
+            "C22"
+          ],
+          "distance_angstrom": 1.399094496629874
+        },
+        {
+          "atoms": [
+            "C21",
+            "C23"
+          ],
+          "distance_angstrom": 1.4115915526100318
+        },
+        {
+          "atoms": [
+            "C23",
+            "C26"
+          ],
+          "distance_angstrom": 1.3653805107002228
+        },
+        {
+          "atoms": [
+            "C26",
+            "C32"
+          ],
+          "distance_angstrom": 1.4907637742781374
+        },
+        {
+          "atoms": [
+            "C26",
+            "C24"
+          ],
+          "distance_angstrom": 1.4341601076588344
+        },
+        {
+          "atoms": [
+            "C32",
+            "C31"
+          ],
+          "distance_angstrom": 1.489214897890832
+        },
+        {
+          "atoms": [
+            "C32",
+            "C20"
+          ],
+          "distance_angstrom": 1.5483963907862868
+        },
+        {
+          "atoms": [
+            "C20",
+            "O18"
+          ],
+          "distance_angstrom": 1.188167869031982
+        },
+        {
+          "atoms": [
+            "C20",
+            "O19"
+          ],
+          "distance_angstrom": 1.2823990590685879
+        },
+        {
+          "atoms": [
+            "C24",
+            "C22"
+          ],
+          "distance_angstrom": 1.375603448890704
+        }
+      ],
+      "flagged_bonds": [],
+      "flagged_ligand_nonbonded_pairs": [],
+      "ligand_protein_min_heavy_atom_distance_angstrom": 2.6440807570685125,
+      "ligand_protein_gross_overlap_count": 0,
+      "ligand_protein_gross_overlap_examples": [],
+      "limits_note": "Breite Warnschwellen für grobe Fehler dieses C/O-Liganden; kein vollständiger Geometrie-, Wasserstoff-, Häm-, Energie- oder Clash-Score."
+    }
+  },
+  "actual_geometry_sdf_export": {
+    "file": "predicted-ligand-original-geometry.sdf",
+    "format": "V3000",
+    "max_coordinate_delta_angstrom": 0.0,
+    "sha256": "3b061589c53ab8dea9e01fc3c04236be2d834ff06803ddfd01b5e9430649d2ec"
+  }
+}

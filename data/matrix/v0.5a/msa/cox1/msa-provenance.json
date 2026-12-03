@@ -1,0 +1,66 @@
+{
+  "a3m_files_in_order": [
+    {
+      "bytes": 5790425,
+      "path": "uniref.a3m",
+      "sha256": "3faba1c2d391c000f2662c41053265190561289d1a1cb26a3b32c7d2b7154878"
+    },
+    {
+      "bytes": 2972585,
+      "path": "bfd.mgnify30.metaeuk30.smag30.a3m",
+      "sha256": "6fc4015755e41bd8c3639f3162191d10c2bf6128112c0f4a07e7cc9e44a3c038"
+    }
+  ],
+  "compressed_csv": {
+    "bytes": 670333,
+    "encoding": "gzip, empty filename, mtime=0, compresslevel=9",
+    "path": "input_0.csv.gz",
+    "sha256": "da71fc045e7c2179b6c5535c4a86d843bef59f7331e6b9cc1e3b0e844379021b"
+  },
+  "contains_prediction": false,
+  "conversion": {
+    "algorithm": "Pinned Boltz run_mmseqs2 querygroup101, then main.compute_msa single-protein CSV conversion",
+    "aligned_width": 548,
+    "all_keys": -1,
+    "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+    "csv_line_endings": "LF, no final newline, matching upstream",
+    "deduplicated": false,
+    "lowercase_insertions_preserved": true,
+    "max_msa_seqs": 16384,
+    "paired_rows": 0,
+    "source_urls": [
+      "https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/src/boltz/data/msa/mmseqs2.py",
+      "https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/src/boltz/main.py",
+      "https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/src/boltz/data/const.py"
+    ],
+    "unpaired_rows_available": 14230,
+    "unpaired_rows_used": 14230
+  },
+  "csv": {
+    "bytes": 7896163,
+    "path": "msa/input_0.csv",
+    "sha256": "05f9fcb30a090ee44e14c537d47040d1d6b4c2bbc2808e9a758af428b73cc486"
+  },
+  "downloaded_utc": "2026-12-03T08:32:39.046060+00:00",
+  "mode": "env",
+  "network_status": "COMPLETE",
+  "protein": "Mus musculus COX-1, P22437 residues37–584",
+  "query_length": 548,
+  "query_sequence_sha256": "a1c8bba0399751bbbf52bfbab80e9d0f2e59f32f0dcb0d1dcafffde7cabbfd52",
+  "query_sha256": "a1c8bba0399751bbbf52bfbab80e9d0f2e59f32f0dcb0d1dcafffde7cabbfd52",
+  "schema": "cox-frozen-matrix-msa",
+  "schema_version": "0.5a",
+  "scope": "One frozen MSA reused for both COX-1 ligands. No structural coordinates, ligand pose or template is used.",
+  "server": "https://api.colabfold.com",
+  "source_archive": {
+    "bytes": 1027859,
+    "path": "source/out.tar.gz",
+    "sha256": "060a3b847503fdef6b42adb85504b8878ed9e2cd0be8ef1dc97e0d8d1e7c8a53"
+  },
+  "source_request": {
+    "bytes": 1195,
+    "path": "source/request.json",
+    "sha256": "4278f02b3d3a5e97a2d6be9d49d6ac5eb48f2657d9f27550e50ada5bf7afaa9a"
+  },
+  "ticket": "9b83a57149e0612e9eeabb2b6230ef5ec5aa005bd7758a5d67185b68997bb174"
+}

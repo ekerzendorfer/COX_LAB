@@ -1,0 +1,18 @@
+{
+  "bonds": 15,
+  "canonical_smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1",
+  "expected_cip": [
+    "S"
+  ],
+  "formal_charge": -1,
+  "formula": "C13H17O2-",
+  "heavy_atoms": 15,
+  "id": "L",
+  "name": "S-Ibuprofen-Carboxylat",
+  "protonation": {
+    "context_ph": 7.4,
+    "model_form": "carboxylate, formal charge -1",
+    "rationale": "Identical explicit protonation assumption to the original and guided COX-2 pilot, not inferred from X-ray hydrogen positions."
+  },
+  "smiles": "CC(C)Cc1ccc([C@H](C)C(=O)[O-])cc1"
+}
