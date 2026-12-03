@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <meta name="description" content="Zwei echte KI-Vorhersagen für Ibuprofen mit einer experimentellen COX-2-Struktur vergleichen: Molekülform, Bindungslage und Grenzen der Aussage. COX-LAB V0.4d.">
+  <title>COX-LAB · KI und Experiment vergleichen</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./web/styles.css">
+  <link rel="stylesheet" href="./web/comparison.css">
+  <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
+  <script type="module" src="./web/comparison-app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#vergleich">Zum Vergleich</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="COX-LAB Referenzlabor">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 10 29 17 17 31 11 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="10" r="4.3" fill="#3baec2"/><circle cx="29" cy="17" r="5" fill="#efb75b"/><circle cx="17" cy="31" r="4.3" fill="#3baec2"/></svg>
+        <span class="brand-name">COX<span>-LAB</span></span>
+      </a>
+      <div class="header-context"><span class="version-badge">V0.4d</span><span class="header-subtitle">KI &amp; Experiment</span></div>
+      <a class="button button-secondary comparison-back" href="./index.html">Zum Referenzlabor</a>
+    </div>
+  </header>
+  <main class="app-main" id="vergleich">
+    <section class="introduction">
+      <div>
+        <p class="eyebrow">KI-Ergebnisse hinterfragen</p>
+        <h1>Gut getroffen – aber stimmt auch das Molekül?</h1>
+        <p class="provenance">Maus-COX-2 <span aria-hidden="true">·</span> Ibuprofen <span aria-hidden="true">·</span> Zwei KI-Läufe und eine experimentelle Referenz</p>
+      </div>
+    </section>
+
+    <div class="comparison-intro">
+      <p>Die KI bekam zweimal denselben Auftrag: <strong>S-Ibuprofen im Protein anordnen.</strong> Im zweiten Lauf kamen zusätzliche Hilfen für die Molekülgeometrie hinzu. Prüfe, was im zweiten Ergebnis anders ist.</p>
+      <a href="#kurzerklaerung">Kurz erklärt: Was wurde verbessert?</a>
+    </div>
+
+    <nav class="source-switch" aria-label="Struktur für den Vergleich wählen">
+      <button type="button" data-dataset="experiment" data-comparison-data disabled aria-pressed="true">
+        <span class="source-number" aria-hidden="true">◇</span><span><strong>Experiment</strong><small>4PH9 · unsere Referenz</small></span>
+      </button>
+      <button type="button" data-dataset="run1" data-comparison-data disabled aria-pressed="false">
+        <span class="source-number" aria-hidden="true">1</span><span><strong>KI-Lauf 1</strong><small>R statt S · Fehlerbeispiel</small></span>
+      </button>
+      <button type="button" data-dataset="run2" data-comparison-data disabled aria-pressed="false">
+        <span class="source-number" aria-hidden="true">2</span><span><strong>KI-Lauf 2</strong><small>S-Form erhalten</small></span>
+      </button>
+    </nav>
+
+    <div class="laboratory comparison-laboratory">
+      <section class="viewer-card" aria-labelledby="comparison-view-title">
+        <div class="viewer-heading">
+          <div><h2 id="comparison-view-title">Experiment · 4PH9</h2><p id="comparison-view-description">Bindungstasche der experimentellen COX-2-Struktur.</p></div>
+          <span id="source-indicator" class="source-indicator experiment">Referenz</span>
+        </div>
+        <div class="comparison-view-options" aria-label="Ausschnitt wählen">
+          <button type="button" data-focus="pocket" data-comparison-graphics disabled aria-pressed="true">Bindungstasche</button>
+          <button type="button" data-focus="molecule" data-comparison-graphics disabled aria-pressed="false">Molekülform</button>
+          <button type="button" data-focus="overview" data-comparison-graphics disabled aria-pressed="false">Proteinübersicht</button>
+        </div>
+        <div class="viewer-stage">
+          <div id="comparison-viewer" role="img" aria-label="Interaktive Vergleichsansicht von Ibuprofen und COX-2. Alternative Bedienung mit den Schaltflächen unter der Ansicht."></div>
+          <div id="comparison-loading" class="viewer-overlay" role="status"><span class="loading-orbit" aria-hidden="true"></span><strong>Geprüfte Vergleichsdaten laden</strong><span>Die drei Strukturen werden im gemeinsamen Koordinatenrahmen vorbereitet.</span></div>
+          <div id="comparison-error" class="viewer-overlay error-state" role="alert" hidden><span class="error-symbol" aria-hidden="true">!</span><strong>Die 3D-Ansicht ist gerade nicht verfügbar.</strong><p id="comparison-error-text"></p><button class="button button-light" id="comparison-retry" type="button">Erneut laden</button></div>
+          <div id="comparison-atom-detail" class="atom-detail" role="status" aria-live="polite" hidden></div>
+          <div class="frame-note">Gleiche Blickrichtung beim Umschalten</div>
+        </div>
+        <div class="viewer-legend" aria-label="Farblegende">
+          <span><i id="active-ligand-color" class="legend-dot" aria-hidden="true"></i><span id="active-ligand-legend">Experiment · C-Atome</span></span>
+          <span><i class="legend-dot oxygen" aria-hidden="true"></i> O</span>
+          <span><i class="legend-dot nitrogen" aria-hidden="true"></i> N</span>
+          <span id="overlay-legend" hidden><i class="legend-line reference-overlay" aria-hidden="true"></i> Experiment · dünne Stäbe</span>
+          <span><i class="legend-line comparison-protein" aria-hidden="true"></i> Protein</span>
+          <span id="heme-legend" hidden><i class="legend-line heme" aria-hidden="true"></i> Häm</span>
+        </div>
+        <div class="camera-tools" aria-label="Ansicht steuern">
+          <div class="camera-group"><span class="tool-label" id="comparison-rotation-label">Drehen</span><div class="button-group" role="group" aria-labelledby="comparison-rotation-label">
+            <button type="button" data-rotate="left" data-comparison-graphics disabled aria-label="Molekül nach links drehen">Links</button>
+            <button type="button" data-rotate="right" data-comparison-graphics disabled aria-label="Molekül nach rechts drehen">Rechts</button>
+            <button type="button" data-rotate="up" data-comparison-graphics disabled aria-label="Molekül nach oben drehen">Oben</button>
+            <button type="button" data-rotate="down" data-comparison-graphics disabled aria-label="Molekül nach unten drehen">Unten</button>
+          </div></div>
+          <div class="camera-group"><span class="tool-label" id="comparison-zoom-label">Zoom</span><div class="button-group zoom-group" role="group" aria-labelledby="comparison-zoom-label">
+            <button id="comparison-zoom-out" type="button" data-comparison-graphics disabled aria-label="Molekül verkleinern">−</button>
+            <button id="comparison-zoom-in" type="button" data-comparison-graphics disabled aria-label="Molekül vergrößern">+</button>
+          </div></div>
+          <button id="comparison-reset" class="button button-reset" type="button" data-comparison-graphics disabled>Ansicht zurücksetzen</button>
+        </div>
+        <p class="interaction-hint">Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen · Atom anklicken für seine Bezeichnung</p>
+      </section>
+
+      <aside class="learning-panel comparison-panel" aria-label="Befund und Vergleich">
+        <section class="lesson-card result-card">
+          <p class="eyebrow">1 · Stimmt die Molekülform?</p>
+          <h2 id="chirality-title">S-Ibuprofen</h2>
+          <p id="chirality-explanation">Diese experimentelle Struktur dient als Vergleichsgrundlage.</p>
+          <p class="chirality-hint">S und R beschreiben zwei räumliche Anordnungen, die sich wie linke und rechte Hand unterscheiden. In der Ansicht „Molekülform“ markiert <strong>C*</strong> das Zentrum dieser Händigkeit. Wasserstoffatome sind nicht eingezeichnet.</p>
+          <hr>
+          <p class="eyebrow">2 · Wo liegt das Molekül?</p>
+          <p id="pose-metric" class="pose-metric">Experimentelle Referenz</p>
+          <p id="pose-explanation">Die KI-Modelle werden mit der Bindungslage in 4PH9 verglichen.</p>
+        </section>
+
+        <section class="display-card comparison-display">
+          <h2>Den Vergleich sichtbar machen</h2>
+          <label class="check-option"><input id="comparison-overlay" type="checkbox" checked disabled><span>Experimentelles Ibuprofen überlagern</span></label>
+          <p id="overlay-hint" class="field-hint">Wähle einen KI-Lauf, um die experimentelle Vergleichslage zusätzlich zu zeigen.</p>
+          <label class="check-option"><input id="comparison-labels" type="checkbox" checked data-comparison-data disabled><span>Beschriftungen zeigen</span></label>
+          <label class="check-option"><input id="comparison-dim" type="checkbox" checked data-comparison-data disabled><span>Protein im Taschenausschnitt zurücknehmen</span></label>
+        </section>
+
+        <section class="display-card comparison-contacts">
+          <p class="eyebrow">Genauer hinsehen</p>
+          <h2>Zwei Atomabstände vergleichen</h2>
+          <p class="contact-intro">Jeweils zum zugeordneten Sauerstoffatom der Carboxylgruppe. Wähle einen Abstand, um seine Linie zu sehen.</p>
+          <div id="comparison-contacts"></div>
+          <button id="comparison-clear-contact" class="button button-quiet" type="button" data-comparison-data disabled>Messlinie ausblenden</button>
+          <p class="field-hint">Linie und Messwert gehören immer zum <strong>aktiven Modell</strong>. Abstände sind keine Bindungsstärken. 1 Å = 0,1 nm.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section id="kurzerklaerung" class="comparison-explanation" aria-labelledby="explanation-title">
+      <div class="explanation-heading"><p class="eyebrow">3 · Was lernen wir daraus?</p><h2 id="explanation-title">Ein überzeugendes Bild ist noch kein geprüftes Ergebnis.</h2></div>
+      <div class="explanation-grid">
+        <article><span class="explanation-step">Lauf 1</span><h3>Räumlich nah, chemisch falsch</h3><p>Das Molekül landet nahe der experimentellen Lage. Seine Händigkeit ist jedoch <strong>R statt des vorgegebenen S</strong>. Die KI hat eine falsche Geometrie ausgegeben. Es wurde keine chemische Umwandlung von S zu R beobachtet.</p></article>
+        <article><span class="explanation-step">Lauf 2</span><h3>Zusätzliche Geometriehilfen</h3><p>Protein, Wirkstoff und Zufallsstartwert blieben gleich. Zusätzliche Regeln unterstützten während der Berechnung die Molekülgeometrie. In diesem Lauf blieb <strong>S erhalten</strong>; die Lage stimmt gut mit der Referenz überein. Das wurde anschließend geprüft.</p></article>
+        <article><span class="explanation-step">Unser Urteil</span><h3>Mehrere Dinge getrennt prüfen</h3><p>Die selbst eingeschätzte Sicherheit der KI war im zweiten Lauf nicht höher. Trotzdem wurde die Molekülform richtig. Auch Lauf 2 ist nicht fehlerfrei: <strong>Die Eisenkoordination im Häm weicht ab.</strong> Eine passende Wirkstofflage beweist keine Hemmstärke oder Medikamentensicherheit.</p></article>
+      </div>
+      <div class="comparison-task"><strong>Dein Auftrag</strong><p>Betrachte zuerst das Experiment, dann Lauf 1 und Lauf 2. Was kannst du beim Umschalten sehen? Was erfährst du erst durch die Chemieprüfung? Formuliere, warum Lauf 2 für unseren Vergleich besser geeignet ist und welche Aussage trotzdem offenbleibt.</p></div>
+      <details class="comparison-details">
+        <summary>Wie wird fair verglichen? Quellen und Grenzen</summary>
+        <p>Die Proteine wurden anhand derselben 549 Cα-Atome übereinandergelegt. Danach wurde die jeweilige Drehung und Verschiebung auf den ganzen KI-Komplex angewandt. Die Liganden wurden nicht noch einmal passend gedreht. Die Kamera bleibt beim Modellwechsel unverändert.</p>
+        <p><strong>0,71 Å RMSD</strong> ist eine zusammenfassende räumliche Abweichung der 15 Schweratome von Lauf 2. Mathematisch wird aus den quadrierten Atomabweichungen der Mittelwert gebildet und daraus die Wurzel gezogen. Einzelne Atome können stärker oder schwächer abweichen. Gleichwertige Atomzuordnungen und die Händigkeit wurden berücksichtigt. Für Lauf 1 gibt es wegen der falschen Händigkeit keinen gültigen S-Ibuprofen-Posevergleich.</p>
+        <p>Die Rechnungen behandeln jeweils eine Proteinuntereinheit und setzen für Ibuprofen die negativ geladene Carboxylatform voraus. In der Vergleichsansicht stehen diese Modelle neben Untereinheit A von 4PH9. Die gemessene Struktur stammt aus Röntgenbeugung und besitzt ebenfalls Unsicherheiten. Der Vergleich ist kein unabhängiger allgemeiner Leistungstest des KI-Modells; mögliche Trainingskenntnis ist nicht ausgeschlossen.</p>
+        <p>Die zwei Messlinien verwenden in allen Modellen dieselben zugeordneten Atompaare. Die Namen des experimentellen und des vorhergesagten Sauerstoffatoms unterscheiden sich. Bei Lauf 1 dient diese Zuordnung nur der Veranschaulichung des Fehlerfalls.</p>
+        <p>Häm in Lauf 2: Der Abstand zwischen Eisen und dem koordinierenden Histidin-N beträgt etwa 2,87 Å; in 4PH9 etwa 2,12 Å (Quellrest A389, Atom NE2). Die Freigabe betrifft den gekennzeichneten Ibuprofen-Posevergleich, nicht eine vollständig korrekte Nachbildung des Enzymkomplexes.</p>
+        <ul class="comparison-sources">
+          <li><a href="https://www.rcsb.org/structure/4PH9" target="_blank" rel="noopener noreferrer">PDB 4PH9 · experimentelle Maus-COX-2-Referenz</a></li>
+          <li><a href="./docs/pilots/20261202T211155Z-d6261d9c/COX_Pilot_Nachpruefung_V0.4b2.md" target="_blank" rel="noopener">Nachprüfung des ersten Laufs</a></li>
+          <li><a href="./docs/pilots/20261203T080559Z-02e182a1/COX_Pilot_Nachpruefung_V0.4c.md" target="_blank" rel="noopener">Nachprüfung des zweiten Laufs</a></li>
+          <li><a href="./docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1.html" target="_blank" rel="noopener">Forschungsskriptum · Grundlagen und Wechselwirkungen</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="comparison-record" aria-labelledby="comparison-record-title">
+      <div><p class="eyebrow">Deine Schlussfolgerung</p><h2 id="comparison-record-title">Was überzeugt dich – und was prüfst du nach?</h2>
+        <label class="field-label" for="comparison-note">Deine Beobachtung und Begründung</label>
+        <textarea id="comparison-note" rows="4" maxlength="10000" placeholder="Lauf 2 ist für unseren Vergleich besser geeignet, weil … Offen bleibt …"></textarea>
+        <p id="comparison-note-status" class="field-hint" role="status">Die Notiz wird auf diesem Gerät im Browser gespeichert.</p>
+      </div>
+      <div class="comparison-downloads">
+        <button id="comparison-download-note" class="button button-primary" type="button" data-comparison-data disabled>Vergleichsprotokoll als Markdown</button>
+        <button id="comparison-download-image" class="button button-secondary" type="button" data-comparison-graphics disabled>Aktuelle Abbildung als PNG</button>
+        <button id="comparison-download-caption" class="button button-secondary" type="button" data-comparison-data disabled>Bildlegende als Text</button>
+        <p class="field-hint">Die Dateien nennen das gewählte Modell und seine Grenzen. Das Bild enthält eine Quellen- und Befundlegende.</p>
+      </div>
+    </section>
+    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.4d</span></footer>
+  </main>
+  <noscript><div class="noscript-message">Für den interaktiven Vergleich muss JavaScript aktiviert sein. Die <a href="./docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md">kurze Erklärung zu den beiden Läufen</a> bleibt lesbar.</div></noscript>
+</body>
+</html>

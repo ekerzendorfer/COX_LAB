@@ -1,0 +1,102 @@
+{
+  "run_id": "20261203T091200Z-4c7eb3dd",
+  "original_return_archive_sha256": "078bdc9652dc3268f8082c329cbe3cc1ae5bb713e3c22e95435d6285efca78a4",
+  "original_files": [
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/input_model_0.cif",
+      "original_return_path": "run/boltz_results_input/predictions/input/input_model_0.cif",
+      "bytes": 400313,
+      "sha256": "dee529a6c622916a5894c183fc879e761ab0690a38762ce566c8ba8f15bab2ce"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/confidence_input_model_0.json",
+      "original_return_path": "run/boltz_results_input/predictions/input/confidence_input_model_0.json",
+      "bytes": 895,
+      "sha256": "23e93fbbece594ccb37a83e3395e9d9b6210d49a396f479a5afae3981d7b9e11"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/plddt_input_model_0.npz",
+      "original_return_path": "run/boltz_results_input/predictions/input/plddt_input_model_0.npz",
+      "bytes": 2189,
+      "sha256": "6ed1ff3f38de5ecad91d2d968e4e6412bf179a57ab65ec944c41b0c5a27ee81f"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/processed-structure.npz",
+      "original_return_path": "run/boltz_results_input/processed/structures/input.npz",
+      "bytes": 11528,
+      "sha256": "7e5cc728ce160a017214acffd8b3e6561e97e7ff254937c3e4cef1d998989267"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/parsed-LIG1.sdf",
+      "original_return_path": "chemistry/parsed-LIG1.sdf",
+      "bytes": 2261,
+      "sha256": "9d1f86f23d5a05f5cf6d19820145b8e2d004dff75458dbd42f19f716905cd061"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/run-manifest.json",
+      "original_return_path": "run-manifest.json",
+      "bytes": 11934,
+      "sha256": "80f34cf406bddd121367a26b11d9d71cfb0c19d74a5d4b85ff14facfa1d7771c"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/runtime.json",
+      "original_return_path": "runtime.json",
+      "bytes": 4081,
+      "sha256": "2cc319e058c0cfd7305ee5056b2b31da28ef05e4efba77c99dbe0cfb5fc6724c"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/input.yaml",
+      "original_return_path": "input.yaml",
+      "bytes": 913,
+      "sha256": "1b8434d690bc55c18fd4c86650ec671083e64f00c66a618562a3682c82f2ecab"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/parser-check.json",
+      "original_return_path": "parser-check.json",
+      "bytes": 9502,
+      "sha256": "9017a5c4aaf7ed5170b3372d1945e0b69d95b1ba2b2254e98c8ade0fb601402d"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/boltz.log",
+      "original_return_path": "logs/boltz.log",
+      "bytes": 2404,
+      "sha256": "436ac2f1ff6dd10b3906326cb6c633588e5ba5fcb303075951ff7a2c935399e2"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/original-validation.json",
+      "original_return_path": "validation.json",
+      "bytes": 2706,
+      "sha256": "25feea8d2b6b658e43f0d05052a7bddfcc209a29834d385eba61c0bf9f6fb9c4"
+    },
+    {
+      "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/original-pose-check.json",
+      "original_return_path": "pose-check.json",
+      "bytes": 11344,
+      "sha256": "6afc9c2dd10192126ea02593e5bc458983376e20890fea107da3d29886f4370a"
+    }
+  ],
+  "reference": {
+    "source_url": "https://files.rcsb.org/download/3LN1.cif",
+    "metadata_url": "https://www.rcsb.org/structure/3LN1",
+    "retrieved": "2026-12-03",
+    "uncompressed_bytes": 1998451,
+    "uncompressed_sha256": "6e47073d8cc0fd0478265f4136d6310c1ed560ecc11d2117129c58ec6c5a7b30",
+    "repository_path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/3LN1.cif.gz",
+    "gzip_sha256": "0fd578d0b7e1cab9e07e4d85354c1477e3b4aa3b1fa93e48d560089f29ed39d8",
+    "compression": "gzip; mtime=0; decompression recovers exact retrieved bytes"
+  },
+  "review_script": "scripts/review_matrix_20261203.py",
+  "full_return_required_for_reproduction": true,
+  "note": "Large MSA, inventories, PAE/PDE and unused pickles remain in the unchanged uploaded archive; never executed. Source status fields remain unchanged.",
+  "verification": {
+    "original_archive_extracted_files_byte_equal_after_review": true,
+    "plain_and_gzip_reference_reproductions_byte_identical": true,
+    "independent_pose_rmsd_check": {
+      "method": "RDKit rdMolAlign.CalcRMS using the stored chemical mapping and already protein-aligned coordinates; no ligand fit",
+      "rmsd_angstrom": 0.5233632031944572,
+      "prediction_coordinates_unchanged_by_check": true
+    },
+    "gpu_from_original_runtime": "Tesla T4",
+    "review_script_sha256": "0859c3583051b4da99b66b23940f6c0c3fb47f536017add167e2052ba5bca508"
+  }
+}

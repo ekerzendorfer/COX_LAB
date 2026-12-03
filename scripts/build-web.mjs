@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
-const entries = ['index.html', 'web', 'vendor', 'assets', 'data', 'docs'];
+const entries = ['index.html', 'comparison.html', 'web', 'vendor', 'assets', 'data', 'docs'];
 
 // Verify the complete input set before replacing this generated directory.
 for (const entry of entries) await stat(join(root, entry));
@@ -15,4 +15,4 @@ await mkdir(output, { recursive: true });
 for (const entry of entries) {
   await cp(join(root, entry), join(output, entry), { recursive: true });
 }
-console.log('Built COX-LAB V0.4b in dist/ with SEK2 research guide and the unchanged V0.2a reference dataset.');
+console.log('Built COX-LAB V0.4d in dist/ with the reviewed KI comparison and the unchanged V0.2a reference dataset.');

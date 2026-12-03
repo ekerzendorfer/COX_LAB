@@ -1,0 +1,41 @@
+{
+  "app_version": "0.4d",
+  "date": "2026-12-03",
+  "environment": "Managed Sites local preview in available Chrome cloud browser",
+  "status": "data_and_text_workflow_verified_author_webgl_review_pending",
+  "automated_tests": {
+    "javascript": 38,
+    "python": 140,
+    "all_passed": true,
+    "new_comparison_javascript": 13,
+    "new_comparison_python": 7,
+    "viewer_scope": "Actual pinned 3Dmol parser and GLModel; scene/camera operations recorded by a narrow stub. This does not verify rendered WebGL pixels."
+  },
+  "verified_in_browser": [
+    "Reference laboratory links to the new comparison page and shows V0.4d",
+    "All three source choices update the active label, R/S finding, pose interpretation and own-model distances",
+    "First run remains R instead of S and shows no valid S-pose RMSD",
+    "Second run shows S retained and 0.71 angstrom RMSD with the heme limitation",
+    "Missing WebGL leaves source selection, text findings, contact values, note and text downloads usable",
+    "Comparison note survives a reload and uses a separate storage key from the reference research notebook",
+    "Actual Markdown and caption downloads complete; local file contents include the entered QA note, source run ID, own-model contacts and limitations",
+    "Standalone author checklist renders; selection and note appear in the generated feedback, and its actual text download completes",
+    "Temporary QA notes and checklist changes were cleared after the check"
+  ],
+  "responsive_layout": [
+    { "iframe_width": 320, "document_client_width": 305, "document_scroll_width": 305 },
+    { "iframe_width": 390, "document_client_width": 375, "document_scroll_width": 375 },
+    { "iframe_width": 768, "document_client_width": 753, "document_scroll_width": 753 }
+  ],
+  "responsive_method": "Actual iframe viewports with source selection, not touch-device emulation",
+  "graphics": {
+    "visual_verification": "blocked_by_missing_webgl_context_in_environment",
+    "reference_view_has_same_failure": true,
+    "observed_error": "Error creating WebGL context; 3Dmol cannot read clearDepth from null",
+    "rendered_comparison_geometry": "author_review_pending",
+    "rendered_png": "author_review_pending",
+    "camera_and_coordinate_contract": "Automated tests passed, including preserved full-precision XYZ, one common reference frame, no independent ligand fit, same camera during source/layer changes"
+  },
+  "author_acceptance": "pending",
+  "learner_evaluation": "not_performed"
+}

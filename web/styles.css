@@ -62,6 +62,11 @@ strong { font-weight: 680; }
 .info-button { margin-left: auto; flex-shrink: 0; }
 .info-icon, .note-mark { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border: 1.5px solid currentColor; border-radius: 50%; font-family: Georgia, serif; font-weight: 700; font-size: .8125rem; line-height: 1; flex-shrink: 0; }
 .app-main { max-width: 1600px; margin: 0 auto; padding: 28px 32px 18px; }
+.lab-section-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: -5px 0 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.lab-section-nav a { display: inline-flex; gap: 9px; align-items: center; padding: 8px 13px; border-radius: 8px; text-decoration: none; font-size: .9rem; font-weight: 650; color: #355a6d; min-height: 42px; }
+.lab-section-nav a[aria-current="page"] { color: #165f70; background: #e2f1f5; }
+.lab-section-nav a:hover { background: #e4eef3; }
+.lab-section-nav span { font-size: .66rem; text-transform: uppercase; letter-spacing: .05em; background: #dcedd8; color: #345b2c; padding: 2px 6px; border-radius: 4px; }
 .introduction { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
 .eyebrow, .lesson-kicker { font-size: .75rem; line-height: 1.35; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
 .provenance { display: flex; flex-wrap: wrap; column-gap: 10px; font-size: .9375rem; color: var(--muted); margin: 0; }
