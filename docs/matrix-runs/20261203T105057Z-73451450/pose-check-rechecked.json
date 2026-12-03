@@ -1,0 +1,206 @@
+{
+  "schema": "cox-matrix-pose-check",
+  "schema_version": "0.5a",
+  "status": "passed",
+  "basic_pose_checks_passed": true,
+  "expected_ligand_cip": [
+    "S"
+  ],
+  "observed_ligand_cip": [
+    "S"
+  ],
+  "scientific_review": "pending",
+  "result_ready": false,
+  "app_import_ready": false,
+  "scope": "Originalkoordinaten des S-Ibuprofen-Carboxylat-Piloten: Molekülzuordnung, Händigkeit und grobe Geometriefehler. Keine Referenzüberlagerung, Bindungsenergie oder fachliche Freigabe.",
+  "versions": {
+    "rdkit": "2026.09.3",
+    "numpy": "2.3.5"
+  },
+  "checks": [
+    "Exakte Eingabeidentität der ausgewählten COX-Kombination geprüft.",
+    "15 Ligandenatome, Elemente, Ladung und Bindungsgraph eindeutig der S-Eingabe zugeordnet.",
+    "Händigkeit aus unveränderten Vorhersagekoordinaten neu bestimmt und geometrisch gegengeprüft.",
+    "Grobe Liganden-Geometriefehler und schwere Überschneidungen mit Protein-Schweratomen geprüft."
+  ],
+  "issues": [],
+  "source_sha256": {
+    "input.yaml": "a10cb582b35164e94867c6df3b66a1594b44c529b1e7bcefb56ab5490f6bf34d",
+    "parser-check.json": "d14eeedbd578b10e2b4cb0a23d68516adf3e102e9f787c48a4a0a455ea54f599",
+    "run/boltz_results_input/processed/structures/input.npz": "56e2ebfb7aaa1fb289628f7832e45f10841905fa6ccd3120b43b7d510998bf44",
+    "run/boltz_results_input/predictions/input/input_model_0.cif": "e023c65fb3005d5eb18cca45cd024b01ec5da8bab93163568409d4c20fc6b7d9",
+    "chemistry/parsed-LIG1.sdf": "b0482652e7b6ab029a3f98867d52486b266918b92fac92df5cdd122f28147ae6"
+  },
+  "screening_thresholds": {
+    "ligand_bond_min_angstrom": 0.9,
+    "ligand_bond_max_angstrom": 2.1,
+    "ligand_nonbonded_min_angstrom": 1.2,
+    "ligand_protein_gross_overlap_below_angstrom": 1.5,
+    "near_planar_normalized_determinant_below": 0.05
+  },
+  "mapping": {
+    "chain": "L",
+    "component": "LIG1",
+    "atom_names_in_graph_order": [
+      "C27",
+      "C30",
+      "C28",
+      "C29",
+      "C25",
+      "C21",
+      "C23",
+      "C26",
+      "C32",
+      "C31",
+      "C20",
+      "O18",
+      "O19",
+      "C24",
+      "C22"
+    ],
+    "stereocentre_atom": "C32",
+    "formal_charge": -1,
+    "heavy_atoms": 15,
+    "bonds": 15
+  },
+  "stereochemistry": {
+    "expected": "S",
+    "observed": "S",
+    "alternate_3d_assignment": "S",
+    "assignment_methods_agree": true,
+    "heavy_neighbours_in_priority_order": [
+      "C20",
+      "C26",
+      "C31"
+    ],
+    "input_geometry": {
+      "signed_heavy_vector_determinant_angstrom3": 2.5128880234040003,
+      "normalized_determinant": 0.7184220672732217
+    },
+    "predicted_geometry": {
+      "signed_heavy_vector_determinant_angstrom3": 2.3718169612759175,
+      "normalized_determinant": 0.6807859358414173
+    }
+  },
+  "geometry": {
+    "ligand_bond_lengths_angstrom": [
+      {
+        "atoms": [
+          "C27",
+          "C30"
+        ],
+        "distance_angstrom": 1.5334315142516153
+      },
+      {
+        "atoms": [
+          "C30",
+          "C28"
+        ],
+        "distance_angstrom": 1.5158384424139666
+      },
+      {
+        "atoms": [
+          "C30",
+          "C29"
+        ],
+        "distance_angstrom": 1.4996788838281347
+      },
+      {
+        "atoms": [
+          "C29",
+          "C25"
+        ],
+        "distance_angstrom": 1.4938840478765416
+      },
+      {
+        "atoms": [
+          "C25",
+          "C21"
+        ],
+        "distance_angstrom": 1.4020552723056248
+      },
+      {
+        "atoms": [
+          "C25",
+          "C22"
+        ],
+        "distance_angstrom": 1.410476282856256
+      },
+      {
+        "atoms": [
+          "C21",
+          "C23"
+        ],
+        "distance_angstrom": 1.3897285694695931
+      },
+      {
+        "atoms": [
+          "C23",
+          "C26"
+        ],
+        "distance_angstrom": 1.4017257184271101
+      },
+      {
+        "atoms": [
+          "C26",
+          "C32"
+        ],
+        "distance_angstrom": 1.5101518114745955
+      },
+      {
+        "atoms": [
+          "C26",
+          "C24"
+        ],
+        "distance_angstrom": 1.41273789890411
+      },
+      {
+        "atoms": [
+          "C32",
+          "C31"
+        ],
+        "distance_angstrom": 1.5033137568052783
+      },
+      {
+        "atoms": [
+          "C32",
+          "C20"
+        ],
+        "distance_angstrom": 1.5346182393676937
+      },
+      {
+        "atoms": [
+          "C20",
+          "O18"
+        ],
+        "distance_angstrom": 1.2448101881813145
+      },
+      {
+        "atoms": [
+          "C20",
+          "O19"
+        ],
+        "distance_angstrom": 1.2452527291678583
+      },
+      {
+        "atoms": [
+          "C24",
+          "C22"
+        ],
+        "distance_angstrom": 1.393669044142116
+      }
+    ],
+    "flagged_bonds": [],
+    "flagged_ligand_nonbonded_pairs": [],
+    "ligand_protein_min_heavy_atom_distance_angstrom": 2.632794405569869,
+    "ligand_protein_gross_overlap_count": 0,
+    "ligand_protein_gross_overlap_examples": [],
+    "limits_note": "Breite Warnschwellen für grobe Fehler dieses C/O-Liganden; kein vollständiger Geometrie-, Wasserstoff-, Häm-, Energie- oder Clash-Score."
+  },
+  "original_coordinates_unchanged": true,
+  "summary_de": "Die S-Konfiguration ist erhalten; die begrenzte Geometrieprüfung fand keine groben Fehler. Der Vergleich mit dem Experiment und die fachliche Freigabe stehen noch aus.",
+  "system": "cox1-ibuprofen",
+  "profile": "matrix-guided-v05a",
+  "input_sha256": "a10cb582b35164e94867c6df3b66a1594b44c529b1e7bcefb56ab5490f6bf34d",
+  "input_manifest_sha256": "556543ae4c03e0e6ea4c51ad34fd265dc805ec5a2116374974f1b3e8745198e9"
+}

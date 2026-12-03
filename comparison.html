@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <meta name="description" content="Zwei echte KI-Vorhersagen für Ibuprofen mit einer experimentellen COX-2-Struktur vergleichen: Molekülform, Bindungslage und Grenzen der Aussage. COX-LAB V0.4d.">
+  <meta name="description" content="KI und Experiment vergleichen, die Molekülform prüfen und eine ausdrücklich schematische Annäherung an die Bindungslage betrachten. COX-LAB V0.4e.">
   <title>COX-LAB · KI und Experiment vergleichen</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="stylesheet" href="./web/styles.css">
-  <link rel="stylesheet" href="./web/comparison.css">
+  <link rel="stylesheet" href="./web/comparison.css?v=0.4e">
   <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
-  <script type="module" src="./web/comparison-app.mjs"></script>
+  <script type="module" src="./web/comparison-app.mjs?v=0.4e"></script>
 </head>
 <body>
   <a class="skip-link" href="#vergleich">Zum Vergleich</a>
   <header class="app-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html" aria-label="COX-LAB Referenzlabor">
+      <a class="brand" href="./index.html?v=0.4e" aria-label="COX-LAB Referenzlabor">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 10 29 17 17 31 11 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="10" r="4.3" fill="#3baec2"/><circle cx="29" cy="17" r="5" fill="#efb75b"/><circle cx="17" cy="31" r="4.3" fill="#3baec2"/></svg>
         <span class="brand-name">COX<span>-LAB</span></span>
       </a>
-      <div class="header-context"><span class="version-badge">V0.4d</span><span class="header-subtitle">KI &amp; Experiment</span></div>
-      <a class="button button-secondary comparison-back" href="./index.html">Zum Referenzlabor</a>
+      <div class="header-context"><span class="version-badge">V0.4e</span><span class="header-subtitle">KI &amp; Experiment</span></div>
+      <a class="button button-secondary comparison-back" href="./index.html?v=0.4e">Zum Referenzlabor</a>
     </div>
   </header>
   <main class="app-main" id="vergleich">
@@ -66,7 +66,8 @@
           <div id="comparison-loading" class="viewer-overlay" role="status"><span class="loading-orbit" aria-hidden="true"></span><strong>Geprüfte Vergleichsdaten laden</strong><span>Die drei Strukturen werden im gemeinsamen Koordinatenrahmen vorbereitet.</span></div>
           <div id="comparison-error" class="viewer-overlay error-state" role="alert" hidden><span class="error-symbol" aria-hidden="true">!</span><strong>Die 3D-Ansicht ist gerade nicht verfügbar.</strong><p id="comparison-error-text"></p><button class="button button-light" id="comparison-retry" type="button">Erneut laden</button></div>
           <div id="comparison-atom-detail" class="atom-detail" role="status" aria-live="polite" hidden></div>
-          <div class="frame-note">Gleiche Blickrichtung beim Umschalten</div>
+          <div id="comparison-frame-note" class="frame-note">Gleiche Blickrichtung beim Umschalten</div>
+          <div id="approach-frame-caption" class="approach-frame-caption" hidden></div>
         </div>
         <div class="viewer-legend" aria-label="Farblegende">
           <span><i id="active-ligand-color" class="legend-dot" aria-hidden="true"></i><span id="active-ligand-legend">Experiment · C-Atome</span></span>
@@ -76,6 +77,19 @@
           <span><i class="legend-line comparison-protein" aria-hidden="true"></i> Protein</span>
           <span id="heme-legend" hidden><i class="legend-line heme" aria-hidden="true"></i> Häm</span>
         </div>
+        <section class="approach-panel" aria-labelledby="approach-title">
+          <div class="approach-heading"><span class="approach-tag">Optional</span><h2 id="approach-title">Die Bindungslage anschaulich erreichen</h2></div>
+          <p id="approach-caption" class="approach-caption">Endlage: experimentelles Strukturmodell. Bewegung: schematische Veranschaulichung.</p>
+          <p class="approach-explanation">Weg und Geschwindigkeit sind zur Veranschaulichung gestaltet. Der geöffnete Taschenausschnitt zeigt eine schematische Einsetzbewegung; die Wiedergabedauer ist keine molekulare Zeitangabe.</p>
+          <div class="approach-controls" role="group" aria-label="Schematische Annäherung steuern">
+            <button id="approach-start" class="button approach-primary" type="button" disabled>Bewegung zur Bindungslage zeigen</button>
+            <button id="approach-pause" class="button approach-secondary" type="button" disabled>Pause</button>
+            <button id="approach-end" class="button approach-secondary" type="button" disabled>Direkt zur Endlage</button>
+          </div>
+          <div class="approach-progress-row"><progress id="approach-progress" max="1" value="0" aria-label="Fortschritt der schematischen Wiedergabe"></progress><span id="approach-state">Statische Endlage</span></div>
+          <p id="approach-hint" class="approach-hint">Die Endlage ist bereits sichtbar. Die Animation startet nur auf deinen Klick.</p>
+          <p id="approach-reduced-motion" class="approach-hint" hidden>Dein Gerät bevorzugt reduzierte Bewegung. Die Endlage bleibt statisch; über die Startschaltfläche kannst du die Animation bewusst abspielen.</p>
+        </section>
         <div class="camera-tools" aria-label="Ansicht steuern">
           <div class="camera-group"><span class="tool-label" id="comparison-rotation-label">Drehen</span><div class="button-group" role="group" aria-labelledby="comparison-rotation-label">
             <button type="button" data-rotate="left" data-comparison-graphics disabled aria-label="Molekül nach links drehen">Links</button>
@@ -102,6 +116,7 @@
           <p class="eyebrow">2 · Wo liegt das Molekül?</p>
           <p id="pose-metric" class="pose-metric">Experimentelle Referenz</p>
           <p id="pose-explanation">Die KI-Modelle werden mit der Bindungslage in 4PH9 verglichen.</p>
+          <p id="approach-evidence-paused" hidden>Die gezeigte Zwischenposition ist gestaltet. Die Bewertung der gespeicherten Bindungslage erscheint wieder nach Ende der Wiedergabe.</p>
         </section>
 
         <section class="display-card comparison-display">
@@ -117,6 +132,7 @@
           <h2>Zwei Atomabstände vergleichen</h2>
           <p class="contact-intro">Jeweils zum zugeordneten Sauerstoffatom der Carboxylgruppe. Wähle einen Abstand, um seine Linie zu sehen.</p>
           <div id="comparison-contacts"></div>
+          <p id="comparison-contact-paused" class="field-hint" hidden>Messungen pausieren während der schematischen Bewegung – auch im angehaltenen Zwischenbild. „Direkt zur Endlage“ stellt die geprüften Abstände wieder bereit.</p>
           <button id="comparison-clear-contact" class="button button-quiet" type="button" data-comparison-data disabled>Messlinie ausblenden</button>
           <p class="field-hint">Linie und Messwert gehören immer zum <strong>aktiven Modell</strong>. Abstände sind keine Bindungsstärken. 1 Å = 0,1 nm.</p>
         </section>
@@ -160,7 +176,7 @@
         <p class="field-hint">Die Dateien nennen das gewählte Modell und seine Grenzen. Das Bild enthält eine Quellen- und Befundlegende.</p>
       </div>
     </section>
-    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.4d</span></footer>
+    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.4e</span></footer>
   </main>
   <noscript><div class="noscript-message">Für den interaktiven Vergleich muss JavaScript aktiviert sein. Die <a href="./docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md">kurze Erklärung zu den beiden Läufen</a> bleibt lesbar.</div></noscript>
 </body>

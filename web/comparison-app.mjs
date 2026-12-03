@@ -1,9 +1,10 @@
-import { createComparisonViewer } from './comparison-viewer.mjs';
+import { createComparisonViewer } from './comparison-viewer.mjs?v=0.4e';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.4e';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS,
   decodeComparison, datasetFor, comparisonContact, comparisonCopy,
   comparisonCaption, comparisonMarkdown,
-} from './comparison-data.mjs';
+} from './comparison-data.mjs?v=0.4e';
 import { formatDistance } from './reference.mjs';
 
 const DATA_URL = new URL('../data/comparison/v0.4d/comparison.json', import.meta.url);
@@ -21,6 +22,87 @@ let graphicsReady = false;
 let exporting = false;
 let generation = 0;
 let controller;
+const motionPreference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+const playback = createApproachPlayback({
+  onFrame: (progress) => {
+    viewer.setApproachProgress(progress);
+    $('approach-progress').value = progress;
+  },
+  onChange: () => { updateApproachUI(); setEnabled(); },
+  onFinish: () => {
+    viewer.endApproach();
+    if (!state.contactId) state.contactId = 'arg120';
+    render({ keepApproachState: true });
+    announce('Gespeicherte Endlage erreicht. Die echten Modellabstände und Exporte sind wieder verfügbar.');
+  },
+  onError: (error) => {
+    try { viewer?.endApproach(); } catch { /* Context loss is handled below. */ }
+    showGraphicsError(error);
+  },
+});
+
+function approachCaption() {
+  return state.datasetId === 'run1'
+    ? 'KI-Lauf 1 bleibt ein statisches Fehlerbeispiel mit R-Geometrie.'
+    : `Endlage: ${state.datasetId === 'experiment' ? 'experimentelles Strukturmodell' : 'KI-Vorhersage'}. Bewegung: schematische Veranschaulichung.`;
+}
+
+function updateApproachUI() {
+  const { phase, progress, active } = playback.getState();
+  const isErrorExample = state.datasetId === 'run1';
+  $('approach-caption').textContent = approachCaption();
+  $('approach-frame-caption').textContent = approachCaption();
+  $('approach-frame-caption').hidden = !active;
+  $('comparison-frame-note').textContent = active
+    ? 'Geöffneter Taschenausschnitt · schematische Einsetzbewegung'
+    : 'Gleiche Blickrichtung beim Umschalten';
+  $('comparison-viewer').dataset.approachActive = String(active);
+  $('approach-progress').value = progress;
+  $('approach-state').textContent = ({ running: 'Wiedergabe läuft', paused: 'Wiedergabe pausiert', complete: 'Endlage erreicht' })[phase] || 'Statische Endlage';
+  $('approach-pause').textContent = phase === 'paused' ? 'Fortsetzen' : 'Pause';
+  $('approach-start').textContent = phase === 'complete' || phase === 'paused' ? 'Wiederholen'
+    : motionPreference?.matches ? 'Bewegung trotzdem zeigen' : 'Bewegung zur Bindungslage zeigen';
+  $('approach-reduced-motion').hidden = !motionPreference?.matches || isErrorExample;
+  $('approach-hint').textContent = isErrorExample
+    ? 'Für Lauf 1 gibt es keine Animation. Vergleiche seine R-Geometrie statisch mit Experiment und Lauf 2; ein Umformen von R zu S wird nicht gezeigt.'
+    : !graphicsReady
+      ? 'Für die Bewegung wird die 3D-Ansicht benötigt. Die Befunde und Textprotokolle bleiben zugänglich.'
+      : active
+        ? 'Der Taschenausschnitt ist für die schematische Darstellung geöffnet. Messungen und Exporte pausieren bis zur Endlage. Ein Quellen- oder Ansichtswechsel beendet die Bewegung.'
+        : phase === 'complete'
+          ? 'Jetzt gelten wieder exakt die gespeicherten Atompositionen. Die sichtbare Messlinie gehört zu dieser Endlage.'
+          : 'Die Endlage ist bereits sichtbar. Die Animation startet nur auf deinen Klick.';
+  $('comparison-contacts').hidden = active;
+  $('comparison-contact-paused').hidden = !active;
+  $('pose-metric').hidden = active;
+  $('pose-explanation').hidden = active;
+  $('approach-evidence-paused').hidden = !active;
+  $('overlay-legend').hidden = active || !(state.overlay && state.datasetId !== 'experiment');
+  document.querySelector('.interaction-hint').textContent = active
+    ? 'Die Kamera bleibt während der Wiedergabe ruhig. Pause hält die Bewegung an; „Direkt zur Endlage“ zeigt das gespeicherte Modell.'
+    : 'Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen · Atom anklicken für seine Bezeichnung';
+}
+
+function cancelApproach() {
+  const wasActive = playback.getState().active;
+  if (wasActive) viewer?.endApproach();
+  playback.stop();
+}
+
+function startApproach() {
+  if (!dataReady || !graphicsReady || exporting || state.datasetId === 'run1') return;
+  try {
+    cancelApproach();
+    if (state.focus !== 'pocket') {
+      state.focus = 'pocket';
+      render({ resetCamera: true });
+    }
+    clearAtomDetail();
+    viewer.beginApproach();
+    playback.start();
+    if (playback.getState().active) announce('Schematische Bewegung gestartet. Die Endlage stammt aus dem ausgewählten Modell; Weg und Geschwindigkeit sind gestaltet.');
+  } catch (error) { showGraphicsError(error); }
+}
 
 function announce(message) {
   $('comparison-status').textContent = message;
@@ -32,14 +114,24 @@ function clearAtomDetail() {
 }
 
 function setEnabled() {
-  document.querySelectorAll('[data-comparison-data], .comparison-contact').forEach((element) => { element.disabled = !dataReady || exporting; });
+  const { active, phase } = playback.getState();
+  document.querySelectorAll('[data-comparison-data]').forEach((element) => { element.disabled = !dataReady || exporting; });
+  document.querySelectorAll('.comparison-contact').forEach((element) => { element.disabled = !dataReady || exporting || active; });
   document.querySelectorAll('[data-comparison-graphics]').forEach((element) => { element.disabled = !graphicsReady || exporting; });
-  $('comparison-overlay').disabled = !dataReady || exporting || state.datasetId === 'experiment';
-  $('comparison-clear-contact').disabled = !dataReady || exporting || !state.contactId || state.focus !== 'pocket';
+  document.querySelectorAll('[data-rotate], #comparison-zoom-in, #comparison-zoom-out').forEach((element) => { element.disabled = !graphicsReady || exporting || active; });
+  for (const id of ['comparison-labels', 'comparison-dim', 'comparison-download-note', 'comparison-download-caption']) {
+    $(id).disabled = !dataReady || exporting || active;
+  }
+  $('comparison-download-image').disabled = !graphicsReady || exporting || active;
+  $('comparison-overlay').disabled = !dataReady || exporting || active || state.datasetId === 'experiment';
+  $('comparison-clear-contact').disabled = !dataReady || exporting || active || !state.contactId || state.focus !== 'pocket';
+  $('approach-start').disabled = !graphicsReady || exporting || phase === 'running' || state.datasetId === 'run1';
+  $('approach-pause').disabled = !graphicsReady || exporting || !active;
+  $('approach-end').disabled = !graphicsReady || exporting || state.datasetId === 'run1';
 }
 
 function showAtomDetail(atom, datasetId) {
-  if (!dataReady || !graphicsReady) return;
+  if (!dataReady || !graphicsReady || playback.getState().active) return;
   const dataset = datasetFor(data, datasetId);
   const sourceAtom = dataset.byId.get(atom?.id);
   if (!sourceAtom) return;
@@ -69,10 +161,15 @@ function showAtomDetail(atom, datasetId) {
 
 function showGraphicsError(error) {
   graphicsReady = false;
+  if (playback.getState().active) {
+    try { viewer?.endApproach(); } catch { /* Lost WebGL context; no continued playback. */ }
+    playback.stop();
+  }
   $('comparison-loading').hidden = true;
   $('comparison-error').hidden = false;
   $('comparison-error-text').textContent = 'Der Browser kann das 3D-Modell gerade nicht darstellen. Die Quellen, Befunde und Atomabstände rechts bleiben auswählbar; deine Notiz und die Textdownloads funktionieren weiterhin.';
   clearAtomDetail();
+  updateApproachUI();
   setEnabled();
   announce('3D nicht verfügbar. Quellenwechsel, Messwerte, Notiz und Textdownloads bleiben nutzbar.');
   // Keep the failure available for developer diagnosis without replacing the
@@ -100,6 +197,7 @@ function updateContactButtons(dataset) {
     button.append(description, value);
     button.setAttribute('aria-label', `${contact.historical_id}, ${contact.protein_atom_name} zu Ibuprofen-${contact.ligand_atom_name}: ${formatDistance(contact.distance)} Å. ${comparisonCopy(dataset).title}.`);
     button.addEventListener('click', () => {
+      if (playback.getState().active) return;
       const resetCamera = state.focus !== 'pocket';
       state.contactId = contact.id;
       state.focus = 'pocket';
@@ -143,11 +241,15 @@ function updateText() {
   document.querySelector('.comparison-protein').parentElement.hidden = state.focus === 'molecule';
   $('comparison-viewer').setAttribute('aria-label', `${copy.title}. ${FOCUS_NAMES[state.focus]}. ${copy.chemistry}`);
   updateContactButtons(dataset);
+  updateApproachUI();
   setEnabled();
 }
 
-function render({ resetCamera = false } = {}) {
+function render({ resetCamera = false, keepApproachState = false } = {}) {
   if (!dataReady) return;
+  if (!keepApproachState) {
+    try { cancelApproach(); } catch (error) { showGraphicsError(error); }
+  }
   clearAtomDetail();
   updateText();
   if (graphicsReady) {
@@ -160,6 +262,7 @@ function render({ resetCamera = false } = {}) {
 }
 
 async function load() {
+  try { cancelApproach(); } catch { playback.stop(); }
   const currentGeneration = ++generation;
   controller?.abort();
   controller = new AbortController();
@@ -228,7 +331,7 @@ function restoreNote() {
     const raw = localStorage.getItem(NOTE_KEY);
     if (raw !== null) {
       const saved = JSON.parse(raw);
-      if (saved?.version === COMPARISON_VERSION && typeof saved.note === 'string') {
+      if (['0.4d', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
         $('comparison-note').value = saved.note.slice(0, 10000);
       }
     }
@@ -258,7 +361,8 @@ function downloadBlob(blob, filename) {
 }
 
 function downloadText(contents, extension, kind, mimeType = 'text/plain') {
-  downloadBlob(new Blob([contents, '\n'], { type: `${mimeType};charset=utf-8` }), `COX_LAB_V0.4d_${state.datasetId}_${kind}.${extension}`);
+  if (playback.getState().active) return;
+  downloadBlob(new Blob([contents, '\n'], { type: `${mimeType};charset=utf-8` }), `COX_LAB_V${COMPARISON_VERSION}_${state.datasetId}_${kind}.${extension}`);
 }
 
 function exportLines(dataset, exportState) {
@@ -280,7 +384,7 @@ function exportLines(dataset, exportState) {
 }
 
 async function downloadImage() {
-  if (!dataReady || !graphicsReady || exporting) return;
+  if (!dataReady || !graphicsReady || exporting || playback.getState().active) return;
   const exportState = { ...state };
   const dataset = datasetFor(data, exportState.datasetId);
   exporting = true;
@@ -292,7 +396,7 @@ async function downloadImage() {
     const binary = atob(image.slice('data:image/png;base64,'.length));
     const bytes = new Uint8Array(binary.length);
     for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-    downloadBlob(new Blob([bytes], { type: 'image/png' }), `COX_LAB_V0.4d_${exportState.datasetId}_${exportState.focus}.png`);
+    downloadBlob(new Blob([bytes], { type: 'image/png' }), `COX_LAB_V${COMPARISON_VERSION}_${exportState.datasetId}_${exportState.focus}.png`);
     announce(`PNG-Download für ${comparisonCopy(dataset).title} ausgelöst. Die ausführliche Bildlegende kannst du zusätzlich als Text speichern.`);
   } catch (error) {
     announce('Die Abbildung konnte nicht erstellt werden: ' + (error.message || 'Unbekannter Grafikfehler.'));
@@ -324,8 +428,7 @@ for (const [id, factor] of [['comparison-zoom-in', 1.18], ['comparison-zoom-out'
 }
 $('comparison-reset').addEventListener('click', () => {
   if (!graphicsReady) return;
-  clearAtomDetail();
-  try { viewer.resetView(); announce(`${FOCUS_NAMES[state.focus]}: Ausgangsblick wiederhergestellt.`); }
+  try { render({ resetCamera: true }); announce(`${FOCUS_NAMES[state.focus]}: statische Endlage und Ausgangsblick wiederhergestellt.`); }
   catch (error) { showGraphicsError(error); }
 });
 for (const [id, key] of [['comparison-overlay', 'overlay'], ['comparison-labels', 'showLabels'], ['comparison-dim', 'dimProtein']]) {
@@ -335,20 +438,56 @@ $('comparison-clear-contact').addEventListener('click', () => { state.contactId 
 $('comparison-retry').addEventListener('click', load);
 $('comparison-note').addEventListener('input', saveNote);
 $('comparison-download-note').addEventListener('click', () => {
-  if (!dataReady) return;
+  if (!dataReady || playback.getState().active) return;
   try {
     downloadText(comparisonMarkdown(data, state, $('comparison-note').value.slice(0, 10000)), 'md', 'Vergleichsprotokoll', 'text/markdown');
     announce('Vergleichsprotokoll mit deiner Notiz und den Quellen als Markdown heruntergeladen.');
   } catch (error) { announce('Das Protokoll konnte nicht erstellt werden: ' + error.message); }
 });
 $('comparison-download-caption').addEventListener('click', () => {
-  if (!dataReady) return;
+  if (!dataReady || playback.getState().active) return;
   try {
     downloadText(comparisonCaption(data, state), 'txt', 'Bildlegende');
     announce('Bildlegende für die aktuelle Auswahl als Text heruntergeladen.');
   } catch (error) { announce('Die Bildlegende konnte nicht erstellt werden: ' + error.message); }
 });
 $('comparison-download-image').addEventListener('click', downloadImage);
+$('approach-start').addEventListener('click', startApproach);
+$('approach-pause').addEventListener('click', () => {
+  if (playback.getState().phase === 'running') {
+    playback.pause();
+    announce('Schematische Bewegung pausiert. Das Zwischenbild ist keine berechnete Bindungslage.');
+  } else if (playback.getState().phase === 'paused') {
+    playback.resume();
+    announce('Schematische Bewegung wird fortgesetzt.');
+  }
+});
+$('approach-end').addEventListener('click', () => {
+  if (!graphicsReady || state.datasetId === 'run1') return;
+  if (playback.getState().active) playback.finish();
+  else {
+    state.focus = 'pocket';
+    if (!state.contactId) state.contactId = 'arg120';
+    render();
+    announce('Gespeicherte Endlage mit geprüftem Atomabstand. Es wurde keine Bewegung gestartet.');
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && playback.getState().phase === 'running') {
+    playback.pause();
+    announce('Wiedergabe beim Verlassen des Tabs pausiert. Du kannst sie bewusst fortsetzen oder direkt zur Endlage wechseln.');
+  }
+});
+window.addEventListener('pagehide', () => {
+  try { cancelApproach(); } catch { playback.stop(); }
+});
+window.addEventListener('beforeprint', () => {
+  if (playback.getState().active) playback.finish();
+});
+motionPreference?.addEventListener?.('change', () => {
+  if (motionPreference.matches && playback.getState().phase === 'running') playback.pause();
+  updateApproachUI();
+});
 
 if (typeof ResizeObserver === 'function') {
   const resizeObserver = new ResizeObserver(() => {
@@ -365,7 +504,7 @@ if (typeof ResizeObserver === 'function') {
 
 if (new URLSearchParams(location.search).get('qa') === '1') {
   Object.defineProperty(globalThis, '__COX_COMPARISON__', {
-    value: Object.freeze({ getDiagnostics: () => viewer?.getDiagnostics(), getState: () => ({ ...state }) }),
+    value: Object.freeze({ getDiagnostics: () => viewer?.getDiagnostics(), getState: () => ({ ...state }), getPlayback: () => playback.getState() }),
     writable: false, configurable: false,
   });
 }
