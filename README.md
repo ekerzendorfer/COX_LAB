@@ -4,11 +4,11 @@ Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstruktu
 
 ## V0.5e · Vier Quellen im KI-Vergleich und Lehrkräfteband
 
-**V0.5d ist vom Autor freigegeben:** „1–5 bestanden, V0.5d-Forschungsweg und
-AlphaFold-Vergleich freigegeben.“ Die Fassung wurde mit
-[PR #16](https://github.com/ekerzendorfer/COX_LAB/pull/16) auf `main` übernommen
-(Merge `f9bd48d43247127c008b953f85951ca40e06037c`).
-**V0.5e ist die neue Prüffassung; ihre Autorenabnahme ist noch offen.**
+**V0.5e ist vom Autor freigegeben:** „1–3 bestanden, V0.5e-KI-Vergleich und Lehrkräfteband freigegeben.“
+Die Fassung wurde mit [PR #17](https://github.com/ekerzendorfer/COX_LAB/pull/17)
+auf `main` übernommen (Merge `ce93663804400de921fc2e923139864a5eb65aa5`).
+Die Freigabe baut auf der bereits angenommenen V0.5d auf. Eine Erprobung mit
+einer Schulklasse ist weiterhin gesondert zu dokumentieren.
 
 Der Forschungsweg führt durch **Experiment → KI-Prüfung → COX-1/COX-2-Vergleich**.
 Im zweiten Bereich ist AlphaFold 3 jetzt direkt als vierte Quelle erreichbar:
@@ -28,21 +28,31 @@ beim Quellenwechsel erhalten. Notizen aus V0.5d bleiben lesbar.
 | [KI-Vergleich mit vier Quellen](comparison.html?v=0.5e) | R-Fehler, zweiten Boltz-Lauf und AlphaFold-Modell gemeinsam prüfen |
 | [Vergleichsmatrix](matrix.html?v=0.5e) | Zwei Enzyme, zwei Wirkstoffe und unabhängige Hemmungsdaten |
 | [AlphaFold-Exkurs](methods.html?v=0.5e) | Eingaben, alle fünf AF3-Ausgaben und beide Lagewerte vertiefen |
+| [Materialien & Downloads](materialien.html) | Feste Weblinks und Download-Schaltflächen für Lehrkräfteband und Forschungsskriptum |
+| [COX-LABOR im Online-Begleitkurs](https://ekerzendorfer.github.io/CHEMIE-MIT-KI-ONLINEKURS/proteinfaltung/cox-labor/) | Illustrierte Kursfassung mit Unterrichtsweg und fachlicher Vertiefung |
 | [HTML-Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.5e.html) | Drei gezielte Prüfgruppen für die Ergänzungen |
 | [Forschungsskriptum V1.2](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html) · [PDF](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf) | Freigegebene Grundlagen und Lernbegleitung für Schülerinnen und Schüler |
 | [Lehrkräfteband V1.0](docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.html) · [PDF](docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.pdf) · [Markdown](docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.md) · [Materialpaket](docs/unterricht/COX_LAB_Lehrkraefteband_V1.0_Material.zip) | Fachliche Vertiefung, sieben Abbildungen und ausführlicher Unterrichtsweg |
 | [Kurzer Forschungsweg V0.5e](docs/unterricht/COX_LAB_Forschungsweg_V0.5e.md) | Kompakte Orientierung für Lernende |
 | [Artikelübergabe V0.5e](docs/V0.5e_ARTIKEL_UEBERGABE.md) | Stand, Befunde, Quellen und Textvorschlag für Teil 3 |
+| [Kurzübergabe für den APP-HUB](docs/COX_LAB_APP_HUB_KURZUEBERGABE.md) | Kacheltitel, Kurztext, Zielgruppe und feste Verweise |
+| [Boltz-GUI unter Windows mit RTX 4070 SUPER](docs/berechnung/BOLTZ_GUI_Windows_RTX4070SUPER_Installationsweg.html) · [Markdown](docs/berechnung/BOLTZ_GUI_Windows_RTX4070SUPER_Installationsweg.md) | Geprüfter Quellstand, Installationsweg und Grenzen; noch kein lokaler GPU-Test |
 
-Die Links beziehen sich auf die bereitgestellte Fassung. Vor der Autorenprüfung
-muss im Kopf der App **V0.5e** stehen; ein Versionsparameter im Link allein
-veröffentlicht keine neue Fassung.
+Die Links beziehen sich auf die bereitgestellte Fassung **V0.5e**. Ein
+Versionsparameter im Link allein veröffentlicht keine neue Fassung.
+
+Der Autor meldete trotz Freigabe Probleme beim Herunterladen der im Chat
+angebotenen Dateien. Die öffentlichen Originaldateien (PDF, HTML, Markdown und
+ZIP) wurden mit HTTP 200 und bytegleichem Inhalt geprüft. Die
+[Materialseite](materialien.html) stellt feste Webadressen mit nativen
+Download-Schaltflächen bereit; die Downloadumgebung auf dem Gerät des Autors
+wurde damit nicht unabhängig geprüft.
 
 Der Lehrkräfteband ergänzt das Schüler-Skriptum. Er erläutert den medizinischen
 Zusammenhang, Protonierung und Wechselwirkungen, experimentelle und KI-basierte
 Strukturgewinnung sowie den Weg durch sämtliche Stationen. Vorschläge für die
 Unterrichtsplanung, Erwartungshorizonte und häufige Fehlvorstellungen unterstützen
-die erste Durchführung. Die Autorenprüfung des neuen Bandes bleibt offen; eine
+die erste Durchführung. Der Band ist mit V0.5e vom Autor freigegeben; eine
 Erprobung mit einer Klasse ist ein eigener nächster Schritt.
 
 ### AlphaFold als dokumentierte Fallstudie
