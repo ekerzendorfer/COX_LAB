@@ -1,4 +1,4 @@
-/** Keep learners' accepted V0.5c notes when the UI version changes. */
+/** Keep learners' accepted notes when the UI version changes. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +10,8 @@ for (const [page, versionName, currentVersion] of [
   ['comparison', 'COMPARISON_VERSION', COMPARISON_VERSION],
   ['matrix', 'MATRIX_VERSION', MATRIX_VERSION],
 ]) {
-  test(`${page}: restore a V0.5c note before saving an edited current-version note`, () => {
+  for (const previousVersion of ['0.5c', '0.5d']) {
+  test(`${page}: restore a V${previousVersion} note before saving an edited current-version note`, () => {
     const source = readFileSync(new URL(`../web/${page}-app.mjs`, import.meta.url), 'utf8');
     // Execute the real browser storage routines, including their compatibility
     // check. No copied whitelist or replacement implementation is used here.
@@ -20,7 +21,7 @@ for (const [page, versionName, currentVersion] of [
     const routines = source.slice(start, end);
     const noteKey = 'accepted-note-fixture';
     const previousNote = 'S-Ibuprofen bleibt S.\nEin kurzer Abstand belegt keine Hemmstärke.';
-    let stored = JSON.stringify({ version: '0.5c', note: previousNote });
+    let stored = JSON.stringify({ version: previousVersion, note: previousNote });
     let writes = 0;
     const elements = new Map([
       [`${page}-note`, { value: '' }],
@@ -50,4 +51,5 @@ for (const [page, versionName, currentVersion] of [
     assert.deepEqual(JSON.parse(stored), { version: currentVersion, note: editedNote });
     assert.equal(writes, 1);
   });
+  }
 }

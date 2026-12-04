@@ -1,6 +1,6 @@
-import { createMethodsViewer } from './methods-viewer.mjs?v=0.5d';
+import { createMethodsViewer } from './methods-viewer.mjs?v=0.5e';
 import { AF3_SHA256, COMPARISON_SHA256, DEFAULT_METHODS_STATE, METHOD_IDS, METHOD_NAMES, METHOD_COLORS,
-  decodeMethods, methodDataset, methodContact, methodCopy } from './methods-data.mjs?v=0.5d';
+  decodeMethods, methodDataset, methodContact, methodCopy } from './methods-data.mjs?v=0.5e';
 import { formatDistance } from './reference.mjs';
 
 const $ = (id) => document.getElementById(id);

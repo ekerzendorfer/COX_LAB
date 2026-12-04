@@ -1,0 +1,22 @@
+{
+  "schema": "cox-teacher-guide",
+  "version": "1.0",
+  "app_version": "0.5e",
+  "source": "COX_LAB_Lehrkraefteband_V1.0.md",
+  "source_sha256": "6c93843c62aa1e04560cb35b625e00a47f6c0ec30851023bb9528303de287d2b",
+  "pages": 30,
+  "figures": 7,
+  "chapters": 13,
+  "builder_sha256": "8a3aa8232d1cd2cb7690474ae570c7abe88cfa4d701183de082297ceba786b98",
+  "figure_manifest_sha256": "9795cfbdae556e7d7ed5d021f5ecb3b63eb693e385ec3e36535d8eefef77f5a6",
+  "artifacts": {
+    "COX_LAB_Lehrkraefteband_V1.0.pdf": {
+      "sha256": "c829c75dd6e38ef4b33c737af06c2bf23f194df07a32b1ca6ffe011b16233397",
+      "bytes": 1940444
+    },
+    "COX_LAB_Lehrkraefteband_V1.0.html": {
+      "sha256": "5d977595c0a9c3965da9292fccab3de0ca752c161a0da9d184db8f56082bcf8d",
+      "bytes": 2701773
+    }
+  }
+}

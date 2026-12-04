@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "app_version": "0.5e",
+  "date": "2026-12-04",
+  "generator": "scripts/build_teacher_figures.py",
+  "generator_sha256": "0e3877e69ce930fb405fbee23f4512b31bd1e9a31eec04bbef22cdb1f7457bb9",
+  "source_hashes": {
+    "data/comparison/v0.4d/comparison.json": "8632a4336d383b3476f852e625a976946dc7c028007369f0a5f846f34b2491d3",
+    "data/af3/v0.5d/af3.json": "a58484cf620e86a3b593665248bf8af1c507b67b6d5c5e8994b284f815fae772",
+    "assets/unterricht/ibuprofen_milieu_v1.png": "ffdca6c12e5c3a7c2fbec075a70b3aaad8100407e0729cdd1301c54f3c6f625f"
+  },
+  "interpretation": {
+    "01": "Original schematic, selected prostanoid functions; no quantitative biology.",
+    "02": "Unchanged chemically validated S-ibuprofen acid/carboxylate figure; no pocket protonation claim.",
+    "03": "Original schematic of distinct experimental and prediction workflows.",
+    "04": "Common orthographic projection of previously aligned atoms; no coordinates modified; no new fit.",
+    "05": "Exact selected same-source heavy-atom distances; no new geometry calculation assumptions.",
+    "06": "Warner et al. 1999 Table 1, COX1 and WHMA-COX2 only, micromolar; logarithmic axis.",
+    "07": "Teaching route, aligned with V0.5e; not an observed learner study."
+  },
+  "af3_notice": "This information is subject to AlphaFold Server Output Terms of Use found at https://alphafoldserver.com/output-terms. Figure 4 is a projection of the rigidly aligned complex; figure 5 uses distances without geometry change.",
+  "outputs": {
+    "01_cox_signalweg.png": "a9a5bd7d727040036d4e538e21b13b23fa43c6c0beb166563b27f4563d7b83ec",
+    "01_cox_signalweg.svg": "2d44787d84f5b38efddf8aecd9fbb7f305950f28f1e0952d344867d4a7a40fbd",
+    "02_ibuprofen_chemie.png": "ffdca6c12e5c3a7c2fbec075a70b3aaad8100407e0729cdd1301c54f3c6f625f",
+    "02_ibuprofen_chemie.svg": "a329d7c7881fa80aac77cdd5cb745e2aa9809f53c281801008e8646b63ba818c",
+    "03_strukturgewinnung.png": "ac84645fc84d97f315a6e62ac38ede208c6f8f1eb5a34af7684a740982577efa",
+    "03_strukturgewinnung.svg": "9351c30df9c2a804e33783857dcef0c35f8b027703f42dbe78ede1951d44af16",
+    "04_modellvergleich.png": "6cb04934a79b3c443cbea4bef1d21f0952f12ea5dc8bdfcd998159c16612bbdf",
+    "04_modellvergleich.svg": "d87fa6986bb14847fc428bceebb1d56898063da5425a1e092014fde7f724d598",
+    "05_kontaktabstaende.png": "313c5010c01b7cd898b274494c9e677e0da7d9dce60e6d17fc0f752f7b1dffa0",
+    "05_kontaktabstaende.svg": "ff359cfce3d710bdf6667afe7c24d93ada5074247ddee37d71239c41287a2496",
+    "06_hemmungsdaten.png": "57be73dbaaa962996f4efc03a4798c0c176d5c6d1b6da29b78ac2259fb3b2f2a",
+    "06_hemmungsdaten.svg": "ad1bfc7964b87985500fa474ca47e4afd92246f50a49601306b86d883e461642",
+    "07_forschungsweg.png": "444cc5365e59a19edb46cf3a7d074577c2f5acfc1703c70fd86935742b0b8e3a",
+    "07_forschungsweg.svg": "badb8e9e242fac8afab5e8f22de93aaa2e60e2b587972dc9e3befd6893d46cc3"
+  }
+}

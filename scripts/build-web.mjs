@@ -15,4 +15,4 @@ await mkdir(output, { recursive: true });
 for (const entry of entries) {
   await cp(join(root, entry), join(output, entry), { recursive: true });
 }
-console.log('Built COX-LAB V0.5d in dist/ with the guided research path, optional reviewed AF3 comparison and unchanged reference/Boltz data.');
+console.log('Built COX-LAB V0.5e in dist/ with the guided research path, integrated AF3 comparison and illustrated teacher guide and unchanged reference/Boltz data.');

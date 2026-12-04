@@ -1,5 +1,8 @@
-# Optional build dependencies for the printable learner guide.
-# External tools: Pandoc 3.1.11.1 and the Liberation Sans TrueType family.
+# Optional build dependencies for the printable learner and teacher guides.
+# External tools: Pandoc 3.1.11.1, Liberation Sans and DejaVu Sans TrueType fonts.
 # Figure builder: RDKit from requirements-data.txt and external Inkscape 1.4.
 # The browser application does not need these packages.
 reportlab==4.4.9
+matplotlib==3.10.8
+numpy==2.3.5
+Pillow==13.0.0

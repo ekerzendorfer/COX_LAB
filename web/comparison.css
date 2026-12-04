@@ -152,9 +152,28 @@
 }
 
 .comparison-help-links { display: flex; flex-direction: column; gap: 8px; flex: 0 1 24rem; }
+.comparison-help-links .comparison-method-link { padding: 9px 12px; border: 1px solid #bdafdc; border-radius: 8px; background: #f0ebfb; color: #513677; }
+.comparison-source-switch { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.comparison-source-switch button[data-dataset="af3"][aria-pressed="true"] { border-color: #7654a8; box-shadow: inset 0 0 0 1px #7654a8; background: #f4effb; color: #513677; }
+.source-indicator.af3 { color: #e2d5fa; background: #30243f; border-color: #8d71b1; }
+.result-card[data-active="af3"] { border-top-color: #9476bd; }
+.result-card[data-active="af3"] .pose-metric { color: #68478f; }
+.comparison-af3-context { margin-top: 12px; padding-top: 10px; border-top: 1px solid #ddd3ed; }
+.comparison-af3-context p { font-size: .875rem; line-height: 1.55; }
+.comparison-af3-context .comparison-af3-terms { font-size: .8125rem; }
+.comparison-four-findings { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.comparison-four-findings article:not(:last-child) { border-right: 0; padding-right: 0; }
+@media (max-width: 1000px) {
+  .comparison-source-switch { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .comparison-source-switch button { display: flex; text-align: left; gap: 9px; }
+  .comparison-source-switch .source-number { margin: 0; }
+  .comparison-four-findings { grid-template-columns: 1fr; }
+}
 
 /* Keep the optional illustration compact and give the molecule more space.
-   This is scoped to the three-source comparison, not the matrix viewer. */
+   This is scoped to the KI comparison, not the matrix viewer. */
 .comparison-viewer-card .viewer-stage { height: clamp(440px,calc(100dvh - 310px),700px); }
 .comparison-viewer-card .viewer-heading { padding: 17px 20px 0; }
 .comparison-viewer-card .comparison-view-options { padding-top: 10px; }

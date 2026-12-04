@@ -103,7 +103,7 @@ test('view file round-trip preserves the complete recorded scene and original re
   assert.equal(JSON.stringify(input), before);
 });
 
-for (const legacyVersion of ['0.3', '0.4a', '0.5b', '0.5c']) {
+for (const legacyVersion of ['0.3', '0.4a', '0.5b', '0.5c', '0.5d']) {
   test('accepted V' + legacyVersion + ' views remain usable after the learning-guide update', () => {
     const legacy = makeViewFile(reference, snapshot('B', 'tyr355', 'contacts'), when);
     legacy.app_version = legacyVersion;

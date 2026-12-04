@@ -1,7 +1,7 @@
 /** Separate decoder for the AF3 result: source identity and neutral chemistry stay intact. */
-import { decodeComparison } from './comparison-data.mjs?v=0.5d';
+import { decodeComparison } from './comparison-data.mjs?v=0.5e';
 
-export const METHODS_VERSION = '0.5d';
+export const METHODS_VERSION = '0.5e';
 export const METHOD_IDS = Object.freeze(['experiment', 'run2', 'af3']);
 export const METHOD_NAMES = Object.freeze({ experiment: 'Experiment', run2: 'Boltz-2', af3: 'AlphaFold 3' });
 export const METHOD_COLORS = Object.freeze({ experiment: '#f2bf5b', run2: '#8bddd4', af3: '#c4acf3' });

@@ -1,8 +1,8 @@
 /** Fixed coordinates, distinct sources; no docking, animation or ligand refit. */
 import { makeLigandSpecs } from './viewer.mjs';
-import { comparisonProteinSpecs } from './comparison-viewer.mjs?v=0.5d';
+import { comparisonProteinSpecs } from './comparison-viewer.mjs?v=0.5e';
 import { DEFAULT_METHODS_STATE, METHOD_COLORS, checkedMethodsState,
-  methodDataset, methodLigand, methodContact } from './methods-data.mjs?v=0.5d';
+  methodDataset, methodLigand, methodContact } from './methods-data.mjs?v=0.5e';
 import { formatDistance } from './reference.mjs';
 
 const COLORS = Object.freeze({ background: '#101b2a', protein: '#8cabb7',

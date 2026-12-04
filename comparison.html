@@ -4,57 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <meta name="description" content="KI und Experiment vergleichen, die Molekülform prüfen und eine ausdrücklich schematische Annäherung an die Bindungslage betrachten. COX-LAB V0.5d.">
+  <meta name="description" content="KI und Experiment vergleichen, die Molekülform prüfen und eine ausdrücklich schematische Annäherung an die Bindungslage betrachten. COX-LAB V0.5e.">
   <title>COX-LAB · KI und Experiment vergleichen</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
-  <link rel="stylesheet" href="./web/styles.css?v=0.5d">
-  <link rel="stylesheet" href="./web/comparison.css?v=0.5d">
+  <link rel="stylesheet" href="./web/styles.css?v=0.5e">
+  <link rel="stylesheet" href="./web/comparison.css?v=0.5e">
   <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
-  <script type="module" src="./web/comparison-app.mjs?v=0.5d"></script>
+  <script type="module" src="./web/comparison-app.mjs?v=0.5e"></script>
 </head>
 <body>
   <a class="skip-link" href="#vergleich">Zum Vergleich</a>
   <header class="app-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html?v=0.5d" aria-label="COX-LAB Referenzlabor">
+      <a class="brand" href="./index.html?v=0.5e" aria-label="COX-LAB Referenzlabor">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 10 29 17 17 31 11 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="10" r="4.3" fill="#3baec2"/><circle cx="29" cy="17" r="5" fill="#efb75b"/><circle cx="17" cy="31" r="4.3" fill="#3baec2"/></svg>
         <span class="brand-name">COX<span>-LAB</span></span>
       </a>
-      <div class="header-context"><span class="version-badge">V0.5d</span><span class="header-subtitle">KI &amp; Experiment</span></div>
-      <a class="button button-secondary comparison-back" href="./index.html?v=0.5d">Zum Referenzlabor</a>
+      <div class="header-context"><span class="version-badge">V0.5e</span><span class="header-subtitle">KI &amp; Experiment</span></div>
+      <a class="button button-secondary comparison-back" href="./index.html?v=0.5e">Zum Referenzlabor</a>
     </div>
   </header>
   <main class="app-main" id="vergleich">
     <nav class="lab-section-nav" aria-label="Forschungsweg durch COX-LAB">
-      <a href="./index.html?v=0.5d">1 · Experiment untersuchen</a>
-      <a href="./comparison.html?v=0.5d" aria-current="page">2 · KI-Ergebnisse prüfen</a>
-      <a href="./matrix.html?v=0.5d">3 · COX-1 und COX-2 vergleichen</a>
+      <a href="./index.html?v=0.5e">1 · Experiment untersuchen</a>
+      <a href="./comparison.html?v=0.5e" aria-current="page">2 · KI-Ergebnisse prüfen</a>
+      <a href="./matrix.html?v=0.5e">3 · COX-1 und COX-2 vergleichen</a>
     </nav>
     <section class="introduction">
       <div>
         <p class="eyebrow">KI-Ergebnisse hinterfragen</p>
         <h1>Gut getroffen – aber stimmt auch das Molekül?</h1>
-        <p class="provenance">Maus-COX-2 <span aria-hidden="true">·</span> Ibuprofen <span aria-hidden="true">·</span> Zwei KI-Läufe und eine experimentelle Referenz</p>
+        <p class="provenance">Maus-COX-2 <span aria-hidden="true">·</span> Ibuprofen <span aria-hidden="true">·</span> Drei KI-Läufe und eine experimentelle Referenz</p>
       </div>
     </section>
 
     <div class="comparison-intro">
-      <p>Die KI bekam zweimal denselben Auftrag: <strong>S-Ibuprofen im Protein anordnen.</strong> Im zweiten Lauf kamen zusätzliche Hilfen für die Molekülgeometrie hinzu. Prüfe, was im zweiten Ergebnis anders ist.</p>
+      <p>Zwei Boltz-2-Läufe zeigen, wie wichtig die <strong>richtige Molekülform</strong> ist. Vergleiche danach mit <strong>AlphaFold 3</strong> als zweitem KI-Verfahren. Achte auf die Bindungslage und auf die unterschiedlichen Eingabebedingungen.</p>
       <div class="comparison-help-links">
-        <a href="#kurzerklaerung">Kurz erklärt: Was wurde verbessert?</a>
+        <a class="comparison-method-link" href="./methods.html?v=0.5e">AlphaFold-Exkurs: den Methodenvergleich vertiefen →</a>
+        <a href="#kurzerklaerung">Kurz erklärt: Was unterscheidet die drei KI-Läufe?</a>
         <a href="./docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html#ki-und-experiment" target="_blank" rel="noopener">Hintergrund: Wie entstehen die Modelle? ↗</a>
       </div>
     </div>
 
-    <nav class="source-switch" aria-label="Struktur für den Vergleich wählen">
+    <nav class="source-switch comparison-source-switch" aria-label="Struktur für den Vergleich wählen">
       <button type="button" data-dataset="experiment" data-comparison-data disabled aria-pressed="true">
         <span class="source-number" aria-hidden="true">◇</span><span><strong>Experiment</strong><small>4PH9 · unsere Referenz</small></span>
       </button>
       <button type="button" data-dataset="run1" data-comparison-data disabled aria-pressed="false">
-        <span class="source-number" aria-hidden="true">1</span><span><strong>KI-Lauf 1</strong><small>R statt S · Fehlerbeispiel</small></span>
+        <span class="source-number" aria-hidden="true">1</span><span><strong>KI-Lauf 1</strong><small>Boltz-2 · R statt S</small></span>
       </button>
       <button type="button" data-dataset="run2" data-comparison-data disabled aria-pressed="false">
-        <span class="source-number" aria-hidden="true">2</span><span><strong>KI-Lauf 2</strong><small>S-Form erhalten</small></span>
+        <span class="source-number" aria-hidden="true">2</span><span><strong>KI-Lauf 2</strong><small>Boltz-2 · S-Form</small></span>
+      </button>
+      <button type="button" data-dataset="af3" data-comparison-data disabled aria-pressed="false">
+        <span class="source-number" aria-hidden="true">3</span><span><strong>KI-Lauf 3 · AlphaFold 3</strong><small>Servermodell 0 · S-Form</small></span>
       </button>
     </nav>
 
@@ -71,7 +75,7 @@
         </div>
         <div class="viewer-stage">
           <div id="comparison-viewer" role="img" aria-label="Interaktive Vergleichsansicht von Ibuprofen und COX-2. Alternative Bedienung mit den Schaltflächen unter der Ansicht."></div>
-          <div id="comparison-loading" class="viewer-overlay" role="status"><span class="loading-orbit" aria-hidden="true"></span><strong>Geprüfte Vergleichsdaten laden</strong><span>Die drei Strukturen werden im gemeinsamen Koordinatenrahmen vorbereitet.</span></div>
+          <div id="comparison-loading" class="viewer-overlay" role="status"><span class="loading-orbit" aria-hidden="true"></span><strong>Geprüfte Vergleichsdaten laden</strong><span>Die vier Strukturen werden im gemeinsamen Koordinatenrahmen vorbereitet.</span></div>
           <div id="comparison-error" class="viewer-overlay error-state" role="alert" hidden><span class="error-symbol" aria-hidden="true">!</span><strong>Die 3D-Ansicht ist gerade nicht verfügbar.</strong><p id="comparison-error-text"></p><button class="button button-light" id="comparison-retry" type="button">Erneut laden</button></div>
           <div id="comparison-atom-detail" class="atom-detail" role="status" aria-live="polite" hidden></div>
           <div id="comparison-frame-note" class="frame-note">Gleiche Blickrichtung beim Umschalten</div>
@@ -134,10 +138,15 @@
           <p id="pose-metric" class="pose-metric">Experimentelle Referenz</p>
           <p id="pose-explanation">Die KI-Modelle werden mit der Bindungslage in 4PH9 verglichen.</p>
           <p id="approach-evidence-paused" hidden>Die gezeigte Zwischenposition ist gestaltet. Die Bewertung der gespeicherten Bindungslage erscheint wieder nach Ende der Wiedergabe.</p>
+          <div id="comparison-af3-context" class="comparison-af3-context" hidden>
+            <p>„KI-Lauf 3“ bezeichnet hier das zusätzliche AlphaFold-Ergebnis. Gezeigt wird die erste ausgelieferte Datei, ausgewählt vor dem Vergleich mit dem Experiment.</p>
+            <p><a href="./methods.html?v=0.5e">Alle fünf Modelle, Sauerstoffzuordnung und Vorlagen im Exkurs ansehen →</a></p>
+            <p class="comparison-af3-terms">AlphaFold-Daten unterliegen den <a href="https://alphafoldserver.com/output-terms" target="_blank" rel="noopener noreferrer">AlphaFold Server Output Terms of Use</a>. Für die Anzeige wurde der ganze Komplex starr am Protein ausgerichtet; die innere Geometrie bleibt unverändert.</p>
+          </div>
           <div class="lesson-next" aria-label="Nächster Schritt im KI-Vergleich">
             <p id="comparison-next-hint">Sieh dir jetzt an, welches Ergebnis die KI im ersten Lauf erzeugt hat.</p>
             <button id="comparison-next-source" class="button button-primary" type="button" data-comparison-data disabled>KI-Lauf 1 prüfen</button>
-            <a id="comparison-next-section" class="button button-primary" href="./matrix.html?v=0.5d" hidden>Weiter: COX-1 und COX-2 vergleichen</a>
+            <a id="comparison-next-section" class="button button-primary" href="./matrix.html?v=0.5e" hidden>Weiter: COX-1 und COX-2 vergleichen</a>
           </div>
         </section>
 
@@ -163,23 +172,26 @@
 
     <section id="kurzerklaerung" class="comparison-explanation" aria-labelledby="explanation-title">
       <div class="explanation-heading"><p class="eyebrow">3 · Was lernen wir daraus?</p><h2 id="explanation-title">Ein überzeugendes Bild ist noch kein geprüftes Ergebnis.</h2></div>
-      <div class="explanation-grid">
+      <div class="explanation-grid comparison-four-findings">
         <article><span class="explanation-step">Lauf 1</span><h3>Räumlich nah, chemisch falsch</h3><p>Das Molekül landet nahe der experimentellen Lage. Seine Händigkeit ist jedoch <strong>R statt des vorgegebenen S</strong>. Die KI hat eine falsche Geometrie ausgegeben. Es wurde keine chemische Umwandlung von S zu R beobachtet.</p></article>
         <article><span class="explanation-step">Lauf 2</span><h3>Zusätzliche Geometriehilfen</h3><p>Protein, Wirkstoff und Zufallsstartwert blieben gleich. Zusätzliche Regeln unterstützten während der Berechnung die Molekülgeometrie. In diesem Lauf blieb <strong>S erhalten</strong>; die Lage stimmt gut mit der Referenz überein. Das wurde anschließend geprüft.</p></article>
+        <article><span class="explanation-step">Lauf 3 · AlphaFold 3</span><h3>Ein weiteres KI-Verfahren</h3><p>Auch hier bleibt <strong>S erhalten</strong>. Die gewählten Kontakte liegen bei diesem Modell näher am Experiment. AlphaFold erhielt jedoch neutrales Ibuprofen und Strukturvorlagen. Deshalb vergleichen wir konkrete Ergebnisse unter verschiedenen Bedingungen.</p></article>
         <article><span class="explanation-step">Unser Urteil</span><h3>Mehrere Dinge getrennt prüfen</h3><p>Die selbst eingeschätzte Sicherheit der KI war im zweiten Lauf nicht höher. Trotzdem wurde die Molekülform richtig. Auch Lauf 2 ist nicht fehlerfrei: <strong>Die Eisenkoordination im Häm weicht ab.</strong> Eine passende Wirkstofflage beweist keine Hemmstärke oder Medikamentensicherheit.</p></article>
       </div>
-      <div class="comparison-task"><strong>Dein Auftrag</strong><p>Betrachte zuerst das Experiment, dann Lauf 1 und Lauf 2. Was kannst du beim Umschalten sehen? Was erfährst du erst durch die Chemieprüfung? Formuliere, warum Lauf 2 für unseren Vergleich besser geeignet ist und welche Aussage trotzdem offenbleibt.</p></div>
+      <div class="comparison-task"><strong>Dein Auftrag</strong><p>Betrachte zuerst das Experiment und die beiden Boltz-Läufe, danach AlphaFold 3. Was fällt beim Umschalten auf? Was zeigt erst die Chemieprüfung? Begründe, warum Boltz-Lauf 2 besser geeignet ist als Lauf 1 und weshalb der zusätzliche AlphaFold-Vergleich keinen allgemeinen Modellsieger bestimmt.</p></div>
       <details class="comparison-details">
         <summary>Wie wird fair verglichen? Quellen und Grenzen</summary>
         <p>Die Proteine wurden anhand derselben 549 Cα-Atome übereinandergelegt. Danach wurde die jeweilige Drehung und Verschiebung auf den ganzen KI-Komplex angewandt. Die Liganden wurden nicht noch einmal passend gedreht. Die Kamera bleibt beim Modellwechsel unverändert.</p>
         <p><strong>0,71 Å RMSD</strong> ist eine zusammenfassende räumliche Abweichung der 15 Schweratome von Lauf 2. Mathematisch wird aus den quadrierten Atomabweichungen der Mittelwert gebildet und daraus die Wurzel gezogen. Einzelne Atome können stärker oder schwächer abweichen. Gleichwertige Atomzuordnungen und die Händigkeit wurden berücksichtigt. Für Lauf 1 gibt es wegen der falschen Händigkeit keinen gültigen S-Ibuprofen-Posevergleich.</p>
-        <p>Die Rechnungen behandeln jeweils eine Proteinuntereinheit und setzen für Ibuprofen die negativ geladene Carboxylatform voraus. In der Vergleichsansicht stehen diese Modelle neben Untereinheit A von 4PH9. Die gemessene Struktur stammt aus Röntgenbeugung und besitzt ebenfalls Unsicherheiten. Der Vergleich ist kein unabhängiger allgemeiner Leistungstest des KI-Modells; mögliche Trainingskenntnis ist nicht ausgeschlossen.</p>
+        <p>Die beiden Boltz-Rechnungen behandeln jeweils eine Proteinuntereinheit und setzen für Ibuprofen die negativ geladene Carboxylatform voraus. AlphaFold verwendet dieselbe Proteinsequenz, neutrales Ibuprofen und Strukturvorlagen. Auch die Sequenzalignments unterscheiden sich. In der Vergleichsansicht stehen diese Modelle neben Untereinheit A von 4PH9. Die gemessene Struktur stammt aus Röntgenbeugung und besitzt ebenfalls Unsicherheiten. Der Vergleich ist kein unabhängiger allgemeiner Leistungstest des KI-Modells; mögliche Trainingskenntnis ist nicht ausgeschlossen.</p>
+        <p>Bei AlphaFold-Modell 0 ergeben sich <strong>0,29 Å</strong> mit räumlich austauschbar zugeordnetem Sauerstoffpaar und <strong>0,85 Å</strong> bei strikter neutraler COOH-Zuordnung. Beide Werte verwenden dieselben Koordinaten. Alle fünf AlphaFold-Modelle und die vollständige Erklärung stehen im <a href="./methods.html?v=0.5e">Methodenexkurs</a>.</p>
         <p>Die zwei Messlinien verwenden in allen Modellen dieselben zugeordneten Atompaare. Die Namen des experimentellen und des vorhergesagten Sauerstoffatoms unterscheiden sich. Bei Lauf 1 dient diese Zuordnung nur der Veranschaulichung des Fehlerfalls.</p>
         <p>Häm in Lauf 2: Der Abstand zwischen Eisen und dem koordinierenden Histidin-N beträgt etwa 2,87 Å; in 4PH9 etwa 2,12 Å (Quellrest A389, Atom NE2). Die Freigabe betrifft den gekennzeichneten Ibuprofen-Posevergleich, nicht eine vollständig korrekte Nachbildung des Enzymkomplexes.</p>
         <ul class="comparison-sources">
           <li><a href="https://www.rcsb.org/structure/4PH9" target="_blank" rel="noopener noreferrer">PDB 4PH9 · experimentelle Maus-COX-2-Referenz</a></li>
           <li><a href="./docs/pilots/20261202T211155Z-d6261d9c/COX_Pilot_Nachpruefung_V0.4b2.md" target="_blank" rel="noopener">Nachprüfung des ersten Laufs</a></li>
           <li><a href="./docs/pilots/20261203T080559Z-02e182a1/COX_Pilot_Nachpruefung_V0.4c.md" target="_blank" rel="noopener">Nachprüfung des zweiten Laufs</a></li>
+          <li><a href="./docs/af3/20261204-cox2-ibuprofen/COX_AF3_Nachpruefung_20261204.md" target="_blank" rel="noopener">Nachprüfung aller fünf AlphaFold-Modelle</a></li>
           <li><a href="./docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html" target="_blank" rel="noopener">Forschungsskriptum · Grundlagen und Wechselwirkungen</a></li>
         </ul>
       </details>
@@ -199,10 +211,10 @@
       </div>
     </section>
     <section class="journey-continuation" aria-label="Forschungsweg fortsetzen">
-      <div><p class="eyebrow">Nächster Abschnitt</p><h2>Was unterscheidet COX-1 und COX-2?</h2><p>Übertrage deine Beobachtungen auf zwei Enzyme und zwei Wirkstoffe.</p><a class="button button-primary" href="./matrix.html?v=0.5d">Enzyme und Wirkstoffe vergleichen</a></div>
-      <details class="journey-optional"><summary>Zusätzlich: ein zweites KI-Verfahren</summary><p>Ein vorberechnetes AlphaFold-3-Ergebnis lässt sich mit Boltz-2 und dem Experiment vergleichen. Die Eingabebedingungen unterscheiden sich; das wird in der Ansicht erklärt.</p><a href="./methods.html?v=0.5d">AlphaFold 3 und Boltz-2 ansehen</a></details>
+      <div><p class="eyebrow">Nächster Abschnitt</p><h2>Was unterscheidet COX-1 und COX-2?</h2><p>Übertrage deine Beobachtungen auf zwei Enzyme und zwei Wirkstoffe.</p><a class="button button-primary" href="./matrix.html?v=0.5e">Enzyme und Wirkstoffe vergleichen</a></div>
+      <div class="journey-optional"><h3>Den AlphaFold-Vergleich vertiefen</h3><p>Der Exkurs erklärt die unterschiedlichen Eingaben und beide Lagewerte. Dort findest du auch alle fünf AlphaFold-Ergebnisse.</p><a href="./methods.html?v=0.5e">AlphaFold-Exkurs öffnen →</a></div>
     </section>
-    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.5d</span></footer>
+    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><a href="./docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.html" target="_blank" rel="noopener">Lehrkräfteband</a><span>COX-LAB · V0.5e</span></footer>
   </main>
   <noscript><div class="noscript-message">Für den interaktiven Vergleich muss JavaScript aktiviert sein. Die <a href="./docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md">kurze Erklärung zu den beiden Läufen</a> bleibt lesbar.</div></noscript>
 </body>
