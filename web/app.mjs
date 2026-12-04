@@ -1,7 +1,7 @@
 import { createMolecularViewer } from './viewer.mjs';
 import { getHotspots, getContactMeasurements, formatDistance } from './reference.mjs';
-import { createWorkspace } from './workspace-ui.mjs?v=0.4e.1';
-import { APP_VERSION } from './workspace.mjs?v=0.4e.1';
+import { createWorkspace } from './workspace-ui.mjs?v=0.5b';
+import { APP_VERSION } from './workspace.mjs?v=0.5b';
 
 const DATA_ROOT = new URL('../data/4ph9/0.2a/', import.meta.url);
 const FILES = {

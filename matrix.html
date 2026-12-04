@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <meta name="description" content="COX-1 und COX-2 mit Ibuprofen und Celecoxib vergleichen: vier geprüfte KI-Modelle, experimentelle Strukturen und eine eigene Frage nach Selektivität. COX-LAB V0.5b.">
+  <title>COX-LAB · Enzyme und Wirkstoffe vergleichen</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./web/styles.css">
+  <link rel="stylesheet" href="./web/comparison.css?v=0.5b">
+  <link rel="stylesheet" href="./web/matrix.css?v=0.5b">
+  <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
+  <script type="module" src="./web/matrix-app.mjs?v=0.5b"></script>
+</head>
+<body>
+  <a class="skip-link" href="#matrix">Zur Enzym-Wirkstoff-Matrix</a>
+  <header class="app-header"><div class="header-inner">
+    <a class="brand" href="./index.html?v=0.5b" aria-label="COX-LAB Referenzlabor">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 10 29 17 17 31 11 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="10" r="4.3" fill="#3baec2"/><circle cx="29" cy="17" r="5" fill="#efb75b"/><circle cx="17" cy="31" r="4.3" fill="#3baec2"/></svg>
+      <span class="brand-name">COX<span>-LAB</span></span>
+    </a>
+    <div class="header-context"><span class="version-badge">V0.5b</span><span class="header-subtitle">Enzyme &amp; Wirkstoffe</span></div>
+    <a class="matrix-guide-link" href="./docs/unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.html" target="_blank" rel="noopener">Lernbegleitung öffnen ↗</a>
+  </div></header>
+  <main class="app-main" id="matrix">
+    <nav class="lab-section-nav" aria-label="Bereich im COX-LAB">
+      <a href="./index.html?v=0.5b">Experiment untersuchen</a>
+      <a href="./comparison.html?v=0.5b">KI &amp; Experiment vergleichen</a>
+      <a href="./matrix.html?v=0.5b" aria-current="page">Enzyme &amp; Wirkstoffe <span>Neu</span></a>
+    </nav>
+    <section class="introduction matrix-introduction"><div>
+      <p class="eyebrow">Zwei Enzyme · zwei Wirkstoffe</p>
+      <h1>Ähnliche Taschen – unterschiedliche Hemmung?</h1>
+      <p class="matrix-lead">COX-1 und COX-2 sind verwandte Enzyme. Untersuche, wie Ibuprofen und Celecoxib in ihren Taschen liegen. Vergleiche anschließend, was ein Hemmungsversuch zusätzlich zeigen kann.</p>
+    </div></section>
+
+    <section class="matrix-selection" aria-labelledby="matrix-select-title">
+      <div class="matrix-select-intro"><p class="eyebrow">1 · Bindungslagen vergleichen</p><h2 id="matrix-select-title">Wähle eine Kombination</h2><p>Beginne mit COX-2 und S-Ibuprofen. Wechsle dann nur den Wirkstoff oder nur das Enzym. Die Blickrichtung bleibt dabei erhalten.</p><a href="#hemmung">Zu den Hemmungsdaten ↓</a></div>
+      <table class="matrix-table"><caption class="visually-hidden">Vier Kombinationen aus Enzym und Wirkstoff</caption><thead><tr><th scope="col">Enzym</th><th scope="col">S-Ibuprofen</th><th scope="col">Celecoxib</th></tr></thead><tbody>
+        <tr><th scope="row">COX-1</th><td><button type="button" class="case-button" data-case="cox1-ibuprofen" aria-pressed="false" disabled><strong>COX-1 · Ibuprofen</strong><small>Bindungslagen öffnen</small></button></td><td><button type="button" class="case-button" data-case="cox1-celecoxib" aria-pressed="false" disabled><strong>COX-1 · Celecoxib</strong><small>Bindungslagen öffnen</small></button></td></tr>
+        <tr><th scope="row">COX-2</th><td><button type="button" class="case-button" data-case="cox2-ibuprofen" aria-pressed="true" disabled><strong>COX-2 · Ibuprofen</strong><small>Unser Ausgangsbeispiel</small></button></td><td><button type="button" class="case-button" data-case="cox2-celecoxib" aria-pressed="false" disabled><strong>COX-2 · Celecoxib</strong><small>Bindungslagen öffnen</small></button></td></tr>
+      </tbody></table>
+    </section>
+    <div class="matrix-source-row">
+      <div class="source-switch matrix-source-switch" role="group" aria-label="Datenart der ausgewählten Kombination">
+        <button type="button" data-source="prediction" aria-pressed="true" disabled><span class="source-number" aria-hidden="true">KI</span><span><strong>KI-Modell</strong><small id="prediction-source-label">Maus · Boltz-2</small></span></button>
+        <button type="button" data-source="experiment" aria-pressed="false" disabled><span class="source-number" aria-hidden="true">◇</span><span><strong>Experiment</strong><small id="experiment-source-label">Maus · 4PH9</small></span></button>
+      </div>
+      <p id="species-note" class="species-note">Die vier KI-Modelle verwenden Maus-Enzyme. Die experimentellen COX-1-Vergleiche stammen vom Schaf, die COX-2-Vergleiche von der Maus.</p>
+    </div>
+
+    <div class="laboratory comparison-laboratory matrix-laboratory">
+      <section class="viewer-card" aria-labelledby="matrix-view-title">
+        <div class="viewer-heading"><div><h2 id="matrix-view-title">COX-2 · S-Ibuprofen</h2><p id="matrix-view-description">Geprüftes KI-Modell · Maus</p></div><span id="matrix-source-indicator" class="source-indicator prediction">KI-Modell</span></div>
+        <div class="comparison-view-options" aria-label="Ausschnitt wählen">
+          <button type="button" data-focus="pocket" disabled aria-pressed="true">Bindungstasche</button>
+          <button type="button" data-focus="molecule" disabled aria-pressed="false">Molekülform</button>
+          <button type="button" data-focus="overview" disabled aria-pressed="false">Proteinübersicht</button>
+        </div>
+        <div class="viewer-stage">
+          <div id="matrix-viewer" role="img" aria-label="Interaktive Ansicht der ausgewählten Enzym-Wirkstoff-Kombination. Die Tasten unter der Ansicht erlauben Drehen und Zoomen."></div>
+          <div id="matrix-loading" class="viewer-overlay" role="status"><span class="loading-orbit" aria-hidden="true"></span><strong>Vier Kombinationen vorbereiten</strong><span>KI-Modelle und experimentelle Strukturen werden geladen und geprüft.</span></div>
+          <div id="matrix-error" class="viewer-overlay error-state" role="alert" hidden><span class="error-symbol" aria-hidden="true">!</span><strong id="matrix-error-heading">Die 3D-Ansicht ist gerade nicht verfügbar.</strong><p id="matrix-error-text"></p><button class="button button-light" id="matrix-retry" type="button">Erneut laden</button></div>
+          <div id="matrix-atom-detail" class="atom-detail" role="status" aria-live="polite" hidden></div>
+          <div id="matrix-frame-note" class="frame-note">Gemeinsame Blickrichtung · unveränderte Molekülgeometrie</div>
+          <div id="matrix-approach-frame-caption" class="approach-frame-caption" hidden></div>
+        </div>
+        <div class="viewer-legend" aria-label="Farblegende">
+          <span><i id="matrix-ligand-color" class="legend-dot" aria-hidden="true"></i><span id="matrix-ligand-legend">KI-Modell · C-Atome</span></span>
+          <span><i class="legend-dot oxygen" aria-hidden="true"></i> O</span><span><i class="legend-dot nitrogen" aria-hidden="true"></i> N</span>
+          <span id="matrix-cel-elements" hidden><i class="legend-dot matrix-fluorine" aria-hidden="true"></i> F <i class="legend-dot matrix-sulfur" aria-hidden="true"></i> S</span>
+          <span id="matrix-overlay-legend"><i class="legend-line reference-overlay" aria-hidden="true"></i> Experiment · dünne Stäbe</span>
+          <span id="matrix-site-legend"><i class="legend-line matrix-site-color" aria-hidden="true"></i> Vergleichsstelle 523</span>
+          <span id="matrix-protein-legend"><i class="legend-line comparison-protein" aria-hidden="true"></i> Protein</span>
+          <span id="matrix-heme-legend" hidden><i class="legend-line heme" aria-hidden="true"></i> Häm</span>
+        </div>
+        <section class="approach-panel" aria-labelledby="matrix-approach-title">
+          <div class="approach-heading"><span class="approach-tag">Optional</span><h2 id="matrix-approach-title">Die Bindungslage anschaulich erreichen</h2></div>
+          <p id="matrix-approach-caption" class="approach-caption">Endlage: KI-Vorhersage. Bewegung: schematische Veranschaulichung.</p>
+          <p class="approach-explanation">Weg und Geschwindigkeit sind gestaltet. Der geöffnete Taschenausschnitt hilft beim Hinsehen; er zeigt keinen nachgewiesenen Eintrittskanal.</p>
+          <div class="approach-controls" role="group" aria-label="Schematische Annäherung steuern"><button id="matrix-approach-start" class="button approach-primary" type="button" disabled>Bewegung zur Bindungslage zeigen</button><button id="matrix-approach-pause" class="button approach-secondary" type="button" disabled>Pause</button><button id="matrix-approach-end" class="button approach-secondary" type="button" disabled>Direkt zur Endlage</button></div>
+          <div class="approach-progress-row"><progress id="matrix-approach-progress" max="1" value="0" aria-label="Fortschritt der schematischen Wiedergabe"></progress><span id="matrix-approach-state">Statische Endlage</span></div>
+          <p id="matrix-approach-hint" class="approach-hint">Die Endlage ist bereits sichtbar. Die Animation startet nur auf deinen Klick.</p>
+          <p id="matrix-reduced-motion" class="approach-hint" hidden>Dein Gerät bevorzugt reduzierte Bewegung. Du kannst die Endlage ohne Wiedergabe untersuchen oder die Bewegung bewusst starten.</p>
+        </section>
+        <div class="camera-tools" aria-label="Ansicht steuern"><div class="camera-group"><span class="tool-label" id="matrix-rotation-label">Drehen</span><div class="button-group" role="group" aria-labelledby="matrix-rotation-label"><button type="button" data-rotate="left" disabled aria-label="Molekül nach links drehen">Links</button><button type="button" data-rotate="right" disabled aria-label="Molekül nach rechts drehen">Rechts</button><button type="button" data-rotate="up" disabled aria-label="Molekül nach oben drehen">Oben</button><button type="button" data-rotate="down" disabled aria-label="Molekül nach unten drehen">Unten</button></div></div><div class="camera-group"><span class="tool-label" id="matrix-zoom-label">Zoom</span><div class="button-group zoom-group" role="group" aria-labelledby="matrix-zoom-label"><button id="matrix-zoom-out" type="button" disabled aria-label="Molekül verkleinern">−</button><button id="matrix-zoom-in" type="button" disabled aria-label="Molekül vergrößern">+</button></div></div><button id="matrix-reset" class="button button-reset" type="button" disabled>Ansicht zurücksetzen</button></div>
+        <p id="matrix-interaction-hint" class="interaction-hint">Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen · Atom anklicken für seine Bezeichnung</p>
+      </section>
+
+      <aside class="learning-panel comparison-panel matrix-panel" aria-label="Beobachtung und Einordnung">
+        <section class="lesson-card matrix-site-card"><p class="eyebrow">2 · Eine Stelle genauer ansehen</p><h2 id="matrix-site-title">Valin in COX-2</h2><p id="matrix-site-prompt">An der hervorgehobenen Vergleichsstelle stehen sich Isoleucin in COX-1 und Valin in COX-2 gegenüber. Welche Seitenkette beansprucht mehr Raum?</p><label class="check-option"><input id="matrix-site523" type="checkbox" checked disabled><span>Vergleichsstelle 523 hervorheben</span></label><p class="field-hint">Halte den Wirkstoff gleich und wechsle das Enzym. Vergleiche die Form der Seitenketten und ihre Umgebung.</p></section>
+        <section class="display-card comparison-display"><h2>Den Vergleich sichtbar machen</h2><label class="check-option"><input id="matrix-overlay" type="checkbox" checked disabled><span>Experimentellen Wirkstoff überlagern</span></label><p id="matrix-overlay-hint" class="field-hint">Die dünnen goldenen Stäbe gehören zur experimentellen Referenz dieser Kombination.</p><label class="check-option"><input id="matrix-labels" type="checkbox" checked disabled><span>Beschriftungen zeigen</span></label><label class="check-option"><input id="matrix-dim" type="checkbox" checked disabled><span>Protein im Taschenausschnitt zurücknehmen</span></label></section>
+        <section class="display-card comparison-contacts"><h2>Atomabstände prüfen</h2><p id="matrix-contact-intro" class="contact-intro">Wähle ein Atompaar. Die Messlinie verbindet zwei Atome derselben Quelle.</p><div id="matrix-contacts"></div><p id="matrix-contact-paused" class="field-hint" hidden>Messwerte und Exporte pausieren während der schematischen Bewegung, auch im angehaltenen Zwischenbild. „Direkt zur Endlage“ zeigt die gespeicherte Struktur.</p><button id="matrix-clear-contact" class="button button-quiet" type="button" disabled>Messlinie ausblenden</button><p id="matrix-contact-caution" class="matrix-caution" hidden></p><p class="field-hint">Ein kurzer Abstand allein belegt keine starke Bindung. 1 Å = 0,1 nm.</p></section>
+        <section class="display-card matrix-evidence"><h2>Was wurde gerechnet?</h2><p id="matrix-ligand-form"></p><details class="comparison-details"><summary>Quellen, Abweichung und Grenzen</summary><p id="matrix-source-detail"></p><p id="matrix-site-detail"></p><p id="matrix-pose-detail"></p><p id="matrix-pose-paused" hidden>Die Bewertungszahl gehört zur gespeicherten Endlage. Während der schematischen Bewegung wird sie ausgeblendet.</p><ul id="matrix-limitations"></ul><div id="matrix-source-links" class="matrix-source-links"></div><p>Die Strukturmodelle wurden am Protein ausgerichtet. Die Wirkstoffe wurden danach nicht passend gedreht. Die gemeinsame Ansicht dient dem Vergleich; die verschiedenen RMSD-Werte ergeben keine Rangliste der Hemmwirkung.</p></details></section>
+      </aside>
+    </div>
+
+    <section id="hemmung" class="comparison-explanation matrix-inhibition" aria-labelledby="inhibition-title"><div class="explanation-heading"><p class="eyebrow">3 · Von der Bindungslage zur Hemmung</p><h2 id="inhibition-title">Was zeigt erst ein Hemmungsversuch?</h2></div><div class="matrix-assay-intro"><p>Auch für Celecoxib in COX-1 gibt es eine experimentell beobachtete Bindungslage. „Selektiv“ lässt sich deshalb nicht einfach mit „passt nur in eine Tasche“ erklären.</p><p>Eine Struktur zeigt eine räumliche Anordnung. Ein Hemmungsversuch misst, wie stark die Enzymaktivität unter bestimmten Bedingungen zurückgeht.</p></div><div class="comparison-task"><strong>Dein Auftrag</strong><p>Öffne die Messdaten. Bei welchem Wirkstoff ist in diesen Versuchen eine geringere Konzentration nötig, um COX-2 statt COX-1 zur Hälfte zu hemmen? Was lässt sich daraus zusätzlich zur 3D-Ansicht sagen?</p></div><details id="assay-details" class="comparison-details matrix-assay-details"><summary>Experimentelle Hemmungsdaten ansehen</summary><div id="assay-content"><p>Die Quellenkarte wird geladen.</p></div></details><p class="matrix-further"><a href="./docs/unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.html" target="_blank" rel="noopener">Die drei Aufgaben mit Erklärung und Quellen öffnen ↗</a></p></section>
+
+    <section class="comparison-record" aria-labelledby="matrix-record-title"><div><p class="eyebrow">Deine Schlussfolgerung</p><h2 id="matrix-record-title">Was beobachtest du – und wie begründest du es?</h2><label class="field-label" for="matrix-note">Deine Beobachtungen zu den vier Kombinationen</label><textarea id="matrix-note" rows="5" maxlength="10000" placeholder="Notiere die Kombination und Quelle. Was erkennst du an der Bindungslage und der Vergleichsstelle? Was ergänzen die Hemmungsdaten?"></textarea><p id="matrix-note-status" class="field-hint" role="status">Die Notiz wird auf diesem Gerät im Browser gespeichert.</p></div><div class="comparison-downloads"><button id="matrix-download-note" class="button button-primary" type="button" disabled>Matrixprotokoll als Markdown</button><button id="matrix-download-image" class="button button-secondary" type="button" disabled>Aktuelle Abbildung als PNG</button><button id="matrix-download-caption" class="button button-secondary" type="button" disabled>Bildlegende als Text</button><p class="field-hint">Die Dateien nennen Enzym, Wirkstoff, Quelle und Tierart. Deine eigene Notiz bleibt ein gemeinsames Protokoll der Matrix.</p></div></section>
+    <footer class="app-footer"><p id="matrix-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.5b</span></footer>
+  </main>
+  <noscript><div class="noscript-message">Für die interaktive Matrix muss JavaScript aktiviert sein. Die <a href="./docs/unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.html">Lernbegleitung mit den drei Aufgaben</a> bleibt lesbar.</div></noscript>
+</body>
+</html>

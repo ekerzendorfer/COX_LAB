@@ -4,27 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <meta name="description" content="KI und Experiment vergleichen, die Molekülform prüfen und eine ausdrücklich schematische Annäherung an die Bindungslage betrachten. COX-LAB V0.4e.1.">
+  <meta name="description" content="KI und Experiment vergleichen, die Molekülform prüfen und eine ausdrücklich schematische Annäherung an die Bindungslage betrachten. COX-LAB V0.5b.">
   <title>COX-LAB · KI und Experiment vergleichen</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="stylesheet" href="./web/styles.css">
-  <link rel="stylesheet" href="./web/comparison.css?v=0.4e.1">
+  <link rel="stylesheet" href="./web/comparison.css?v=0.5b">
   <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
-  <script type="module" src="./web/comparison-app.mjs?v=0.4e.1"></script>
+  <script type="module" src="./web/comparison-app.mjs?v=0.5b"></script>
 </head>
 <body>
   <a class="skip-link" href="#vergleich">Zum Vergleich</a>
   <header class="app-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html?v=0.4e.1" aria-label="COX-LAB Referenzlabor">
+      <a class="brand" href="./index.html?v=0.5b" aria-label="COX-LAB Referenzlabor">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 10 29 17 17 31 11 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="10" r="4.3" fill="#3baec2"/><circle cx="29" cy="17" r="5" fill="#efb75b"/><circle cx="17" cy="31" r="4.3" fill="#3baec2"/></svg>
         <span class="brand-name">COX<span>-LAB</span></span>
       </a>
-      <div class="header-context"><span class="version-badge">V0.4e.1</span><span class="header-subtitle">KI &amp; Experiment</span></div>
-      <a class="button button-secondary comparison-back" href="./index.html?v=0.4e.1">Zum Referenzlabor</a>
+      <div class="header-context"><span class="version-badge">V0.5b</span><span class="header-subtitle">KI &amp; Experiment</span></div>
+      <a class="button button-secondary comparison-back" href="./index.html?v=0.5b">Zum Referenzlabor</a>
     </div>
   </header>
   <main class="app-main" id="vergleich">
+    <nav class="lab-section-nav" aria-label="Bereich im COX-LAB">
+      <a href="./index.html?v=0.5b">Experiment untersuchen</a>
+      <a href="./comparison.html?v=0.5b" aria-current="page">KI &amp; Experiment vergleichen</a>
+      <a href="./matrix.html?v=0.5b">Enzyme &amp; Wirkstoffe vergleichen <span>Neu</span></a>
+    </nav>
     <section class="introduction">
       <div>
         <p class="eyebrow">KI-Ergebnisse hinterfragen</p>
@@ -176,7 +181,7 @@
         <p class="field-hint">Die Dateien nennen das gewählte Modell und seine Grenzen. Das Bild enthält eine Quellen- und Befundlegende.</p>
       </div>
     </section>
-    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.4e.1</span></footer>
+    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.5b</span></footer>
   </main>
   <noscript><div class="noscript-message">Für den interaktiven Vergleich muss JavaScript aktiviert sein. Die <a href="./docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md">kurze Erklärung zu den beiden Läufen</a> bleibt lesbar.</div></noscript>
 </body>

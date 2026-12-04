@@ -1,0 +1,171 @@
+{
+  "schema": "cox-matrix-package-manifest",
+  "schema_version": "0.5b",
+  "matrix": {
+    "path": "matrix.json",
+    "sha256": "5619253d1db50c15399e43c8fe9e56c0e7238fcfc0a674e439bf64431b963dbe",
+    "bytes": 5822756
+  },
+  "builder": {
+    "path": "scripts/build_matrix_comparison_data.py",
+    "sha256": "372eed5992f10382c5dc019f0a7249e502c1d874a1937a35dc6746377a09e104"
+  },
+  "sources": [
+    {
+      "path": "data/4ph9/0.2a/ibuprofen-A601.sdf",
+      "sha256": "b8e4dc0e7927e5d81df11ea88892005a865d51435e9a5c431c22bb8d81d1e737"
+    },
+    {
+      "path": "data/4ph9/0.2a/ligand-topology.json",
+      "sha256": "7c1b2209df6189cbc3467fa0c4bd364041e070c341338c7efcc5dcc4b66ad203"
+    },
+    {
+      "path": "data/4ph9/0.2a/source/4PH9.cif",
+      "sha256": "07ed04f5f0fb7248131c2158deb53afdbc091d7ed9db9ba696b858b35be48d34"
+    },
+    {
+      "path": "data/4ph9/0.2a/source/HEM.cif",
+      "sha256": "80f4134bdc5b18dff8c31477ad8aabad7553a84fa4a5a1960677c733939d1429"
+    },
+    {
+      "path": "data/4ph9/0.2a/source/IBP.cif",
+      "sha256": "dcf9fa8c27bbbd901c92ae4f1208d3f4a19d72bf6cf14591daf39e5dc42abdef"
+    },
+    {
+      "path": "data/matrix/v0.5a/proteins/cox1-residue-map.json",
+      "sha256": "77dd20c81d3f6352abb0d11a7ca2f151e43232b4a998ab6797dc2919bb506d67"
+    },
+    {
+      "path": "data/matrix/v0.5a/proteins/cox2.fasta",
+      "sha256": "a781d5ce3a4bae2b25d3be857d91cee3daf98bd1f69d59ec6d0eb64ef46c1055"
+    },
+    {
+      "path": "data/matrix/v0.5a/source/CEL.cif",
+      "sha256": "b67374467472632f8e6e0e34381caf2ea82745f25c80388f8640e55a538423f8"
+    },
+    {
+      "path": "data/pilots/4ph9-boltz2/v0.4a/comparison.json",
+      "sha256": "7a2c92d0038d11ae955d36c0cf0ebae30ea742c3c2e8b305b3511a476d8f666c"
+    },
+    {
+      "path": "data/pilots/4ph9-boltz2/v0.4a/residue-map.json",
+      "sha256": "f4217c04fcb09b34756645cbc4897026d6d521b6453c8a9134a5add5c12d9cb8"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/pose-check-rechecked.json",
+      "sha256": "810ce6fa6279542c8aba491c12649cd26422285d81e13ba0bb6f6fc0196e67eb"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/scientific-review.json",
+      "sha256": "06d5328afded86e49ba94985d451dec5dfbfcb21cff04191ae769ed315faf67d"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/3LN1.cif.gz",
+      "sha256": "0fd578d0b7e1cab9e07e4d85354c1477e3b4aa3b1fa93e48d560089f29ed39d8"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/input_model_0.cif",
+      "sha256": "dee529a6c622916a5894c183fc879e761ab0690a38762ce566c8ba8f15bab2ce"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/parsed-LIG1.sdf",
+      "sha256": "9d1f86f23d5a05f5cf6d19820145b8e2d004dff75458dbd42f19f716905cd061"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/processed-structure.npz",
+      "sha256": "7e5cc728ce160a017214acffd8b3e6561e97e7ff254937c3e4cef1d998989267"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T091200Z-4c7eb3dd/source/run-manifest.json",
+      "sha256": "80f34cf406bddd121367a26b11d9d71cfb0c19d74a5d4b85ff14facfa1d7771c"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T105057Z-73451450/pose-check-rechecked.json",
+      "sha256": "9327e1fc71a962668b808d1537cb20300eecfc7703c5d096cd0cbb1751f5f540"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T105057Z-73451450/scientific-review.json",
+      "sha256": "fe6e696df47ee09b7dad1d0c95eb7b844b33e1e9dcbeda190bb8acd16bdc1481"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T105057Z-73451450/source/1EQG.cif.gz",
+      "sha256": "5f33a8b1639f34106394c5113486c15917a21304b21cccb873a92911686c530f"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T105057Z-73451450/source/input_model_0.cif",
+      "sha256": "e023c65fb3005d5eb18cca45cd024b01ec5da8bab93163568409d4c20fc6b7d9"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T105057Z-73451450/source/parsed-LIG1.sdf",
+      "sha256": "b0482652e7b6ab029a3f98867d52486b266918b92fac92df5cdd122f28147ae6"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T105057Z-73451450/source/processed-structure.npz",
+      "sha256": "56e2ebfb7aaa1fb289628f7832e45f10841905fa6ccd3120b43b7d510998bf44"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T105057Z-73451450/source/run-manifest.json",
+      "sha256": "a3f4fcc31b94a4fd49dc031e35714dc0269cc2c7556832de189f19584d8dff4d"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/pose-check-rechecked.json",
+      "sha256": "14c5b365fec109614ee1a839e034f7a21bec891d9095b514c655695f24b308be"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/scientific-review.json",
+      "sha256": "aada057b5061eccf5e0bce94140ee752b69c31eb428dd74efd789db820300b89"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/3KK6-validation.xml.gz",
+      "sha256": "5b405b8efa4b7a0978a8aab48ac634651a333f2c26940f877020e1566e20990b"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/3KK6.cif.gz",
+      "sha256": "c87062c9f1b10c1cd120bd317d88f643e80bad0806071932b528ca7d5e7d923d"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/P05979.fasta",
+      "sha256": "915ce52baedb6b27eb6333d3d907372f940f841b9cee2754983d20fc79b246c2"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/input_model_0.cif",
+      "sha256": "5b5b794fe47fbd65406a1e38c23b3819cbb01129ba8df81d5ac1d3949e87ec7a"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/parsed-LIG1.sdf",
+      "sha256": "9d1f86f23d5a05f5cf6d19820145b8e2d004dff75458dbd42f19f716905cd061"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/processed-structure.npz",
+      "sha256": "5265077bbddca4443f649f5c301ef394be05f090437c1625e3ab69c283dbae23"
+    },
+    {
+      "path": "docs/matrix-runs/20261203T154242Z-18c5c05e/source/run-manifest.json",
+      "sha256": "588e398dba85584470fc8414fa91324d85268eba92917cc35d126c3eecb7537d"
+    },
+    {
+      "path": "docs/pilots/20261203T080559Z-02e182a1/scientific-review.json",
+      "sha256": "fa5074a5fee63c89050ee5c30e3e03daf70b7a4467af2dd4615b608808ced630"
+    },
+    {
+      "path": "docs/pilots/20261203T080559Z-02e182a1/source/input_model_0.cif",
+      "sha256": "038258822b909fd3fa97f4f6f59a0b3a8b7ff24433ddbffa183be65b1d69036f"
+    },
+    {
+      "path": "docs/pilots/20261203T080559Z-02e182a1/source/parsed-LIG1.sdf",
+      "sha256": "b0482652e7b6ab029a3f98867d52486b266918b92fac92df5cdd122f28147ae6"
+    },
+    {
+      "path": "docs/pilots/20261203T080559Z-02e182a1/source/processed-structure.npz",
+      "sha256": "31a90d2381cdef3c09fb9fad33c4ed274221979217d7e2e8b2f0e5afe5c73764"
+    },
+    {
+      "path": "docs/pilots/20261203T080559Z-02e182a1/source/run-manifest.json",
+      "sha256": "e078ec73344251267ff186a998a2cb11c2927e594645756c980213fa8534c34e"
+    }
+  ],
+  "case_count": 4,
+  "dataset_count": 8,
+  "reproduction": ".venv/bin/python scripts/build_matrix_comparison_data.py",
+  "scientific_scope": "Repackaging and rigid display registration of already reviewed original structures; no new model calculation or expanded scientific approval."
+}

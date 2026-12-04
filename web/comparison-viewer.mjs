@@ -8,9 +8,9 @@ import { proteinPdb, makeLigandSpecs } from './viewer.mjs';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS, checkedComparisonState,
   datasetFor, ligandInstance, comparisonContact,
-} from './comparison-data.mjs?v=0.4e.1';
+} from './comparison-data.mjs?v=0.5b';
 import { formatDistance } from './reference.mjs';
-import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.4e.1';
+import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5b';
 
 const COLORS = Object.freeze({
   background: '#101b2a', protein: '#8cabb7', context: '#506777',

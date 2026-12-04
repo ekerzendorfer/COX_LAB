@@ -1,0 +1,61 @@
+{
+  "version": "0.5b",
+  "date": "2026-12-03",
+  "author_acceptance": "pending",
+  "accepted_predecessor": {
+    "version": "0.4e.1",
+    "groups": [
+      1,
+      2,
+      3
+    ],
+    "user_release": "1–3 bestanden, V0.4e.1-Animationsfeinschliff freigegeben.",
+    "merged_pr": 13,
+    "merge_commit": "ff4f39c746370385fb9d37637371955278b8832f"
+  },
+  "automated": {
+    "javascript": {
+      "command": "npm test",
+      "passed": 64,
+      "failed": 0,
+      "new_matrix_tests": 14,
+      "renderer": "actual pinned 3Dmol 3.0.0 parser and GLModel; recording scene/camera"
+    },
+    "python": {
+      "command": ".venv/bin/python -m unittest discover -s tests -v",
+      "passed": 161,
+      "failed": 0,
+      "new_matrix_tests": 10
+    },
+    "build": "npm run build"
+  },
+  "local_browser": {
+    "url": "http://127.0.0.1:4173/matrix.html?v=0.5b",
+    "all_eight_source_switches": "passed",
+    "source_species_component_labels": "passed",
+    "source_owned_contact_values": "passed",
+    "cox1_cel_critical_contact_warning": "passed",
+    "assay_columns_values_materials": "passed",
+    "initial_note_empty": "passed",
+    "own_note_survives_source_change_and_reload": "passed",
+    "own_test_note_cleared": "passed",
+    "markdown_download": "received and read; own text, active combination, mouse/sheep sources and contact caution present",
+    "caption_download": "received and read; matching source and caution, no own note",
+    "guide_and_protocol_layout": "visually inspected at desktop size",
+    "protocol_all_five_initially_open": "passed",
+    "protocol_status_updates_then_reset_to_open": "passed"
+  },
+  "graphics": {
+    "webgl_initialization_in_cloud_browser": "not available; intended data/text fallback displayed",
+    "molecular_pixels_checked": false,
+    "png_pixels_checked": false,
+    "animation_camera_and_endpoint": "automated real-GLModel/recording-scene checks for all 8 models passed; visible author review remains open"
+  },
+  "matrix_sha256": "5619253d1db50c15399e43c8fe9e56c0e7238fcfc0a674e439bf64431b963dbe",
+  "assay_sha256": "c06b1385934eeb5946a4ff0b8beeaaee6937441e415d77d3ae31432cf8e18497",
+  "publication": {
+    "app_url": "https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5b",
+    "protocol_url": "https://ekerzendorfer.github.io/COX_LAB/docs/COX_LAB_Pruefprotokoll_V0.5b.html",
+    "status_at_recording": "prepared; deployment result recorded in release pull request"
+  }
+}

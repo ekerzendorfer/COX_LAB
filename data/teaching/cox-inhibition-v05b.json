@@ -1,0 +1,79 @@
+{
+  "schema_version": "cox-inhibition-v05b",
+  "title": "Hemmung muss gemessen werden",
+  "study": {
+    "short_citation": "Warner et al. (1999)",
+    "year": 1999,
+    "title": "Nonsteroid drug selectivities for cyclo-oxygenase-1 rather than cyclo-oxygenase-2 are associated with human gastrointestinal toxicity: A full in vitro analysis",
+    "doi": "10.1073/pnas.96.13.7563",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC22126/",
+    "table": "Table 1",
+    "selected_columns": ["COX-1 IC50", "WHMA COX-2 IC50"]
+  },
+  "quantity": "IC50",
+  "unit": "µM",
+  "definition": "IC50 ist die Wirkstoffkonzentration, bei der die Bildung des jeweils gemessenen Produkts gegenüber der Kontrolle ohne Wirkstoff auf die Hälfte sinkt. µM bedeutet Mikromol pro Liter.",
+  "assays": {
+    "cox1": {
+      "label": "COX-1",
+      "table_column": "COX-1 IC50",
+      "organism": "Mensch",
+      "material": "Menschliches Vollblut; COX-1-Aktivität über die Thromboxanbildung der Blutplättchen erfasst.",
+      "readout": "Thromboxan B2 (TxB2)",
+      "method": "Vollblut mit Wirkstoff 60 Minuten inkubiert, dann mit Calciumionophor A23187 stimuliert; Produkt nach weiteren 30 Minuten gemessen."
+    },
+    "cox2": {
+      "label": "WHMA-COX-2",
+      "table_column": "WHMA COX-2 IC50",
+      "organism": "Mensch",
+      "material": "Humane A549-Zellen mit zuvor durch IL-1β induzierter COX-2 und zugesetztem menschlichem Blut.",
+      "readout": "Prostaglandin E2 (PGE2)",
+      "method": "William Harvey Human Modified Whole Blood Assay (WHMA): vorinduzierte A549-Zellen mit Blut und Wirkstoff 60 Minuten inkubiert, dann mit A23187 stimuliert; Produkt nach weiteren 30 Minuten erfasst."
+    }
+  },
+  "rows": [
+    {
+      "ligand": "ibuprofen",
+      "name": "Ibuprofen",
+      "cox1_ic50_um": 7.6,
+      "cox2_ic50_um": 20,
+      "study_substance_note": "In der Studie als Ibuprofen bezeichnet; eine enantiomerenreine S-Probe ist im Methodentext nicht belegt."
+    },
+    {
+      "ligand": "celecoxib",
+      "name": "Celecoxib",
+      "cox1_ic50_um": 1.2,
+      "cox2_ic50_um": 0.34,
+      "study_substance_note": "In der Originaltabelle mit dem Schreibfehler Celexocib geführt; hier als Celecoxib bezeichnet."
+    }
+  ],
+  "interpretation": [
+    "Ein niedrigerer IC50-Wert bedeutet: In diesem Assay genügte eine geringere Konzentration, um die gemessene Produktbildung zu halbieren.",
+    "Die Hemmungsdaten wurden experimentell erhoben. Sie werden nicht aus den dargestellten Bindungslagen, Atomabständen oder KI-Konfidenzen berechnet.",
+    "Untersuche die beiden Wirkstoffe innerhalb dieser benannten Versuchsreihe. Eine allgemeine Rangliste klinischer Wirksamkeit oder eine Medikamentendosis lässt sich daraus nicht ableiten."
+  ],
+  "caveats": [
+    "COX-1 und WHMA-COX-2 wurden in unterschiedlichen biologischen Präparationen mit unterschiedlichen Produktmessungen untersucht. Die Zahlen hängen vom Versuchsaufbau ab.",
+    "Table 1 enthält zusätzlich einen anderen COX-2-Vollblutassay (WBA). Dessen Werte sind nicht Teil dieser Datenkarte und werden nicht mit den WHMA-Werten vermischt.",
+    "Diese Human-Daten sind ein eigener Befund. Alle vier KI-Modelle der Matrix verwenden Maus-Sequenzen; die COX-1-Strukturreferenzen stammen vom Schaf. Die Zahlen validieren diese Modelle nicht quantitativ.",
+    "Die Ibuprofenwerte sind nicht als Messwerte für enantiomerenreines S-Ibuprofen ausgewiesen. Die KI-Modelle enthalten dagegen ausdrücklich S-Ibuprofen-Carboxylat.",
+    "Eine Bindungslage allein belegt keine gleich starke Enzymhemmung. Rimon et al. (2010) zeigen experimentell, dass Celecoxib auch an COX-1 binden kann."
+  ],
+  "primary_refs": [
+    {
+      "id": "warner1999",
+      "citation": "Warner TD et al. PNAS 1999;96(13):7563–7568. Table 1 und Methods: Human Whole Blood Assays / WHMA.",
+      "doi": "10.1073/pnas.96.13.7563",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC22126/",
+      "supports": "IC50-Werte, getrennte Assay-Spalten und menschliches Untersuchungsmaterial."
+    },
+    {
+      "id": "rimon2010",
+      "citation": "Rimon G et al. Coxibs interfere with the action of aspirin by binding tightly to one monomer of cyclooxygenase-1. PNAS 2010;107(1):28–33.",
+      "doi": "10.1073/pnas.0909765106",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2806742/",
+      "structure_url": "https://www.rcsb.org/structure/3KK6",
+      "supports": "Experimentelle Celecoxib-Bindung an COX-1; Bindung, Struktur und Hemmung sind unterschiedliche Befunde."
+    }
+  ]
+}
