@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   decodeComparison, datasetFor, ligandInstance, comparisonContact,
-  comparisonCaption, comparisonMarkdown, DEFAULT_COMPARISON_STATE,
+  comparisonCaption, comparisonMarkdown, comparisonExportLines, checkedComparisonState,
+  nextComparisonDataset, APPROACH_DATASET_IDS, DEFAULT_COMPARISON_STATE,
 } from '../web/comparison-data.mjs';
+import { decodeComparisonWithAf3 } from '../web/comparison-with-af3.mjs';
 
 const readJson = (relative) => JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8'));
 const packed = readJson('../data/comparison/v0.4d/comparison.json');
@@ -25,6 +27,73 @@ function deepFreeze(value) {
 
 deepFreeze(packed);
 const decoded = decodeComparison(packed);
+const af3Packed = readJson('../data/af3/v0.5d/af3.json');
+deepFreeze(af3Packed);
+const fourSources = decodeComparisonWithAf3(packed, af3Packed);
+
+test('four-source adapter retains AF3 identity, neutral chemistry, OXT and every exact coordinate', () => {
+  assert.deepEqual(fourSources.datasets.map((dataset) => dataset.id), ['experiment', 'run1', 'run2', 'af3']);
+  const allIds = fourSources.datasets.flatMap((dataset) => [...dataset.byId.keys()]);
+  assert.equal(new Set(allIds).size, 4530 * 3 + 4531);
+  const af3 = datasetFor(fourSources, 'af3');
+  assert.equal(af3.source.model, 'AlphaFold 3');
+  assert.equal(af3.source.model_index, 0);
+  assert.equal(af3.source.run_id, undefined, 'AF3 must not pretend to be a Boltz run.');
+  assert.equal(af3.chemistry.formal_charge, 0);
+  assert.equal(af3.source.use_structure_templates, true);
+  assert.equal(af3.structure.atoms.length, 4531);
+  assert.equal(af3.structure.atoms.filter((atom) => atom.label_atom_id === 'OXT').length, 1);
+  for (let index = 0; index < af3.structure.atoms.length; index++) {
+    assert.deepEqual(af3.structure.atoms[index].xyz, af3Packed.dataset.structure.atoms[index].xyz);
+    assert.notStrictEqual(af3.structure.atoms[index].xyz, af3Packed.dataset.structure.atoms[index].xyz);
+  }
+  for (const id of ['arg120', 'tyr355']) {
+    const contact = comparisonContact(af3, id);
+    assert.equal(contact.ligand_atom_name, 'O1');
+    assert.ok(contact.atomA.id.startsWith('af3:1:'));
+    assert.ok(contact.atomB.id.startsWith('af3:1:'));
+    assert.ok(Math.abs(contact.distance - af3Packed.dataset.contacts.find((entry) => entry.id === id).distance_angstrom) < 1e-12);
+  }
+});
+
+test('guided source order includes AF3 while illustration eligibility remains unchanged', () => {
+  assert.deepEqual(['experiment', 'run1', 'run2', 'af3'].map(nextComparisonDataset), ['run1', 'run2', 'af3', null]);
+  assert.deepEqual(checkedComparisonState(state('af3')), state('af3'));
+  assert.throws(() => nextComparisonDataset('unknown'), /Unbekannt/);
+  assert.deepEqual(APPROACH_DATASET_IDS, ['experiment', 'run2']);
+});
+
+test('AF3 captions and PNG legend name the actual method, both RMSDs and output conditions', () => {
+  const af3 = datasetFor(fourSources, 'af3'), selected = state('af3', {contactId:'arg120'});
+  const caption = comparisonCaption(fourSources, selected);
+  assert.match(caption, /KI-Lauf 3 · AlphaFold 3/);
+  assert.match(caption, /Aktive Quelle: AlphaFold Server \/ AlphaFold 3, Servermodell 0/);
+  assert.match(caption, /0,29 Å \/ 0,85 Å RMSD/);
+  assert.match(caption, /neutraler CCD-Eintrag IBP/);
+  assert.match(caption, /Strukturvorlagen aktiviert/);
+  assert.match(caption, /Arg120-NH2 zu Ibuprofen-O1: 2,78 Å/);
+  assert.match(caption, /https:\/\/alphafoldserver\.com\/output-terms/);
+  assert.ok(caption.includes(af3.source.mmcif.sha256));
+  assert.doesNotMatch(caption, /Aktive Quelle: Boltz|Aktive Quelle: PDB|FEHLERBEISPIEL/);
+  const imageLines = comparisonExportLines(af3, selected);
+  assert.ok(imageLines.length <= 7, 'The concise legend fits the existing export strip.');
+  assert.match(imageLines.join('\n'), /0,29 Å.*0,85 Å/);
+  assert.match(imageLines.join('\n'), /AlphaFold Server Output Terms of Use/);
+  assert.match(imageLines.join('\n'), /innere Geometrie unverändert/);
+  assert.doesNotMatch(imageLines.join('\n'), /Boltz-2 · Lauf|undefined/);
+});
+
+test('four-source Markdown always records AF3 differences and conditions, also when a Boltz model is active', () => {
+  const markdown = comparisonMarkdown(fourSources, state('run2'), 'Vier Quellen geprüft.');
+  assert.match(markdown, /## Vier Quellen/);
+  assert.match(markdown, /\| KI-Lauf 3 · AlphaFold 3 \| S erhalten \| 0,29 Å.*0,85 Å/);
+  assert.match(markdown, /2,78 Å \| 2,56 Å \| O1/);
+  assert.match(markdown, /kein dritter Boltz-Lauf/);
+  assert.match(markdown, /neutraler COOH-Zuordnung/);
+  assert.match(markdown, /https:\/\/alphafoldserver\.com\/output-terms/);
+  assert.match(markdown, /FEHLERBEISPIEL|Fehlerbeispiel/);
+  assert.match(markdown, /Vier Quellen geprüft/);
+});
 
 test('real package decodes all three separate inventories with genuine source numbering', () => {
   assert.deepEqual(decoded.datasets.map((dataset) => dataset.id), ['experiment', 'run1', 'run2']);

@@ -10,11 +10,13 @@ import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { createComparisonViewer, comparisonProteinSpecs } from '../web/comparison-viewer.mjs';
 import { decodeComparison, datasetFor, comparisonContact, DEFAULT_COMPARISON_STATE } from '../web/comparison-data.mjs';
+import { decodeComparisonWithAf3 } from '../web/comparison-with-af3.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 const packed = JSON.parse(read('data/comparison/v0.4d/comparison.json'));
 const data = decodeComparison(packed);
+const dataWithAf3 = decodeComparisonWithAf3(packed, JSON.parse(read('data/af3/v0.5d/af3.json')));
 const state = (datasetId, overrides = {}) => ({ ...DEFAULT_COMPARISON_STATE, datasetId, ...overrides });
 const point = (atom) => ({ x: atom.xyz[0], y: atom.xyz[1], z: atom.xyz[2] });
 
@@ -28,6 +30,7 @@ function deepFreeze(value) {
 }
 deepFreeze(data);
 deepFreeze(packed);
+deepFreeze(dataWithAf3);
 
 const vendorSource = read('vendor/3dmol-3.0.0.min.js');
 const vendorManifest = JSON.parse(read('vendor/3dmol-manifest.json'));
@@ -121,6 +124,60 @@ function harness() {
   }
   return { adapter, scene, clicks, errors, cameraSelections, element, canvas: canvases[0] };
 }
+
+test('AF3 uses all 4531 source atoms and the same camera; active contacts never borrow reference atoms', () => {
+  const { adapter, scene } = harness();
+  adapter.setData(dataWithAf3);
+  const af3 = datasetFor(dataWithAf3, 'af3'), before = JSON.stringify(dataWithAf3);
+  for (const focus of ['pocket', 'molecule', 'overview']) {
+    adapter.renderState(state('experiment', {focus}));
+    adapter.rotate('left'); adapter.zoom(1.05);
+    const previous = scene.getView();
+    for (const contactId of ['arg120', 'tyr355']) {
+      const diagnostic = adapter.renderState(state('af3', {focus,contactId,overlay:true}));
+      assert.deepEqual(scene.getView(), previous);
+      assert.equal(diagnostic.atomCount, 4546);
+      assert.deepEqual(diagnostic.loadedSources, ['af3', 'experiment']);
+      assert.equal(diagnostic.maxCoordinateDeltaAngstrom, 0);
+      const activeAtoms = scene.selectedAtoms({}).filter((atom) => !atom.properties.coxOverlay);
+      assert.equal(activeAtoms.length, 4531);
+      assert.equal(activeAtoms.filter((atom) => atom.atom === 'OXT').length, 1);
+      for (const atom of activeAtoms) assert.deepEqual([atom.x,atom.y,atom.z],af3.byId.get(atom.properties.coxAtomId).xyz);
+      if (focus === 'pocket') {
+        const contact = comparisonContact(af3,contactId);
+        const line = scene.shapes.find((shape) => shape.kind === 'cylinder');
+        assert.deepEqual(line.start,point(contact.atomA));
+        assert.deepEqual(line.end,point(contact.atomB));
+        assert.equal(diagnostic.activeMeasurement.datasetId,'af3');
+        assert.equal(contact.atomB.label_atom_id,'O1');
+      } else assert.equal(diagnostic.activeMeasurement,null);
+    }
+  }
+  assert.throws(()=>adapter.beginApproach(),/nur für Experiment und KI-Lauf 2/);
+  assert.equal(JSON.stringify(dataWithAf3),before);
+  adapter.destroy();
+});
+
+test('adding a static AF3 source leaves both accepted illustration cameras unchanged and cancels playback on AF3 selection', () => {
+  const legacy=harness(), extended=harness();
+  legacy.adapter.setData(data); extended.adapter.setData(dataWithAf3);
+  for(const datasetId of ['experiment','run2']) {
+    for(const cameraMode of ['context','closeup']) {
+      legacy.adapter.renderState(state(datasetId)); extended.adapter.renderState(state(datasetId));
+      const oldCamera=legacy.adapter.frameApproach(cameraMode).camera;
+      const newCamera=extended.adapter.frameApproach(cameraMode).camera;
+      assert.deepEqual(newCamera,oldCamera);
+    }
+  }
+  extended.adapter.beginApproach(); extended.adapter.setApproachProgress(.4);
+  extended.adapter.renderState(state('af3',{contactId:'arg120'}));
+  assert.equal(extended.adapter.getDiagnostics().approachActive,false);
+  assert.equal(extended.canvas.style.pointerEvents,'');
+  assert.equal(extended.adapter.getDiagnostics().activeMeasurement.datasetId,'af3');
+  assert.equal(extended.scene.models.length,4);
+  assert.throws(()=>extended.adapter.frameApproach('closeup'),/statischen Endlage/);
+  legacy.adapter.destroy(); extended.adapter.destroy();
+});
 
 test('real protein parser supplies bonds while every full-precision comparison coordinate is restored', () => {
   assert.equal(realMol.buildInfo.version, '3.0.0');

@@ -1,17 +1,18 @@
 /**
- * Read-only classroom comparison of three fixed, reviewed coordinate sets.
+ * Read-only classroom comparison of reviewed coordinate sets.
  * Decoding changes representation, never identity or atom coordinates.
  */
 import { formatDistance } from './reference.mjs';
 
-export const COMPARISON_VERSION = '0.5d';
-export const DATASET_IDS = Object.freeze(['experiment', 'run1', 'run2']);
+export const COMPARISON_VERSION = '0.5e';
+export const DATASET_IDS = Object.freeze(['experiment', 'run1', 'run2', 'af3']);
+export const APPROACH_DATASET_IDS = Object.freeze(['experiment', 'run2']);
 export const DEFAULT_COMPARISON_STATE = Object.freeze({
   datasetId: 'experiment', focus: 'pocket', overlay: true,
   showLabels: true, dimProtein: true, contactId: null,
 });
 export const SOURCE_COLORS = Object.freeze({
-  experiment: '#f2bf5b', run1: '#f3a18a', run2: '#8bddd4',
+  experiment: '#f2bf5b', run1: '#f3a18a', run2: '#8bddd4', af3: '#c4acf3',
 });
 const EXPECTED_COLUMNS = [
   'source_atom_id', 'label_atom_id', 'label_comp_id', 'label_asym_id', 'label_seq_id',
@@ -147,9 +148,17 @@ export function comparisonContact(dataset, contactId) {
 }
 
 export function comparisonCopy(dataset) {
+  if (dataset.id === 'af3') return {
+    title: 'KI-Lauf 3 · AlphaFold 3', indicator: 'S-Form erhalten',
+    description: 'Servermodell 0 · erste ausgelieferte Datei · gespeicherte Bindungslage.',
+    chemistryTitle: 'S-Form mit einem zweiten KI-Verfahren',
+    chemistry: 'Die S-Geometrie ist erhalten. AlphaFold erhielt neutrales Ibuprofen (–COOH, Ladung 0) und nutzte Strukturvorlagen. Die Boltz-Läufe verwendeten das Carboxylat (–COO⁻, Ladung −1).',
+    metric: formatDistance(dataset.pose_rmsd_angstrom) + ' Å / ' + formatDistance(dataset.strict_neutral_pose_rmsd_angstrom) + ' Å RMSD',
+    position: '0,29 Å: Sauerstoffpaar für den räumlichen Vergleich austauschbar. 0,85 Å: Carbonyl- und Hydroxylsauerstoff der neutralen COOH-Gruppe unterschieden. Beide Werte verwenden dieselben unveränderten Koordinaten nach Proteinfit. Die unterschiedlichen Eingabebedingungen erlauben keine allgemeine Rangliste.',
+  };
   if (dataset.id === 'run1') return {
     title: 'KI-Lauf 1 · Fehlerbeispiel', indicator: 'R statt S',
-    description: 'Vorhergesagtes Protein und Ibuprofen mit falscher Händigkeit.',
+    description: 'Boltz-2 · vorhergesagtes Protein und Ibuprofen mit falscher Händigkeit.',
     chemistryTitle: 'R statt S – Fehlerbeispiel',
     chemistry: 'Die räumliche Prüfung findet R-Geometrie. Die vorgegebene S-Form wurde in diesem KI-Modell nicht erhalten.',
     metric: 'Kein gültiger S-Pose-RMSD',
@@ -157,7 +166,7 @@ export function comparisonCopy(dataset) {
   };
   if (dataset.id === 'run2') return {
     title: 'KI-Lauf 2 · S-Form erhalten', indicator: 'Geprüfter Vergleich',
-    description: 'Vorhergesagter Komplex mit zusätzlich unterstützter Molekülgeometrie.',
+    description: 'Boltz-2 · vorhergesagter Komplex mit zusätzlich unterstützter Molekülgeometrie.',
     chemistryTitle: 'S-Form erhalten',
     chemistry: 'Die Prüfung der ausgegebenen Koordinaten bestätigt die vorgegebene S-Geometrie.',
     metric: formatDistance(dataset.pose_rmsd_angstrom) + ' Å RMSD',
@@ -169,8 +178,18 @@ export function comparisonCopy(dataset) {
     chemistryTitle: 'S-Ibuprofen als Referenz',
     chemistry: 'Die S-Form in dieser experimentell bestimmten Bindungslage dient als Vergleichsgrundlage.',
     metric: 'Experimentelle Referenz',
-    position: 'Die beiden KI-Komplexe wurden am Protein auf diese Struktur ausgerichtet. Wähle als Nächstes KI-Lauf 1.',
+    position: 'Die KI-Komplexe wurden am Protein auf diese Struktur ausgerichtet. Wähle als Nächstes KI-Lauf 1.',
   };
+}
+
+export function comparisonSourceLabel(dataset) {
+  if (dataset.id === 'af3') return 'AlphaFold Server / AlphaFold 3, Servermodell ' + dataset.source.model_index;
+  return dataset.source.run_id ? 'Boltz-2, Lauf ' + dataset.source.run_id : 'PDB 4PH9, Untereinheit A';
+}
+
+export function nextComparisonDataset(id) {
+  require(DATASET_IDS.includes(id), 'Unbekanntes Vergleichsmodell.');
+  return DATASET_IDS[DATASET_IDS.indexOf(id) + 1] || null;
 }
 
 export function comparisonCaption(data, rawState) {
@@ -178,7 +197,7 @@ export function comparisonCaption(data, rawState) {
   const info = comparisonCopy(dataset), lines = [
     'COX-LAB V' + COMPARISON_VERSION + ' · ' + info.title,
     'Maus-COX-2 / Ibuprofen; Ausschnitt: ' + ({ pocket: 'Bindungstasche', molecule: 'Molekülform', overview: 'Proteinübersicht' }[state.focus]) + '.',
-    'Aktive Quelle: ' + (dataset.source.run_id ? 'Boltz-2, Lauf ' + dataset.source.run_id : 'PDB 4PH9, Untereinheit A') + '.',
+    'Aktive Quelle: ' + comparisonSourceLabel(dataset) + '.',
     'Händigkeit der angezeigten Ligandengeometrie: ' + dataset.chirality.observed + '; Vorgabe/Vergleich: S.',
     info.metric + '. ' + info.position,
   ];
@@ -197,6 +216,15 @@ export function comparisonCaption(data, rawState) {
   );
   if (dataset.id === 'run1') lines.push('FEHLERBEISPIEL: R-Ausgabe trotz S-Auftrag. Keine wissenschaftliche Freigabe als S-Pose; keine beobachtete chemische S→R-Reaktion.');
   if (dataset.id === 'run2') lines.push('Begrenzte Freigabe für den Ibuprofen-Posevergleich; Häm-Fe–Histidin-NE2: 2,87 statt 2,12 Å im Experiment (4PH9-Quellrest A389).');
+  if (dataset.id === 'af3') lines.push(
+    'Eingabe: neutraler CCD-Eintrag IBP (COOH, Ladung 0); Strukturvorlagen aktiviert. Boltz verwendete Carboxylat (COO−, Ladung −1) ohne Strukturvorlage.',
+    'Modell 0 wurde als erste ausgelieferte Datei vor dem Referenzvergleich ausgewählt. Alle fünf Modelle sind im Fachbericht dokumentiert.',
+    'Die gemeinsame geometrische Zuordnung entspricht Referenz-O2 zu AF3-O1. Die ursprüngliche chemische Form und sämtliche Koordinaten bleiben erhalten.',
+    dataset.terms.notice,
+    'Nutzungsbedingungen: ' + dataset.terms.url,
+    'Änderung für die Darstellung: starre Drehung/Verschiebung des ganzen Komplexes durch Proteinfit; keine interne Geometrieänderung und keine neue Bindungsvorhersage.',
+    'Prüfbericht: docs/af3/20261204-cox2-ibuprofen/COX_AF3_Nachpruefung_20261204.md',
+  );
   if (dataset.source.scientific_review) lines.push('Prüfbericht: ' + dataset.source.scientific_review.path + '; SHA256 ' + dataset.source.scientific_review.sha256);
   lines.push('Koordinatenquelle: ' + dataset.source.mmcif.path + '; SHA256 ' + dataset.source.mmcif.sha256);
   return lines.join('\n');
@@ -204,13 +232,17 @@ export function comparisonCaption(data, rawState) {
 
 export function comparisonMarkdown(data, state, note = '') {
   require(typeof note === 'string' && note.length <= 10000, 'Die Notiz ist zu lang.');
+  const af3 = data.datasets.find((dataset) => dataset.id === 'af3');
   const lines = [
     '# COX-LAB V' + COMPARISON_VERSION + ' – Mein KI-Vergleich', '', '## Meine Beobachtung und Begründung', '',
-    note.trim() || '(Noch keine eigene Notiz.)', '', '## Drei Quellen, getrennte Aussagen', '',
+    note.trim() || '(Noch keine eigene Notiz.)', '', '## ' + (af3 ? 'Vier' : 'Drei') + ' Quellen, getrennte Aussagen', '',
     '| Quelle | Händigkeit | S-Ibuprofen-Posevergleich |', '| --- | --- | --- |',
     '| Experiment 4PH9 | S | Vergleichsgrundlage |',
     '| KI-Lauf 1 | R statt S | Kein gültiger S-Pose-RMSD; Fehlerbeispiel |',
     '| KI-Lauf 2 | S erhalten | ' + formatDistance(datasetFor(data, 'run2').pose_rmsd_angstrom) + ' Å RMSD nach Proteinfit |',
+    ...(af3 ? ['| KI-Lauf 3 · AlphaFold 3 | S erhalten | ' + formatDistance(af3.pose_rmsd_angstrom)
+      + ' Å mit austauschbarem Sauerstoffpaar / ' + formatDistance(af3.strict_neutral_pose_rmsd_angstrom)
+      + ' Å bei neutraler COOH-Zuordnung; beide nach demselben Proteinfit |'] : []),
     '', '## Dieselben zugeordneten Atompaare im jeweiligen Modell', '',
     '| Quelle | Arg120-NH2 → Ibuprofen-O | Tyr355-OH → Ibuprofen-O | Name des Ibuprofen-O |',
     '| --- | --- | --- | --- |',
@@ -220,10 +252,46 @@ export function comparisonMarkdown(data, state, note = '') {
       + ' Å | ' + formatDistance(comparisonContact(dataset, 'tyr355').distance)
       + ' Å | ' + dataset.contacts[0].ligand_atom_name + ' |');
   }
-  lines.push('', 'O2 der Referenz ist den O19-Atomen der KI-Ausgaben zugeordnet; bei Lauf 1 ist das nur eine diagnostische Zuordnung für das Fehlerbeispiel. Diese Abstände sind keine Bindungsenergien.',
+  lines.push('', 'O2 der Referenz ist den O19-Atomen der beiden Boltz-Ausgaben zugeordnet; bei Lauf 1 ist das nur eine diagnostische Zuordnung für das Fehlerbeispiel. Diese Abstände sind keine Bindungsenergien.',
     '', '## Aktuelle Auswahl und Quellen', '', comparisonCaption(data, state), '',
-    '## Warum der zweite Lauf besser geeignet ist', '',
+    '## Warum der zweite Boltz-Lauf besser geeignet ist', '',
     'Gleiche Eingabe, gleiches Protein/MSA, gleicher Startwert; zusätzlich aktive Geometriehilfen. In diesem Lauf blieb die S-Händigkeit erhalten. Die selbst eingeschätzte KI-Sicherheit wurde nicht höher. Die Häm-Koordination bleibt eine dokumentierte Grenze.',
-    '', 'Dieses Protokoll enthält überprüfte Quelldaten und meine eigene Notiz. Es bestätigt keine Messung der Medikamentenwirkung.', '');
+  );
+  if (af3) lines.push('', '## Zusätzliches KI-Verfahren: AlphaFold 3', '',
+    'Die Bezeichnung KI-Lauf 3 ordnet das Ergebnis im Lernweg ein. Es ist kein dritter Boltz-Lauf und kein Nachtraining aus unseren vorigen Läufen.',
+    'AlphaFold erhielt neutrales IBP (COOH, Ladung 0) mit Strukturvorlagen; Boltz erhielt S-Carboxylat (COO−, Ladung −1) ohne Strukturvorlage. Auch die Sequenzalignments unterscheiden sich.',
+    'Für AF3 entspricht Referenz-O2 dem Atom O1, für die beiden Boltz-Läufe dem Atom O19. Dieselbe Zuordnung gilt für beide Kontakte; sie verändert keine Koordinate.',
+    'AlphaFold-Modell 0: ' + formatDistance(af3.pose_rmsd_angstrom) + ' Å RMSD mit austauschbarem Sauerstoffpaar; '
+      + formatDistance(af3.strict_neutral_pose_rmsd_angstrom) + ' Å bei strikt neutraler COOH-Zuordnung. Beide Werte gehören zusammen. Keine allgemeine Rangliste oder unabhängiger Test eines unbekannten Komplexes.',
+    'Auswahl: erste ausgelieferte Datei model_0, vor dem Referenzvergleich festgelegt. Alle fünf Ergebnisse sind dokumentiert.',
+    af3.terms.notice, 'Nutzungsbedingungen: ' + af3.terms.url,
+    'Änderung: gemeinsame starre Drehung/Verschiebung des ganzen Komplexes für den Proteinfit; innere Geometrie unverändert. Keine neue Bindungsvorhersage.',
+    'AF3-Quelle: ' + af3.source.mmcif.path + '; SHA256 ' + af3.source.mmcif.sha256,
+    'Fachbericht: docs/af3/20261204-cox2-ibuprofen/COX_AF3_Nachpruefung_20261204.md');
+  lines.push('', 'Dieses Protokoll enthält überprüfte Quelldaten und meine eigene Notiz. Es bestätigt keine Messung der Medikamentenwirkung.', '');
   return lines.join('\n');
+}
+
+/** Short, inseparable image legend. Both AF3 RMSDs and its output notice fit in the export strip. */
+export function comparisonExportLines(dataset, exportState) {
+  const focusName = { pocket: 'Bindungstasche', molecule: 'Molekülform', overview: 'Proteinübersicht' }[exportState.focus];
+  const lines = [
+    `Maus-COX-2 / Ibuprofen · ${focusName} · ${dataset.chirality.observed}-Geometrie`,
+    dataset.id === 'af3' ? 'AlphaFold Server · Modell 0 · neutrales IBP (COOH, Ladung 0) · Strukturvorlagen aktiviert'
+      : comparisonSourceLabel(dataset),
+    dataset.id === 'run1' ? 'FEHLERBEISPIEL: R-Ausgabe trotz S-Auftrag. Kein gültiger S-Pose-RMSD.'
+      : dataset.id === 'run2' ? 'S erhalten · Pose-RMSD 0,71 Å nach Proteinfit. Häm-Koordination weicht ab.'
+        : dataset.id === 'af3' ? 'RMSD: 0,29 Å mit austauschbarem O-Paar / 0,85 Å bei neutraler COOH-Zuordnung.'
+          : 'Experimentelles Strukturmodell als Vergleichsgrundlage.',
+  ];
+  if (exportState.overlay && dataset.id !== 'experiment') lines.push('Goldene Stäbe: experimentelles Ibuprofen. Protein und Messung: aktive KI-Quelle.');
+  if (exportState.contactId && exportState.focus === 'pocket') {
+    const contact = comparisonContact(dataset, exportState.contactId);
+    lines.push(`${contact.historical_id}-${contact.protein_atom_name} zu Ibuprofen-${contact.ligand_atom_name}: ${formatDistance(contact.distance)} Å. Atome desselben Modells.`);
+  }
+  lines.push(dataset.id === 'af3'
+    ? 'Starre Ausrichtung am Protein; innere Geometrie unverändert. Keine neue Bindungsvorhersage. Abstände sind keine Bindungsstärken.'
+    : 'Geometrische Abstände sind keine Bindungsstärken. Kein separater Ligandenfit.');
+  if (dataset.id === 'af3') lines.push('Subject to AlphaFold Server Output Terms of Use: https://alphafoldserver.com/output-terms');
+  return lines;
 }

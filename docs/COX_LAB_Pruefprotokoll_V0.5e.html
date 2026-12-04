@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <title>COX-LAB V0.5e · Prüfprotokoll</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#182b3c;background:#f1f5f8;line-height:1.55;font-synthesis:none;--ink:#182b3c;--muted:#536678;--accent:#126d80;--line:#dce5ec}
+    *{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.18em}header{background:#101b2a;color:#edf6fb;padding:34px max(24px,calc((100vw - 960px)/2)) 32px}
+    header p{color:#c3d6e2;max-width:70ch;margin:12px 0 0}.eyebrow{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#7bd1df;margin:0 0 9px}h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.2;margin:0}h2{font-size:1.1rem;line-height:1.35;margin:0}p{margin-top:0}main{max-width:1008px;margin:auto;padding:26px 24px 48px}
+    .intro,.meta,.check,.finish{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}.intro{border-top:4px solid #58bdce}.intro p:last-child{margin-bottom:0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:17px 0 13px}.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid #aebfcb;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-weight:650;font-size:.9rem;text-decoration:none;cursor:pointer}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.button:hover,button:hover{filter:brightness(.96)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #167f99;outline-offset:3px}
+    .muted,.hint{color:var(--muted);font-size:.9rem}.meta{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px}label,.field-label{font-size:.88rem;font-weight:650}input,select,textarea{font:inherit;color:var(--ink);border:1px solid #aebfcb;border-radius:7px;background:#fff;min-width:0;padding:9px 10px}input,select{min-height:44px}textarea{width:100%;resize:vertical;min-height:76px}.check-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:13px}.number{display:inline-flex;align-items:center;justify-content:center;flex:0 0 31px;height:31px;border-radius:9px;background:#e6f3f6;color:var(--accent);font-weight:750}.check-heading h2{padding-top:3px}.steps{color:#3d5667;margin-bottom:12px}.criterion{padding:12px 14px;background:#f0f7f9;border-left:3px solid #5babbc;margin-bottom:17px}.criterion strong{color:#124f61}.row{display:grid;grid-template-columns:190px 1fr;gap:17px;align-items:start}.row .field{gap:7px}.progress{font-size:.93rem;font-weight:650;color:#1b6275;margin:0 0 10px}.finish{border-top:3px solid #efb75b}.finish h2{margin-bottom:12px}.finish p{max-width:78ch}.scope{font-size:.88rem;color:#596d7d}.print-note{display:none;white-space:pre-wrap;overflow-wrap:anywhere}.save-status{font-size:.85rem;color:var(--muted);min-height:1.5em;margin:10px 0 0}.check[data-result="problem"]{border-color:#b56e39}.check[data-result="passed"]{border-color:#69a99b}.reply{display:block;width:100%;min-height:100px;margin-top:8px;background:#f8fafc}.footer{color:var(--muted);font-size:.85rem;line-height:1.65;margin:24px 0 0}
+    @media(max-width:620px){main{padding:18px 14px 32px}header{padding:26px 20px}.intro,.meta,.check,.finish{padding:18px}.meta,.row{grid-template-columns:1fr}.row{gap:12px}.actions .button,.actions button{flex:1 1 190px}}
+    @media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10pt}header{background:#fff;color:#182b3c;padding:0 0 5mm;border-bottom:1pt solid #aebfcb}header p,.eyebrow{color:#536678}header h1{font-size:19pt}main{max-width:none;padding:5mm 0 0}.intro,.meta,.check,.finish{padding:4mm;border:1pt solid #c7d4dc;border-radius:0;margin-bottom:4mm;break-inside:avoid}.actions,.no-print,.save-status{display:none!important}.meta{grid-template-columns:1fr 1fr}.row{grid-template-columns:38mm 1fr;gap:4mm}.row textarea,.finish textarea{display:none}.print-note{display:block;min-height:9mm;margin:0}.criterion{padding:2mm 3mm;border-left:2pt solid #8da7b3;background:#fff}.progress,.criterion strong{color:#182b3c}input,select{border:0;padding:1mm 0;background:#fff;color:#182b3c;font-size:10pt;min-height:0}select{appearance:none}.hint,.scope,.footer{font-size:9pt}a{color:#182b3c}.footer{margin-top:4mm}.number{height:7mm;flex-basis:7mm;border:1pt solid #b7cbd4;background:#fff}.check-heading{margin-bottom:3mm}label,.field-label{font-size:9pt}.reply{background:#fff}}
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">COX-LAB · V0.5e · Autorenprüfung offen</p>
+    <h1>Vierte Quelle und Lehrkräfteband prüfen</h1>
+    <p>Drei gezielte Prüfgruppen für AlphaFold 3 im Hauptvergleich und die neue Lehrbegleitung. V0.5d ist freigegeben; die vollständige frühere Prüfung muss nicht wiederholt werden.</p>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="start-heading">
+      <h2 id="start-heading">Direkt zu den Ergänzungen</h2>
+      <p style="margin-top:12px">Im zweiten Bereich steht nun <strong>KI-Lauf 3 · AlphaFold 3</strong> neben Experiment und den beiden Boltz-Läufen. Der Exkurs bleibt erhalten. Der neue Lehrkräfteband vertieft die Vorbereitung und Begleitung.</p>
+      <div class="actions no-print">
+        <a class="button primary" href="https://ekerzendorfer.github.io/COX_LAB/comparison.html?v=0.5e" target="_blank" rel="noopener">Vier Quellen vergleichen</a>
+        <a class="button" href="https://ekerzendorfer.github.io/COX_LAB/methods.html?v=0.5e" target="_blank" rel="noopener">AlphaFold-Exkurs</a>
+        <a class="button" href="https://ekerzendorfer.github.io/COX_LAB/docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.html" target="_blank" rel="noopener">Lehrkräfteband lesen</a>
+        <a class="button" href="https://ekerzendorfer.github.io/COX_LAB/docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.pdf" target="_blank" rel="noopener">Lehrkräfteband als PDF</a>
+        <a class="button" href="https://ekerzendorfer.github.io/COX_LAB/docs/unterricht/COX_LAB_Lehrkraefteband_V1.0_Material.zip">Materialpaket</a>
+      </div>
+      <p class="hint">Bitte prüfe zuerst, dass im Kopf der geöffneten App <strong>V0.5e</strong> steht. Die Links führen zur jeweils bereitgestellten Fassung; ein Versionsparameter allein veröffentlicht kein Update. Die sichtbare 3D-Qualität und die PNG-Lesbarkeit prüfst du auf deinem WebGL-fähigen Gerät.</p>
+    </section>
+    <form id="protocol">
+      <section class="meta" aria-label="Angaben zur Prüfung">
+        <div class="field"><label for="reviewer">Geprüft von</label><input id="reviewer" name="reviewer" autocomplete="name" maxlength="120" placeholder="Name oder Kürzel"></div>
+        <div class="field"><label for="date">Datum</label><input id="date" name="date" type="date"></div>
+        <div class="field"><label for="browser">Browser / Gerät</label><input id="browser" name="browser" maxlength="200" placeholder="z. B. Chrome, Notebook"></div>
+        <div class="field"><label for="version">Geprüfte Adresse / Version</label><input id="version" name="version" maxlength="500" placeholder="V0.5e / Link zur geöffneten App"></div>
+      </section>
+
+      <section class="check" data-check="1" aria-labelledby="check1">
+        <div class="check-heading"><span class="number" aria-hidden="true">1</span><h2 id="check1">Vierte Quelle und sichtbaren Exkurs finden</h2></div>
+        <p class="steps">Öffne den KI-Vergleich. Folge Experiment → KI-Lauf 1 → KI-Lauf 2 → KI-Lauf 3 · AlphaFold 3. Wechsle auch frei zwischen den Quellen. Wähle bei AlphaFold nacheinander Arg120 und Tyr355, schalte die experimentelle Überlagerung aus und ein und öffne den sichtbar verlinkten Exkurs.</p>
+        <p class="criterion"><strong>Erwartet:</strong> Vier Quellen sind direkt erkennbar. Beim Umschalten bleibt die Blickrichtung erhalten. Die AF3-Linien gehören zur aktiven Quelle und zeigen 2,78 Å bzw. 2,56 Å, jeweils zum zugeordneten O1. Die Lagewerte 0,29 Å und 0,85 Å stehen gemeinsam mit verständlicher Erklärung da. Der Exkurs bleibt zugänglich; die Weiter-Schaltfläche führt nach AF3 zur Matrix.</p>
+        <div class="row"><div class="field"><label for="result1">Ergebnis · Gruppe 1</label><select id="result1" name="result1"><option value="open">Noch offen</option><option value="passed">Bestanden</option><option value="problem">Auffälligkeit</option></select></div><div class="field"><label for="note1">Beobachtung / Auffälligkeit</label><textarea id="note1" name="note1" rows="2" maxlength="4000"></textarea><p class="print-note" id="print-note1"></p></div></div>
+      </section>
+
+      <section class="check" data-check="2" aria-labelledby="check2">
+        <div class="check-heading"><span class="number" aria-hidden="true">2</span><h2 id="check2">AF3 sichern und vorhandene Bedienung erhalten</h2></div>
+        <p class="steps">Wähle AlphaFold, ergänze eine kurze Notiz und lade Markdown-Protokoll, PNG und Bildlegende herunter. Öffne die Dateien. Lade die Seite neu und prüfe die Notiz. Wechsle kurz zu Lauf 1 und zu Lauf 2; ein vollständiger neuer Animationstest ist nicht nötig.</p>
+        <p class="criterion"><strong>Erwartet:</strong> Die Dateien nennen KI-Lauf 3 / AlphaFold 3, Modell 0, beide Lagewerte und die eigenen Quellen-/Bedingungshinweise. Die Bildlegende ist vollständig lesbar. Die Notiz bleibt vorhanden; eine ältere V0.5d-Notiz wird übernommen. Bei AF3 und Lauf 1 fehlt der Annäherungsblock vollständig, bei Experiment und Lauf 2 ist er weiter verfügbar.</p>
+        <div class="row"><div class="field"><label for="result2">Ergebnis · Gruppe 2</label><select id="result2" name="result2"><option value="open">Noch offen</option><option value="passed">Bestanden</option><option value="problem">Auffälligkeit</option></select></div><div class="field"><label for="note2">Beobachtung / Auffälligkeit</label><textarea id="note2" name="note2" rows="2" maxlength="4000"></textarea><p class="print-note" id="print-note2"></p></div></div>
+      </section>
+
+      <section class="check" data-check="3" aria-labelledby="check3">
+        <div class="check-heading"><span class="number" aria-hidden="true">3</span><h2 id="check3">Lehrkräfteband öffnen und für den Unterricht beurteilen</h2></div>
+        <p class="steps">Öffne den Lehrkräfteband in HTML und als PDF, danach Markdown bzw. das Materialpaket. Betrachte die sieben Abbildungen. Lies exemplarisch den medizinischen Einstieg, eine Stationsbegleitung und die Erklärung der beiden AlphaFold-Lagewerte.</p>
+        <p class="criterion"><strong>Erwartet:</strong> Die Dateien öffnen sich, Texte und Abbildungen sind gut lesbar. Hintergrund und erwartbare Schülerbeobachtungen sind unterscheidbar. Die Anleitung passt zu den sichtbaren Bedienelementen und den vier Quellen. Das Schüler-Skriptum bleibt separat erreichbar. Der Band hilft bei der Vorbereitung, ohne für Lernende neue technische Voraussetzungen einzuführen.</p>
+        <div class="row"><div class="field"><label for="result3">Ergebnis · Gruppe 3</label><select id="result3" name="result3"><option value="open">Noch offen</option><option value="passed">Bestanden</option><option value="problem">Auffälligkeit</option></select></div><div class="field"><label for="note3">Beobachtung / Auffälligkeit</label><textarea id="note3" name="note3" rows="2" maxlength="4000"></textarea><p class="print-note" id="print-note3"></p></div></div>
+      </section>
+
+      <section class="finish" aria-labelledby="finish-heading">
+        <h2 id="finish-heading">Rückmeldung festhalten</h2>
+        <p class="progress" id="progress" role="status" aria-live="polite">0 von 3 Prüfgruppen bestanden · 3 offen</p>
+        <div class="field"><label for="overall">Zusätzliche Anmerkung</label><textarea id="overall" name="overall" rows="3" maxlength="8000" placeholder="Was sollte für den Unterricht noch verbessert werden?"></textarea><p class="print-note" id="print-overall"></p></div>
+        <div class="no-print" style="margin-top:18px"><label for="reply">Text für die Rückmeldung</label><textarea class="reply" id="reply" rows="5" readonly aria-describedby="reply-hint"></textarea><p class="hint" id="reply-hint">Der Text fasst deine Auswahl zusammen. Er wird nirgendwo automatisch versendet.</p></div>
+        <div class="actions no-print"><button class="primary" id="download" type="button">Protokoll als Text speichern</button><button id="print" type="button">Drucken / als PDF sichern</button></div>
+        <p class="save-status" id="save-status" role="status" aria-live="polite">Einträge werden in diesem Browser gespeichert, soweit der Browser dies erlaubt.</p>
+      </section>
+    </form>
+    <p class="scope">V0.5d ist durch „1–5 bestanden, V0.5d-Forschungsweg und AlphaFold-Vergleich freigegeben.“ angenommen. Die drei offenen Prüfgruppen betreffen nur die Ergänzungen in V0.5e. Eine Autorenfreigabe ersetzt keine spätere Erprobung mit einer Schulklasse.</p>
+    <p class="footer">Das Protokoll speichert lokal im Browser und sendet nichts ab. Für eine dauerhafte Sicherung lade den Text herunter oder drucke als PDF. <a href="https://ekerzendorfer.github.io/COX_LAB/docs/V0.5e_ARTIKEL_UEBERGABE.md" target="_blank" rel="noopener">Artikelübergabe V0.5e</a> · <a href="https://ekerzendorfer.github.io/COX_LAB/docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html" target="_blank" rel="noopener">Schüler-Skriptum V1.2</a></p>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const key = 'cox-lab-author-protocol-v0.5e';
+      const form = document.getElementById('protocol');
+      const fields = [...form.querySelectorAll('input[name], select[name], textarea[name]')];
+      const titles = ["Vierte Quelle und sichtbaren Exkurs finden", "AF3 sichern und vorhandene Bedienung erhalten", "Lehrkräfteband öffnen und für den Unterricht beurteilen"];
+      const labels = { open: 'Noch offen', passed: 'Bestanden', problem: 'Auffälligkeit' };
+      const $ = (id) => document.getElementById(id);
+      let storageAvailable = true;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+        if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+          for (const field of fields) if (typeof saved[field.name] === 'string') {
+            const value = saved[field.name];
+            if (field.tagName !== 'SELECT' || Object.hasOwn(labels, value)) {
+              field.value = value.slice(0, field.maxLength > 0 ? field.maxLength : 500);
+            }
+          }
+        }
+      } catch { storageAvailable = false; }
+      if (!$('date').value) {
+        const now = new Date();
+        $('date').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      }
+      const values = () => Object.fromEntries(fields.map((field) => [field.name, field.value]));
+      function report() {
+        const data = values();
+        const results = titles.map((_, i) => data[`result${i+1}`]);
+        const passed = results.filter((result) => result === 'passed').length;
+        const problems = results.filter((result) => result === 'problem').length;
+        const open = results.filter((result) => result === 'open').length;
+        $('progress').textContent = `${passed} von ${titles.length} Prüfgruppen bestanden · ${open} offen${problems ? ` · ${problems} mit Auffälligkeit` : ''}`;
+        const lines = ['COX-LAB V0.5e · Autorenprüfung', `Geprüft von: ${data.reviewer || '—'}`, `Datum: ${data.date || '—'}`, `Browser / Gerät: ${data.browser || '—'}`, `Adresse / Version: ${data.version || 'V0.5e'}`, ''];
+        if (passed === titles.length) lines.push('1–3 bestanden, V0.5e-KI-Vergleich und Lehrkräfteband freigegeben.', '');
+        for (let i=1;i<=titles.length;i++) {
+          lines.push(`${i}. ${titles[i-1]}: ${labels[data[`result${i}`]]}`);
+          if (data[`note${i}`].trim()) lines.push(data[`note${i}`].trim());
+          lines.push('');
+          $(`print-note${i}`).textContent = data[`note${i}`].trim() || '—';
+          document.querySelector(`[data-check="${i}"]`).dataset.result = data[`result${i}`];
+        }
+        $('print-overall').textContent = data.overall.trim() || '—';
+        if (data.overall.trim()) lines.push('Zusätzliche Anmerkung:', data.overall.trim(), '');
+        lines.push('Die Rückmeldung betrifft die vierte Quelle im KI-Vergleich, ihre Exporte und den Lehrkräfteband in V0.5e. Die frühere Gesamtprüfung wurde nicht wiederholt. Die Abnahme ist keine Klassenerprobung und kein Nachweis allgemeiner KI-Überlegenheit.');
+        $('reply').value = lines.join('\n');
+        return lines.join('\n');
+      }
+      function update() {
+        report();
+        try {
+          localStorage.setItem(key, JSON.stringify(values()));
+          storageAvailable = true;
+        } catch { storageAvailable = false; }
+        $('save-status').textContent = storageAvailable
+          ? 'Einträge in diesem Browser gespeichert. Für eine dauerhafte Sicherung bitte als Text herunterladen.'
+          : 'Der Browser erlaubt hier keine dauerhafte Speicherung. Bitte das ausgefüllte Protokoll als Text herunterladen.';
+      }
+      form.addEventListener('submit', (event) => event.preventDefault());
+      form.addEventListener('input', update);
+      form.addEventListener('change', update);
+      $('print').addEventListener('click', () => { report(); window.print(); });
+      $('download').addEventListener('click', () => {
+        const blob = new Blob(['\ufeff', report(), '\n'], { type:'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = `COX_LAB_Pruefprotokoll_V0.5e_${$('date').value || 'undatiert'}.txt`;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+      window.addEventListener('beforeprint', report);
+      update();
+    })();
+  </script>
+</body>
+</html>

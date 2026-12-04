@@ -8,10 +8,10 @@ import { proteinPdb, makeLigandSpecs } from './viewer.mjs';
 import {
   MATRIX_VERSION, DEFAULT_MATRIX_STATE, SOURCE_COLORS, checkedMatrixState,
   datasetFor, selectedDataset, caseFor, ligandInstance, matrixContact, SITE_COLOR, speciesLabel,
-} from './matrix-data.mjs?v=0.5d';
+} from './matrix-data.mjs?v=0.5e';
 import { formatDistance } from './reference.mjs';
-import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5d';
-import { checkedApproachCamera, closeupApproachCamera } from './approach-camera.mjs?v=0.5d';
+import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5e';
+import { checkedApproachCamera, closeupApproachCamera } from './approach-camera.mjs?v=0.5e';
 
 const COLORS = Object.freeze({
   background: '#101b2a', protein: '#8cabb7', context: '#506777',

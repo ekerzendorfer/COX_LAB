@@ -7,11 +7,11 @@
 import { proteinPdb, makeLigandSpecs } from './viewer.mjs';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS, checkedComparisonState,
-  datasetFor, ligandInstance, comparisonContact,
-} from './comparison-data.mjs?v=0.5d';
+  datasetFor, ligandInstance, comparisonContact, comparisonSourceLabel, APPROACH_DATASET_IDS,
+} from './comparison-data.mjs?v=0.5e';
 import { formatDistance } from './reference.mjs';
-import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5d';
-import { checkedApproachCamera, closeupApproachCamera } from './approach-camera.mjs?v=0.5d';
+import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5e';
+import { checkedApproachCamera, closeupApproachCamera } from './approach-camera.mjs?v=0.5e';
 
 const COLORS = Object.freeze({
   background: '#101b2a', protein: '#8cabb7', context: '#506777',
@@ -115,7 +115,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
         if (delta !== 0) throw new Error('Eine Darstellungskoordinate weicht von den geprüften Daten ab.');
       }
     }
-    const expected = 4530 + (state.overlay && state.datasetId !== 'experiment' ? 15 : 0);
+    const expected = datasetFor(data, state.datasetId).structure.atoms.length + (state.overlay && state.datasetId !== 'experiment' ? 15 : 0);
     if (count !== expected) throw new Error('Die Atomzahl der Vergleichsansicht stimmt nicht.');
     maxCoordinateDelta = 0;
   }
@@ -389,7 +389,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     if (!cameraDefaults.has(key)) {
       // Both permitted sources share one framing, without privileging either
       // ligand. R remains a static error example and has no animated path.
-      const coordinates = data.datasets.filter((dataset) => dataset.id !== 'run1').flatMap((dataset) => {
+      const coordinates = data.datasets.filter((dataset) => APPROACH_DATASET_IDS.includes(dataset.id)).flatMap((dataset) => {
         const end = ligandInstance(dataset).atoms.map((atom) => atom.xyz);
         const start = rigidApproachCoordinates(end, approachPlan.offset, 0);
         const anchors = dataset.mapping.hotspots.filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))
@@ -405,7 +405,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
   function frameApproach(cameraMode = 'context') {
     requireReady();
     checkedApproachCamera(cameraMode);
-    if (!state || !['experiment', 'run2'].includes(state.datasetId) || exporting || approach) {
+    if (!state || !APPROACH_DATASET_IDS.includes(state.datasetId) || exporting || approach) {
       throw new Error('Die Animationsansicht kann nur an einer statischen Endlage gewählt werden.');
     }
     viewer.setView(approachCamera(cameraMode));
@@ -456,7 +456,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
   function beginApproach({ cameraMode = 'context' } = {}) {
     checkedApproachCamera(cameraMode);
     requireReady();
-    if (!state || !['experiment', 'run2'].includes(state.datasetId) || exporting) {
+    if (!state || !APPROACH_DATASET_IDS.includes(state.datasetId) || exporting) {
       throw new Error('Die Veranschaulichung ist nur für Experiment und KI-Lauf 2 verfügbar.');
     }
     endApproach();
@@ -567,7 +567,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
       context.font = 'bold 42px sans-serif';
       context.fillText(title, 55, 66, 2290);
       context.fillStyle = '#b7ccda'; context.font = '27px sans-serif';
-      context.fillText('Maus-COX-2 · Ibuprofen · COX-LAB V' + COMPARISON_VERSION + ' · aktive Quelle: ' + (active.source.run_id || 'PDB 4PH9 / A'), 55, 106, 2290);
+      context.fillText('Maus-COX-2 · Ibuprofen · COX-LAB V' + COMPARISON_VERSION + ' · aktive Quelle: ' + comparisonSourceLabel(active), 55, 106, 2290);
       context.fillStyle = '#f2f6fa'; context.fillRect(0, 1410, 2400, 390);
       context.fillStyle = '#203b4d'; context.font = '26px sans-serif';
       let y = 1455;

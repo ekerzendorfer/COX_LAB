@@ -2,50 +2,75 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
-## V0.5d · Einfacher Forschungsweg und optionaler AlphaFold-Vergleich
+## V0.5e · Vier Quellen im KI-Vergleich und Lehrkräfteband
 
-**V0.5c ist am 4. Dezember 2026 vom Autor freigegeben** und mit
-[PR #15](https://github.com/ekerzendorfer/COX_LAB/pull/15) auf `main` übernommen.
-**V0.5d ist die neue Prüffassung; ihre Autorenabnahme ist noch offen.**
+**V0.5d ist vom Autor freigegeben:** „1–5 bestanden, V0.5d-Forschungsweg und
+AlphaFold-Vergleich freigegeben.“ Die Fassung wurde mit
+[PR #16](https://github.com/ekerzendorfer/COX_LAB/pull/16) auf `main` übernommen
+(Merge `f9bd48d43247127c008b953f85951ca40e06037c`).
+**V0.5e ist die neue Prüffassung; ihre Autorenabnahme ist noch offen.**
 
-Der Kernweg führt mit sichtbaren nächsten Schritten durch **Experiment →
-KI-Prüfung → COX-1/COX-2-Vergleich**. „Mit Ibuprofen beginnen“ öffnet direkt die
-Modellansicht. Notizen und Darstellungseinstellungen begleiten den Weg; sie
-blockieren den Einstieg nicht. V0.5c-Notizen und Ansichtsdateien bleiben lesbar.
+Der Forschungsweg führt durch **Experiment → KI-Prüfung → COX-1/COX-2-Vergleich**.
+Im zweiten Bereich ist AlphaFold 3 jetzt direkt als vierte Quelle erreichbar:
+**Experiment → KI-Lauf 1 → KI-Lauf 2 → KI-Lauf 3 · AlphaFold 3**. Die
+Weiter-Schaltflächen folgen dieser Reihenfolge und führen anschließend zur
+Matrix. Alle Quellen bleiben frei anwählbar. Der ausführliche AlphaFold-Exkurs
+bleibt erhalten und ist oberhalb des Vergleichs deutlich verlinkt.
 
-Beim R-Fehlerbeispiel ist die Annäherungsbedienung ganz ausgeblendet. In den
-anderen Vergleichsquellen sind Hinweise und Bedienelemente kompakter; der
-Molekülbereich erhält mehr Höhe. Die freigegebenen Kameras, Wege und Endlagen
-bleiben erhalten.
+AlphaFold und das R-Fehlerbeispiel werden statisch dargestellt; bei beiden ist
+der Annäherungsblock ausgeblendet. Experiment und Boltz-Lauf 2 behalten ihre
+freigegebenen Ansichten und schematischen Bewegungen. Die Blickrichtung bleibt
+beim Quellenwechsel erhalten. Notizen aus V0.5d bleiben lesbar.
 
 | Einstieg | Zweck |
 |---|---|
-| [Forschungsweg beginnen](https://ekerzendorfer.github.io/COX_LAB/index.html?v=0.5d) | Experimentelles Ibuprofen finden, Tasche öffnen, Kontakte messen |
-| [KI-Vergleich](https://ekerzendorfer.github.io/COX_LAB/comparison.html?v=0.5d) | R-Fehlerbeispiel und geeigneteren zweiten Boltz-Lauf prüfen |
-| [Vergleichsmatrix](https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5d) | Zwei Enzyme, zwei Wirkstoffe und unabhängige Hemmungsdaten |
-| [Optional: AlphaFold 3](https://ekerzendorfer.github.io/COX_LAB/methods.html?v=0.5d) | Vorberechnetes AF3-Ergebnis mit Boltz-2 und Experiment betrachten |
-| [HTML-Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.5d.html) | Fünf gezielte Prüfgruppen für die neue Fassung |
-| [Forschungsskriptum V1.2](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html) · [PDF](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf) | Bereits freigegebene Grundlagen und Lernbegleitung |
-| [Artikelübergabe V0.5d](docs/V0.5d_ARTIKEL_UEBERGABE.md) | Entwicklungsstand, Befunde, Quellen und Textvorschlag |
+| [Forschungsweg beginnen](index.html?v=0.5e) | Experimentelles Ibuprofen finden, Tasche öffnen, Kontakte messen |
+| [KI-Vergleich mit vier Quellen](comparison.html?v=0.5e) | R-Fehler, zweiten Boltz-Lauf und AlphaFold-Modell gemeinsam prüfen |
+| [Vergleichsmatrix](matrix.html?v=0.5e) | Zwei Enzyme, zwei Wirkstoffe und unabhängige Hemmungsdaten |
+| [AlphaFold-Exkurs](methods.html?v=0.5e) | Eingaben, alle fünf AF3-Ausgaben und beide Lagewerte vertiefen |
+| [HTML-Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.5e.html) | Drei gezielte Prüfgruppen für die Ergänzungen |
+| [Forschungsskriptum V1.2](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html) · [PDF](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf) | Freigegebene Grundlagen und Lernbegleitung für Schülerinnen und Schüler |
+| [Lehrkräfteband V1.0](docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.html) · [PDF](docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.pdf) · [Markdown](docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.md) · [Materialpaket](docs/unterricht/COX_LAB_Lehrkraefteband_V1.0_Material.zip) | Fachliche Vertiefung, sieben Abbildungen und ausführlicher Unterrichtsweg |
+| [Kurzer Forschungsweg V0.5e](docs/unterricht/COX_LAB_Forschungsweg_V0.5e.md) | Kompakte Orientierung für Lernende |
+| [Artikelübergabe V0.5e](docs/V0.5e_ARTIKEL_UEBERGABE.md) | Stand, Befunde, Quellen und Textvorschlag für Teil 3 |
 
-Der neue AlphaFold-Server-Lauf wurde in allen fünf ausgegebenen Modellen
-nachgeprüft. Alle behalten S-Ibuprofen. Angezeigt wird die erste ausgelieferte
-Datei `model_0`, ohne Auswahl anhand ihrer Nähe zum Experiment. Der Server
-verwendete neutrales Ibuprofen und Strukturvorlagen; Boltz verwendete das
-Carboxylat und keine Strukturvorlagen. Daher ist dies eine dokumentierte
-Fallstudie zweier Arbeitsabläufe, kein allgemeiner Modellsieger-Vergleich.
+Die Links beziehen sich auf die bereitgestellte Fassung. Vor der Autorenprüfung
+muss im Kopf der App **V0.5e** stehen; ein Versionsparameter im Link allein
+veröffentlicht keine neue Fassung.
+
+Der Lehrkräfteband ergänzt das Schüler-Skriptum. Er erläutert den medizinischen
+Zusammenhang, Protonierung und Wechselwirkungen, experimentelle und KI-basierte
+Strukturgewinnung sowie den Weg durch sämtliche Stationen. Vorschläge für die
+Unterrichtsplanung, Erwartungshorizonte und häufige Fehlvorstellungen unterstützen
+die erste Durchführung. Die Autorenprüfung des neuen Bandes bleibt offen; eine
+Erprobung mit einer Klasse ist ein eigener nächster Schritt.
+
+### AlphaFold als dokumentierte Fallstudie
+
+Alle fünf ausgegebenen AF3-Modelle wurden nachgeprüft und behalten S-Ibuprofen.
+Die App zeigt **Servermodell 0**, die erste ausgelieferte Datei, ohne Auswahl
+anhand ihrer Nähe zum Experiment. Der Server verwendete neutrales Ibuprofen
+und Strukturvorlagen; Boltz verwendete das Carboxylat und keine Strukturvorlagen.
+Dies ist ein Vergleich konkreter Arbeitsabläufe, kein kontrollierter Benchmark
+und kein allgemeiner Nachweis einer Überlegenheit oder eines Experimentersatzes.
 
 Für AF3 werden **0,29 Å** bei ausdrücklich austauschbarer Sauerstoffzuordnung und
-**0,85 Å** bei striktem neutralem COOH-Graphen gemeinsam ausgewiesen. Die
-Koordinaten bleiben unverändert. [Prüfbericht und alle fünf Ergebnisse](docs/af3/20261204-cox2-ibuprofen/COX_AF3_Nachpruefung_20261204.md)
-erläutern die beiden Zahlen und die konkreten Kontakte. Die AF3-Ausgaben und
-abgeleiteten Darstellungsdaten unterliegen den
-[AlphaFold Server Output Terms of Use](https://alphafoldserver.com/output-terms);
-die Originalbedingungen liegen bei den Quelldateien.
+**0,85 Å** bei striktem neutralem COOH-Graphen gemeinsam ausgewiesen. Beide Werte
+verwenden dieselben Koordinaten nach demselben Proteinfit. Die Kontaktlinien
+gehören zur jeweils aktiven Quelle; in AF3 führen beide zum zugeordneten Atom
+O1. [Prüfbericht und alle fünf Ergebnisse](docs/af3/20261204-cox2-ibuprofen/COX_AF3_Nachpruefung_20261204.md)
+erläutern die beiden Zahlen und die konkreten Kontakte.
 
-Die [V0.5d-Abnahme](docs/V0.5d_ABNAHME.md) konzentriert sich auf den einfachen
-Einstieg, die Platznutzung und den zusätzlichen Vergleich. Weitere GPU-Läufe
-und Aspirin sind für den Artikelabschluss nicht erforderlich.
+Die AF3-Ausgaben und abgeleiteten Darstellungsdaten unterliegen den
+[AlphaFold Server Output Terms of Use](https://alphafoldserver.com/output-terms).
+Quellen- und Bedingungshinweise bleiben in Abbildung, Legende und Protokoll
+enthalten. Für die Anzeige wurde der ganze Komplex starr am Protein ausgerichtet;
+seine innere Geometrie wurde nicht verändert.
+
+Die [V0.5e-Abnahme](docs/V0.5e_ABNAHME.md) konzentriert sich auf die vierte Quelle,
+ihre Exporte und den Lehrkräfteband. Die erfolgreiche V0.5d-Prüfung wird nicht
+vollständig wiederholt. Weitere GPU-Läufe und Aspirin sind für den
+Artikelabschluss nicht erforderlich.
 
 ### Freigegebene Matrix und Lernweg
 
@@ -66,8 +91,8 @@ Eigene Notizen bleiben frei formuliert. Atomabstände, Matrixprotokoll,
 Bild und Bildlegende nennen ihre Quellen. Die optionale Animation erreicht
 jeweils die gespeicherte Endlage; Weg und Geschwindigkeit bleiben gestaltet.
 Zwischenlagen erhalten keine wissenschaftlichen Messwerte oder Exporte.
-Der bereits freigegebene [KI-Vergleich](comparison.html?v=0.5d) bewahrt
-Lauf 1 als statisches R-Fehlerbeispiel und den geprüften zweiten S-Lauf.
+Der [KI-Vergleich](comparison.html?v=0.5e) bewahrt Lauf 1 als statisches
+R-Fehlerbeispiel und den geprüften zweiten S-Lauf; AlphaFold ergänzt die vierte Quelle.
 
 ### Berechnungsstand: alle vier Kombinationen geprüft
 
@@ -175,6 +200,28 @@ Die menschliche Referenzsequenz dient ausschließlich der homologen Positionszuo
 Die aktuelle gemeinsame Inhaltsquelle ist `docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.md`. Frühere Fassungen bleiben als historische Artefakte erhalten. `python3 scripts/build_research_guide.py` setzt daraus PDF, HTML und das Materialpaket; `--check` prüft die bytegleiche Reproduktion ohne Schreibzugriff. Die optionalen Abhängigkeiten stehen in `requirements-guide.txt` (ReportLab, Pandoc und Liberation Sans). Die Ibuprofen-Abbildung wird separat mit `python3 scripts/build_ibuprofen_guide_figure.py` erzeugt; auch dieser Generator unterstützt `--check`. Dafür werden RDKit aus `requirements-data.txt` und Inkscape 1.4 verwendet. Die Browser-Anwendung benötigt diese Werkzeuge nicht. Nach inhaltlichen oder gestalterischen Änderungen sind alle PDF-Seiten erneut visuell zu kontrollieren.
 
 ## Lokal starten
+
+### Lehrkräfteband aktualisieren
+
+Die gemeinsame Textquelle ist `docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.md`.
+Die Druckfassung umfasst 30 A4-Seiten mit 13 Kapiteln und sieben Abbildungen.
+Der eigenständige HTML-Band bettet die Bilder ein; das Materialpaket enthält
+zusätzlich die bearbeitbare Markdown-Datei sowie PNG- und SVG-Abbildungen.
+
+```bash
+python3 scripts/build_teacher_figures.py
+python3 scripts/build_teacher_guide.py
+python3 scripts/build_teacher_guide.py --check
+```
+
+Dafür werden die optionalen Pakete aus `requirements-guide.txt`, Pandoc und
+DejaVu Sans benötigt. Die chemische Abbildung wird unverändert aus dem bereits
+geprüften Schülermaterial übernommen. Neue Figuren beruhen auf Quellendaten
+beziehungsweise benannten Fachquellen; ihre Prüfsummen und Herkunft stehen in
+`docs/unterricht/lehrkraefte_v1/figures-manifest.json`. Nach Änderungen an Text
+oder Satz sind die PDF-Seiten erneut visuell zu kontrollieren.
+
+### Browser-Anwendung
 
 Benötigt werden Node.js ab Version 20 für Tests/Build und ein gewöhnlicher lokaler Webserver. Die Browser-Anwendung selbst hat keinen Serverteil. Bibliothek, Stile und Strukturdaten liegen lokal im Repository; es ist keine Script-CDN-Verbindung erforderlich.
 

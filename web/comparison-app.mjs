@@ -1,18 +1,19 @@
-import { createComparisonViewer } from './comparison-viewer.mjs?v=0.5d';
-import { createApproachPlayback } from './approach-playback.mjs?v=0.5d';
-import { APPROACH_CAMERA_LABELS, checkedApproachCamera } from './approach-camera.mjs?v=0.5d';
+import { createComparisonViewer } from './comparison-viewer.mjs?v=0.5e';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.5e';
+import { APPROACH_CAMERA_LABELS, checkedApproachCamera } from './approach-camera.mjs?v=0.5e';
 import {
-  COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS,
-  decodeComparison, datasetFor, comparisonContact, comparisonCopy,
-  comparisonCaption, comparisonMarkdown,
-} from './comparison-data.mjs?v=0.5d';
+  COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS, APPROACH_DATASET_IDS,
+  datasetFor, comparisonContact, comparisonCopy, nextComparisonDataset,
+  comparisonCaption, comparisonMarkdown, comparisonExportLines,
+} from './comparison-data.mjs?v=0.5e';
 import { formatDistance } from './reference.mjs';
+import { decodeComparisonWithAf3, COMPARISON_SHA256, AF3_SHA256 } from './comparison-with-af3.mjs?v=0.5e';
 
 const DATA_URL = new URL('../data/comparison/v0.4d/comparison.json', import.meta.url);
-const DATA_SHA256 = '8632a4336d383b3476f852e625a976946dc7c028007369f0a5f846f34b2491d3';
+const AF3_URL = new URL('../data/af3/v0.5d/af3.json', import.meta.url);
 const NOTE_KEY = 'cox-lab:comparison:0.4d';
 const FOCUS_NAMES = Object.freeze({ pocket: 'Bindungstasche', molecule: 'Molekülform', overview: 'Proteinübersicht' });
-const SHORT_NAMES = Object.freeze({ experiment: 'Experiment', run1: 'KI-Lauf 1', run2: 'KI-Lauf 2' });
+const SHORT_NAMES = Object.freeze({ experiment: 'Experiment', run1: 'KI-Lauf 1', run2: 'KI-Lauf 2 · Boltz-2', af3: 'KI-Lauf 3 · AlphaFold 3' });
 const $ = (id) => document.getElementById(id);
 const state = { ...DEFAULT_COMPARISON_STATE };
 
@@ -55,9 +56,10 @@ function updateApproachUI() {
   const { phase, progress, active } = playback.getState();
   document.querySelectorAll('input[name="approach-view"]').forEach((input) => { input.checked = input.value === approachCameraMode; });
   const isErrorExample = state.datasetId === 'run1';
-  // The R output is deliberately a static chemistry example. Hide the whole
-  // optional playback area instead of suggesting an unavailable calculation.
-  $('comparison-approach-panel').hidden = isErrorExample;
+  const supportsApproach = APPROACH_DATASET_IDS.includes(state.datasetId);
+  // R remains a static chemistry example; AF3 is an additional static source.
+  // Only the two accepted illustration endpoints expose playback controls.
+  $('comparison-approach-panel').hidden = !supportsApproach;
   $('approach-caption').textContent = approachCaption();
   $('approach-frame-caption').textContent = approachCaption();
   $('approach-frame-caption').hidden = !active;
@@ -72,7 +74,7 @@ function updateApproachUI() {
   $('approach-pause').textContent = phase === 'paused' ? 'Fortsetzen' : 'Pause';
   $('approach-start').textContent = phase === 'complete' || phase === 'paused' ? 'Wiederholen'
     : motionPreference?.matches ? 'Bewegung trotzdem zeigen' : 'Annäherung starten';
-  $('approach-reduced-motion').hidden = !motionPreference?.matches || isErrorExample;
+  $('approach-reduced-motion').hidden = !motionPreference?.matches || !supportsApproach;
   $('approach-hint').hidden = graphicsReady && phase === 'idle';
   $('approach-hint').textContent = isErrorExample
     ? 'Für Lauf 1 gibt es keine Animation. Vergleiche seine R-Geometrie statisch mit Experiment und Lauf 2; ein Umformen von R zu S wird nicht gezeigt.'
@@ -101,7 +103,7 @@ function cancelApproach() {
 }
 
 function startApproach() {
-  if (!dataReady || !graphicsReady || exporting || state.datasetId === 'run1') return;
+  if (!dataReady || !graphicsReady || exporting || !APPROACH_DATASET_IDS.includes(state.datasetId)) return;
   try {
     cancelApproach();
     if (state.focus !== 'pocket') {
@@ -136,10 +138,10 @@ function setEnabled() {
   $('comparison-download-image').disabled = !graphicsReady || exporting || active;
   $('comparison-overlay').disabled = !dataReady || exporting || active || state.datasetId === 'experiment';
   $('comparison-clear-contact').disabled = !dataReady || exporting || active || !state.contactId || state.focus !== 'pocket';
-  $('approach-start').disabled = !graphicsReady || exporting || phase === 'running' || state.datasetId === 'run1';
+  $('approach-start').disabled = !graphicsReady || exporting || phase === 'running' || !APPROACH_DATASET_IDS.includes(state.datasetId);
   $('approach-pause').disabled = !graphicsReady || exporting || !active;
-  document.querySelectorAll('input[name="approach-view"]').forEach((input) => { input.disabled = !graphicsReady || exporting || active || state.datasetId === 'run1'; });
-  $('approach-end').disabled = !graphicsReady || exporting || state.datasetId === 'run1';
+  document.querySelectorAll('input[name="approach-view"]').forEach((input) => { input.disabled = !graphicsReady || exporting || active || !APPROACH_DATASET_IDS.includes(state.datasetId); });
+  $('approach-end').disabled = !graphicsReady || exporting || !APPROACH_DATASET_IDS.includes(state.datasetId);
 }
 
 function showAtomDetail(atom, datasetId) {
@@ -233,13 +235,15 @@ function updateText() {
   $('chirality-explanation').textContent = copy.chemistry;
   $('pose-metric').textContent = copy.metric;
   $('pose-explanation').textContent = copy.position;
+  $('comparison-af3-context').hidden = state.datasetId !== 'af3';
   const next = {
     experiment: ['KI-Lauf 1 prüfen', 'Vergleiche zuerst die Molekülform des ersten KI-Ergebnisses mit der experimentellen Referenz.'],
     run1: ['KI-Lauf 2 prüfen', 'Die falsche Händigkeit ist erkannt. Prüfe jetzt den Lauf mit zusätzlichen Geometriehilfen.'],
-    run2: ['', 'S ist erhalten. Halte kurz fest, was das Modell leistet und was offenbleibt. Danach vergleichst du die beiden COX-Enzyme.'],
+    run2: ['KI-Lauf 3 · AlphaFold 3 prüfen', 'S ist erhalten. Vergleiche jetzt ein zweites KI-Verfahren und beachte seine anderen Eingabebedingungen.'],
+    af3: ['', 'Du hast zwei KI-Verfahren geprüft. Halte deine Beobachtung und die Grenzen fest; danach vergleichst du die beiden COX-Enzyme.'],
   }[state.datasetId];
-  $('comparison-next-source').hidden = state.datasetId === 'run2';
-  $('comparison-next-section').hidden = state.datasetId !== 'run2';
+  $('comparison-next-source').hidden = state.datasetId === 'af3';
+  $('comparison-next-section').hidden = state.datasetId !== 'af3';
   $('comparison-next-source').textContent = next[0];
   $('comparison-next-hint').textContent = next[1];
   document.querySelector('.result-card').dataset.active = dataset.id;
@@ -298,15 +302,20 @@ async function load() {
   try { viewer?.destroy(); } catch { /* A lost graphics context can also fail during cleanup. */ }
   viewer = undefined;
   try {
-    const response = await fetch(DATA_URL, { signal: controller.signal, cache: 'no-cache' });
-    if (!response.ok) throw new Error(`Die Vergleichsdaten konnten nicht geladen werden (HTTP ${response.status}).`);
-    const bytes = await response.arrayBuffer();
-    if (globalThis.crypto?.subtle) {
+    const readVerified = async (url, expectedHash) => {
+      const response = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
+      if (!response.ok) throw new Error(`Die Vergleichsdaten konnten nicht geladen werden (HTTP ${response.status}).`);
+      const bytes = await response.arrayBuffer();
+      if (!globalThis.crypto?.subtle) throw new Error('Die Datenprüfung benötigt HTTPS oder localhost.');
       const digest = await crypto.subtle.digest('SHA-256', bytes);
       const hash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-      if (hash !== DATA_SHA256) throw new Error('Die Prüfsumme der Vergleichsdaten stimmt nicht mit dem freigegebenen Stand überein. Bitte die Seite vollständig neu laden.');
-    }
-    const decoded = decodeComparison(JSON.parse(new TextDecoder().decode(bytes)));
+      if (hash !== expectedHash) throw new Error('Eine Prüfsumme stimmt nicht mit dem freigegebenen Stand überein. Bitte die Seite vollständig neu laden.');
+      return JSON.parse(new TextDecoder().decode(bytes));
+    };
+    const [comparisonPacked, af3Packed] = await Promise.all([
+      readVerified(DATA_URL, COMPARISON_SHA256), readVerified(AF3_URL, AF3_SHA256),
+    ]);
+    const decoded = decodeComparisonWithAf3(comparisonPacked, af3Packed);
     if (currentGeneration !== generation) return;
     data = decoded;
     dataReady = true;
@@ -352,7 +361,7 @@ function restoreNote() {
     const raw = localStorage.getItem(NOTE_KEY);
     if (raw !== null) {
       const saved = JSON.parse(raw);
-      if (['0.4d', '0.4e', '0.4e.1', '0.5b', '0.5c', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
+      if (['0.4d', '0.4e', '0.4e.1', '0.5b', '0.5c', '0.5d', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
         $('comparison-note').value = saved.note.slice(0, 10000);
       }
     }
@@ -386,24 +395,6 @@ function downloadText(contents, extension, kind, mimeType = 'text/plain') {
   downloadBlob(new Blob([contents, '\n'], { type: `${mimeType};charset=utf-8` }), `COX_LAB_V${COMPARISON_VERSION}_${state.datasetId}_${kind}.${extension}`);
 }
 
-function exportLines(dataset, exportState) {
-  const lines = [
-    `Maus-COX-2 / Ibuprofen · ${FOCUS_NAMES[exportState.focus]} · ${dataset.chirality.observed}-Geometrie`,
-    dataset.id === 'experiment' ? 'PDB 4PH9 · Untereinheit A · Röntgenstruktur 1,81 Å'
-      : `Boltz-2 · Lauf ${dataset.source.run_id}`,
-    dataset.id === 'run1' ? 'FEHLERBEISPIEL: R-Ausgabe trotz S-Auftrag. Kein gültiger S-Pose-RMSD.'
-      : dataset.id === 'run2' ? 'S erhalten · Pose-RMSD 0,71 Å nach Proteinfit. Häm-Koordination weicht ab.'
-        : 'Experimentelles Strukturmodell als Vergleichsgrundlage.',
-  ];
-  if (exportState.overlay && dataset.id !== 'experiment') lines.push('Dünne goldene Stäbe: experimentelles Ibuprofen. Protein: aktives KI-Modell.');
-  if (exportState.contactId && exportState.focus === 'pocket') {
-    const contact = comparisonContact(dataset, exportState.contactId);
-    lines.push(`${contact.historical_id}-${contact.protein_atom_name} zu Ibuprofen-${contact.ligand_atom_name}: ${formatDistance(contact.distance)} Å. Atome desselben Modells.`);
-  }
-  lines.push('Geometrische Abstände sind keine Bindungsstärken. Kein separater Ligandenfit.');
-  return lines;
-}
-
 async function downloadImage() {
   if (!dataReady || !graphicsReady || exporting || playback.getState().active) return;
   const exportState = { ...state };
@@ -412,7 +403,7 @@ async function downloadImage() {
   setEnabled();
   announce('Die Abbildung mit Quellen- und Befundlegende wird erstellt.');
   try {
-    const image = await viewer.exportPng({ title: `COX-LAB V${COMPARISON_VERSION} · ${comparisonCopy(dataset).title}`, lines: exportLines(dataset, exportState) });
+    const image = await viewer.exportPng({ title: `COX-LAB V${COMPARISON_VERSION} · ${comparisonCopy(dataset).title}`, lines: comparisonExportLines(dataset, exportState) });
     if (typeof image !== 'string' || !image.startsWith('data:image/png;base64,')) throw new Error('Der Viewer hat keine gültige PNG-Abbildung geliefert.');
     const binary = atob(image.slice('data:image/png;base64,'.length));
     const bytes = new Uint8Array(binary.length);
@@ -434,7 +425,9 @@ document.querySelectorAll('[data-dataset]').forEach((button) => button.addEventL
 }));
 $('comparison-next-source').addEventListener('click', () => {
   if (!dataReady) return;
-  state.datasetId = state.datasetId === 'experiment' ? 'run1' : 'run2';
+  const next = nextComparisonDataset(state.datasetId);
+  if (!next) return;
+  state.datasetId = next;
   render();
   $('comparison-view-title').focus({ preventScroll: true });
 });
@@ -480,7 +473,7 @@ $('comparison-download-caption').addEventListener('click', () => {
 });
 $('comparison-download-image').addEventListener('click', downloadImage);
 document.querySelectorAll('input[name="approach-view"]').forEach((input) => input.addEventListener('change', () => {
-  if (!input.checked || !dataReady || !graphicsReady || exporting || playback.getState().active || state.datasetId === 'run1') return;
+  if (!input.checked || !dataReady || !graphicsReady || exporting || playback.getState().active || !APPROACH_DATASET_IDS.includes(state.datasetId)) return;
   try {
     approachCameraMode = checkedApproachCamera(input.value);
     cancelApproach();
@@ -501,7 +494,7 @@ $('approach-pause').addEventListener('click', () => {
   }
 });
 $('approach-end').addEventListener('click', () => {
-  if (!graphicsReady || state.datasetId === 'run1') return;
+  if (!graphicsReady || !APPROACH_DATASET_IDS.includes(state.datasetId)) return;
   if (playback.getState().active) playback.finish();
   else {
     state.focus = 'pocket';
