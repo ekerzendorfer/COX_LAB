@@ -2,30 +2,44 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
-## V0.5b · Vier Kombinationen vergleichen, Autorenprüfung offen
+## V0.5c · Nahansicht und verständliche Herkunft der Modelle
 
-**3. Dezember 2026:** V0.4e.1 ist vom Autor mit **„1–3 bestanden,
-V0.4e.1-Animationsfeinschliff freigegeben.“** abgenommen und mit
-[PR #13](https://github.com/ekerzendorfer/COX_LAB/pull/13) auf `main`
-übernommen (Merge `ff4f39c746370385fb9d37637371955278b8832f`). Damit sind
-Proteinkontext, ruhiger Übergang zur Endlage und die gewählte Messlinie im
-bisherigen COX-2/Ibuprofen-Vergleich bestätigt. Die
-[Abnahme V0.4e.1](docs/V0.4e_1_ABNAHME.md) hält die Freigabe fest.
+**4. Dezember 2026:** V0.5b wurde mit **„1–5 bestanden,
+V0.5b-Vergleichsmatrix freigegeben.“** abgenommen und mit
+[PR #14](https://github.com/ekerzendorfer/COX_LAB/pull/14) auf `main`
+übernommen (Merge `d3fc38de2c165c21d9ec5413b091394314c600c9`). Alle
+fünf Matrix-Prüfgruppen sind bestanden; eine Erprobung mit einer
+Schulklasse bleibt ein eigener Schritt.
 
-**V0.5b ist als neuer Entwicklungsstand implementiert.** Die Enzym-Wirkstoff-Matrix
-verbindet COX-1 und COX-2 mit S-Ibuprofen und Celecoxib. Zu den
-vier Kombinationen gehören vier geprüfte KI-Modelle und vier experimentelle
-Strukturmodelle. Die neue Autorenprüfung umfasst fünf gezielte Gruppen und
-ist noch offen; eine Erprobung mit einer Schulklasse bleibt davon getrennt.
+**V0.5c ergänzt zwei gezielte Verbesserungen:** Die optionale Animation
+bietet neben „Protein und Umgebung“ eine vergrößerte Ansicht
+„Bindungstasche nah“. Das Forschungsskriptum V1.2 erläutert, wie unsere
+Boltz-2-Vorhersagen und die experimentellen Röntgenstrukturen entstanden
+sind und was ihr Vergleich zeigt. Diese Ergänzungen haben eine neue,
+noch offene Autorenprüfung mit drei Gruppen.
 
-| Einstieg in V0.5b | Zweck |
+| Einstieg | Zweck |
 | --- | --- |
-| [Vergleichsmatrix](https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5b) | Kombination, KI-Modell und Experiment bei gemeinsamer Blickrichtung wechseln |
-| [Ausfüllbares HTML-Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.5b.html) | Fünf neue Prüfgruppen festhalten; Textdownload und Druckansicht |
-| [Abnahmebeschreibung](docs/V0.5b_ABNAHME.md) | Erwartetes Verhalten und Grenzen der Freigabe |
-| [Lernbegleitung als HTML](docs/unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.html) · [Markdown](docs/unterricht/COX_LAB_Enzym_Wirkstoffvergleich_V0.5b.md) | Drei kurze SEK2-Aufgaben mit unabhängigen Hemmungsdaten und Quellen |
+| [KI-Vergleich](https://ekerzendorfer.github.io/COX_LAB/comparison.html?v=0.5c) | Lauf 1, Lauf 2 und Experiment; zwei Ausschnitte der schematischen Animation |
+| [Vergleichsmatrix](https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5c) | Vier Kombinationen und acht Strukturmodelle mit gemeinsamer Blickrichtung |
+| [HTML-Prüfprotokoll V0.5c](docs/COX_LAB_Pruefprotokoll_V0.5c.html) | Drei neue Prüfgruppen festhalten; Textdownload und Druckansicht |
+| [Forschungsskriptum V1.2](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html#ki-und-experiment) · [PDF](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf) · [Markdown](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.md) | Grundlagen, Herkunft der Modelle und Hilfen zu den fünf Forschungsstationen |
+| [Aktuelle Artikelübergabe](docs/V0.5c_ARTIKEL_UEBERGABE.md) | Gesicherte Befunde, Textvorschlag, Abbildungsoptionen und Quellen für Teil 3 |
 
-### Was der neue Lernweg verbindet
+Die Nahansicht verändert nur die Kamera. Molekülkoordinaten, Endlagen
+und Atomabstände bleiben erhalten. Weg und Geschwindigkeit sind
+weiterhin gestaltet. Die neue Erklärung unterscheidet den
+Stereochemiefehler des ersten Laufs, die Geometriehilfen des zweiten
+Laufs und die unabhängige Prüfung der Ergebnisse. Ein Nachtraining
+an unserem Fehler oder ein Nachweis zum Ersetzen des Experiments
+wird daraus nicht abgeleitet.
+
+Nach der [gezielten V0.5c-Abnahme](docs/V0.5c_ABNAHME.md) kann dieser
+Umfang für die Artikelfassung festgehalten werden. Weitere GPU-Läufe
+und Aspirin als zusätzlicher Mechanismus sind mögliche spätere
+Vertiefungen und keine Voraussetzung für diesen Abschluss.
+
+### Freigegebene Matrix und Lernweg
 
 - **Bindungslagen beobachten:** Alle acht Darstellungen verwenden einen
   gemeinsamen räumlichen Bezugsrahmen. Quellen- und Kombinationswechsel
@@ -44,7 +58,7 @@ Eigene Notizen bleiben frei formuliert. Atomabstände, Matrixprotokoll,
 Bild und Bildlegende nennen ihre Quellen. Die optionale Animation erreicht
 jeweils die gespeicherte Endlage; Weg und Geschwindigkeit bleiben gestaltet.
 Zwischenlagen erhalten keine wissenschaftlichen Messwerte oder Exporte.
-Der bereits freigegebene [KI-Vergleich](comparison.html?v=0.5b) bewahrt
+Der bereits freigegebene [KI-Vergleich](comparison.html?v=0.5c) bewahrt
 Lauf 1 als statisches R-Fehlerbeispiel und den geprüften zweiten S-Lauf.
 
 ### Berechnungsstand: alle vier Kombinationen geprüft
@@ -150,7 +164,7 @@ Die menschliche Referenzsequenz dient ausschließlich der homologen Positionszuo
 
 ## Forschungsskriptum aktualisieren
 
-Die gemeinsame Inhaltsquelle ist `docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1.md`. `python3 scripts/build_research_guide.py` setzt daraus PDF, HTML und das Materialpaket; `--check` prüft die bytegleiche Reproduktion ohne Schreibzugriff. Die optionalen Abhängigkeiten stehen in `requirements-guide.txt` (ReportLab, Pandoc und Liberation Sans). Die Ibuprofen-Abbildung wird separat mit `python3 scripts/build_ibuprofen_guide_figure.py` erzeugt; auch dieser Generator unterstützt `--check`. Dafür werden RDKit aus `requirements-data.txt` und Inkscape 1.4 verwendet. Die Browser-Anwendung benötigt diese Werkzeuge nicht. Nach inhaltlichen oder gestalterischen Änderungen sind alle PDF-Seiten erneut visuell zu kontrollieren.
+Die aktuelle gemeinsame Inhaltsquelle ist `docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.md`. Frühere Fassungen bleiben als historische Artefakte erhalten. `python3 scripts/build_research_guide.py` setzt daraus PDF, HTML und das Materialpaket; `--check` prüft die bytegleiche Reproduktion ohne Schreibzugriff. Die optionalen Abhängigkeiten stehen in `requirements-guide.txt` (ReportLab, Pandoc und Liberation Sans). Die Ibuprofen-Abbildung wird separat mit `python3 scripts/build_ibuprofen_guide_figure.py` erzeugt; auch dieser Generator unterstützt `--check`. Dafür werden RDKit aus `requirements-data.txt` und Inkscape 1.4 verwendet. Die Browser-Anwendung benötigt diese Werkzeuge nicht. Nach inhaltlichen oder gestalterischen Änderungen sind alle PDF-Seiten erneut visuell zu kontrollieren.
 
 ## Lokal starten
 
