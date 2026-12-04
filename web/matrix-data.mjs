@@ -1,7 +1,7 @@
 /** Fixed, reviewed eight-model classroom matrix. No import-time fitting or repair. */
 import { formatDistance } from './reference.mjs';
 
-export const MATRIX_VERSION = '0.5c';
+export const MATRIX_VERSION = '0.5d';
 export const CASE_IDS = Object.freeze([
   'cox2-ibuprofen', 'cox2-celecoxib', 'cox1-ibuprofen', 'cox1-celecoxib',
 ]);

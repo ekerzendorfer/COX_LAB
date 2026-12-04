@@ -1,0 +1,12 @@
+{
+  "review_script": {
+    "path": "scripts/review_af3_20261204.py",
+    "sha256": "22656b5a5d8bb1738121bafb992ec271299deac8ce0316a1d02199438db7c674"
+  },
+  "archive_sha256": "8312beffad280ad4109076271cc0b2bcc2917a0ec6892d42bae620abcc4262e7",
+  "review_sha256": "f624a28335319a2884fd33565007a473852c4ea4292955af6b16a8e0cf42dd5e",
+  "display_data_sha256": "a58484cf620e86a3b593665248bf8af1c507b67b6d5c5e8994b284f815fae772",
+  "unaltered_source_models": 5,
+  "source_hash_inventory": "scientific-review.json source_files",
+  "modifications": "One documented proper protein-fit rotation and translation applied to every atom for display; no other coordinate or chemical modification. No new binding prediction is performed by this viewer."
+}

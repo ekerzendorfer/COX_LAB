@@ -1,11 +1,11 @@
-import { createComparisonViewer } from './comparison-viewer.mjs?v=0.5c';
-import { createApproachPlayback } from './approach-playback.mjs?v=0.5c';
-import { APPROACH_CAMERA_LABELS, checkedApproachCamera } from './approach-camera.mjs?v=0.5c';
+import { createComparisonViewer } from './comparison-viewer.mjs?v=0.5d';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.5d';
+import { APPROACH_CAMERA_LABELS, checkedApproachCamera } from './approach-camera.mjs?v=0.5d';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS,
   decodeComparison, datasetFor, comparisonContact, comparisonCopy,
   comparisonCaption, comparisonMarkdown,
-} from './comparison-data.mjs?v=0.5c';
+} from './comparison-data.mjs?v=0.5d';
 import { formatDistance } from './reference.mjs';
 
 const DATA_URL = new URL('../data/comparison/v0.4d/comparison.json', import.meta.url);
@@ -48,13 +48,16 @@ const playback = createApproachPlayback({
 function approachCaption() {
   return state.datasetId === 'run1'
     ? 'KI-Lauf 1 bleibt ein statisches Fehlerbeispiel mit R-Geometrie.'
-    : `Endlage: ${state.datasetId === 'experiment' ? 'experimentelles Strukturmodell' : 'KI-Vorhersage'}. Bewegung: schematische Veranschaulichung. Ansicht: ${APPROACH_CAMERA_LABELS[approachCameraMode]}.`;
+    : `Endlage: ${state.datasetId === 'experiment' ? 'experimentelles Strukturmodell' : 'KI-Vorhersage'}. Weg und Geschwindigkeit sind schematisch.`;
 }
 
 function updateApproachUI() {
   const { phase, progress, active } = playback.getState();
   document.querySelectorAll('input[name="approach-view"]').forEach((input) => { input.checked = input.value === approachCameraMode; });
   const isErrorExample = state.datasetId === 'run1';
+  // The R output is deliberately a static chemistry example. Hide the whole
+  // optional playback area instead of suggesting an unavailable calculation.
+  $('comparison-approach-panel').hidden = isErrorExample;
   $('approach-caption').textContent = approachCaption();
   $('approach-frame-caption').textContent = approachCaption();
   $('approach-frame-caption').hidden = !active;
@@ -64,19 +67,21 @@ function updateApproachUI() {
       : 'Gleiche Blickrichtung beim Umschalten';
   $('comparison-viewer').dataset.approachActive = String(active);
   $('approach-progress').value = progress;
+  $('approach-progress-row').hidden = phase === 'idle';
   $('approach-state').textContent = ({ running: 'Wiedergabe läuft', paused: 'Wiedergabe pausiert', complete: 'Endlage erreicht' })[phase] || 'Statische Endlage';
   $('approach-pause').textContent = phase === 'paused' ? 'Fortsetzen' : 'Pause';
   $('approach-start').textContent = phase === 'complete' || phase === 'paused' ? 'Wiederholen'
-    : motionPreference?.matches ? 'Bewegung trotzdem zeigen' : 'Bewegung zur Bindungslage zeigen';
+    : motionPreference?.matches ? 'Bewegung trotzdem zeigen' : 'Annäherung starten';
   $('approach-reduced-motion').hidden = !motionPreference?.matches || isErrorExample;
+  $('approach-hint').hidden = graphicsReady && phase === 'idle';
   $('approach-hint').textContent = isErrorExample
     ? 'Für Lauf 1 gibt es keine Animation. Vergleiche seine R-Geometrie statisch mit Experiment und Lauf 2; ein Umformen von R zu S wird nicht gezeigt.'
     : !graphicsReady
       ? 'Für die Bewegung wird die 3D-Ansicht benötigt. Die Befunde und Textprotokolle bleiben zugänglich.'
       : active
-        ? 'Der Taschenausschnitt ist für die schematische Darstellung geöffnet. Messungen und Exporte pausieren bis zur Endlage. Ein Quellen- oder Ansichtswechsel beendet die Bewegung.'
+        ? 'Schematische Zwischenlage: Messungen und Exporte pausieren. Ein Quellen- oder Ansichtswechsel beendet die Bewegung.'
         : phase === 'complete'
-          ? 'Wirkstoff, Arg120 und Tyr355 bleiben in derselben Blickrichtung. Die Messlinie zeigt den gewählten Atomabstand an der gespeicherten Endlage. Du kannst jetzt wieder drehen und zoomen.'
+          ? 'Endlage erreicht. Blickrichtung und gewählter Atomabstand bleiben erhalten. Drehen und Zoomen sind wieder möglich.'
           : 'Die Endlage ist bereits sichtbar. Die Animation startet nur auf deinen Klick.';
   $('comparison-contacts').hidden = active;
   $('comparison-contact-paused').hidden = !active;
@@ -228,6 +233,15 @@ function updateText() {
   $('chirality-explanation').textContent = copy.chemistry;
   $('pose-metric').textContent = copy.metric;
   $('pose-explanation').textContent = copy.position;
+  const next = {
+    experiment: ['KI-Lauf 1 prüfen', 'Vergleiche zuerst die Molekülform des ersten KI-Ergebnisses mit der experimentellen Referenz.'],
+    run1: ['KI-Lauf 2 prüfen', 'Die falsche Händigkeit ist erkannt. Prüfe jetzt den Lauf mit zusätzlichen Geometriehilfen.'],
+    run2: ['', 'S ist erhalten. Halte kurz fest, was das Modell leistet und was offenbleibt. Danach vergleichst du die beiden COX-Enzyme.'],
+  }[state.datasetId];
+  $('comparison-next-source').hidden = state.datasetId === 'run2';
+  $('comparison-next-section').hidden = state.datasetId !== 'run2';
+  $('comparison-next-source').textContent = next[0];
+  $('comparison-next-hint').textContent = next[1];
   document.querySelector('.result-card').dataset.active = dataset.id;
   document.querySelectorAll('[data-dataset]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.dataset === state.datasetId));
@@ -338,7 +352,7 @@ function restoreNote() {
     const raw = localStorage.getItem(NOTE_KEY);
     if (raw !== null) {
       const saved = JSON.parse(raw);
-      if (['0.4d', '0.4e', '0.4e.1', '0.5b', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
+      if (['0.4d', '0.4e', '0.4e.1', '0.5b', '0.5c', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
         $('comparison-note').value = saved.note.slice(0, 10000);
       }
     }
@@ -418,6 +432,12 @@ document.querySelectorAll('[data-dataset]').forEach((button) => button.addEventL
   state.datasetId = button.dataset.dataset;
   render();
 }));
+$('comparison-next-source').addEventListener('click', () => {
+  if (!dataReady) return;
+  state.datasetId = state.datasetId === 'experiment' ? 'run1' : 'run2';
+  render();
+  $('comparison-view-title').focus({ preventScroll: true });
+});
 document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => {
   if (!graphicsReady) return;
   state.focus = button.dataset.focus;

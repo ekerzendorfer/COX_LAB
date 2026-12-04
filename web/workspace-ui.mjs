@@ -2,7 +2,7 @@ import { ARTICLE_QUESTION, RESEARCH_STEPS, EVIDENCE } from './research-content.m
 import {
   APP_VERSION, STORAGE_KEY, FIGURE_SIZE, emptyNotebook, parseNotebook, captureChain, measurementRows,
   notebookMarkdown, makeViewFile, parseViewFile,
-} from './workspace.mjs?v=0.5c';
+} from './workspace.mjs?v=0.5d';
 import { formatDistance } from './reference.mjs';
 
 const $ = (id) => document.getElementById(id);

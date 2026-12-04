@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <meta name="description" content="Maus-COX-2 und S-Ibuprofen untersuchen: experimentelle Referenz, eigene Forschungsnotizen und Vergleich mit zwei echten KI-Vorhersagen. COX-LAB V0.5c.">
+  <meta name="description" content="Maus-COX-2 und S-Ibuprofen untersuchen: experimentelle Referenz, eigene Forschungsnotizen und Vergleich mit zwei echten KI-Vorhersagen. COX-LAB V0.5d.">
   <title>COX-LAB · Die Bindungstasche untersuchen</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
-  <link rel="stylesheet" href="./web/styles.css">
+  <link rel="stylesheet" href="./web/styles.css?v=0.5d">
   <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
-  <script type="module" src="./web/app.mjs?v=0.5c"></script>
+  <script type="module" src="./web/app.mjs?v=0.5d"></script>
 </head>
 <body>
   <a class="skip-link" href="#labor">Zum Labor</a>
@@ -25,7 +25,7 @@
         <span class="brand-name">COX<span>-LAB</span></span>
       </a>
       <div class="header-context">
-        <span class="version-badge">V0.5c</span>
+        <span class="version-badge">V0.5d</span>
         <span class="header-subtitle">Experimentelle Referenz</span>
       </div>
       <button class="button button-secondary info-button" id="info-open" type="button" aria-haspopup="dialog">
@@ -36,10 +36,10 @@
   </header>
 
   <main class="app-main" id="labor">
-    <nav class="lab-section-nav" aria-label="Bereich im COX-LAB">
-      <a href="./index.html?v=0.5c" aria-current="page">Experiment untersuchen</a>
-      <a href="./comparison.html?v=0.5c">KI &amp; Experiment vergleichen</a>
-      <a href="./matrix.html?v=0.5c">Enzyme &amp; Wirkstoffe vergleichen <span>Neu</span></a>
+    <nav class="lab-section-nav" aria-label="Forschungsweg durch COX-LAB">
+      <a href="./index.html?v=0.5d" aria-current="page">1 · Experiment untersuchen</a>
+      <a href="./comparison.html?v=0.5d">2 · KI-Ergebnisse prüfen</a>
+      <a href="./matrix.html?v=0.5d">3 · COX-1 und COX-2 vergleichen</a>
     </nav>
     <section class="introduction" aria-labelledby="page-title">
       <div>
@@ -52,12 +52,13 @@
 
     <section class="workbench-actions" aria-label="Forschung und Abbildung">
       <div class="workbench-question">
-        <p class="eyebrow">Beobachten und weiterdenken</p>
-        <p>Was zeigt eine Bindungslage – und was bleibt offen?</p>
+        <p class="eyebrow">Hier beginnt dein Forschungsweg</p>
+        <p>Wie passt Ibuprofen in ein Enzym? Untersuche zuerst das Experiment, prüfe dann die KI und vergleiche zuletzt die beiden COX-Enzyme.</p>
+        <p class="entry-reassurance">Du arbeitest mit fertigen Modellen. Ein eigenes KI-Konto ist dafür nicht nötig.</p>
       </div>
       <div class="workbench-buttons">
-        <button id="research-open" class="button button-primary" type="button" aria-expanded="false" aria-controls="research-panel">Forschungsprotokoll</button>
-        <button id="figure-open" class="button button-secondary" type="button" aria-haspopup="dialog" data-needs-data disabled>Abbildung &amp; Ansicht</button>
+        <button id="start-research" class="button button-primary" type="button" data-needs-data disabled>Mit Ibuprofen beginnen</button>
+        <button id="research-open" class="button button-secondary" type="button" aria-expanded="false" aria-controls="research-panel">Notizen festhalten</button>
       </div>
     </section>
 
@@ -91,7 +92,7 @@
       <section class="viewer-card" aria-labelledby="view-title">
         <div class="viewer-heading">
           <div>
-            <h2 id="view-title">Das Protein im Überblick</h2>
+            <h2 id="view-title" tabindex="-1">Das Protein im Überblick</h2>
             <p id="view-description">Entdecke die Lage des gebundenen S-Ibuprofens.</p>
           </div>
           <span class="viewer-kind">3D-Modell</span>
@@ -151,10 +152,16 @@
             <p>Das Protein bildet eine räumliche Struktur. Wo liegt das kleinere Ibuprofen-Molekül darin?</p>
           </div>
           <div id="measurements" class="measurements" aria-label="Ausgewählte Atomabstände"></div>
+          <div class="lesson-next" aria-label="Nächster Schritt im Forschungsweg">
+            <p id="next-view-hint">Beginne mit dem goldfarbenen Ibuprofen. Danach geht es näher an seine Umgebung.</p>
+            <button id="next-view" class="button button-primary" type="button" data-needs-data disabled>Bindungstasche öffnen</button>
+            <a id="next-section" class="button button-primary" href="./comparison.html?v=0.5d" hidden>Weiter: KI-Ergebnisse prüfen</a>
+          </div>
         </section>
 
-        <section class="display-card" aria-labelledby="display-heading">
-          <h2 id="display-heading">Darstellung</h2>
+        <details class="display-card" aria-labelledby="display-heading">
+          <summary id="display-heading">Darstellung anpassen</summary>
+          <div class="display-details">
           <label class="field-label" for="chain-select">Proteinuntereinheit</label>
           <div class="select-wrap">
             <select id="chain-select" data-needs-data disabled>
@@ -169,7 +176,8 @@
             <label class="check-option" for="show-labels"><input id="show-labels" type="checkbox" data-needs-data checked disabled><span>Beschriftungen zeigen</span></label>
           </div>
           <p class="atom-count"><span id="atom-count">—</span></p>
-        </section>
+          </div>
+        </details>
 
         <div class="evidence-note">
           <span class="note-mark" aria-hidden="true">i</span>
@@ -237,10 +245,11 @@
     <footer class="app-footer">
       <p id="status-message" role="status" aria-live="polite">Referenz wird vorbereitet.</p>
       <nav class="footer-links" aria-label="Begleitmaterial">
-        <a href="./docs/V0.3_FORSCHUNGSWEG.md" target="_blank" rel="noopener">Forschungsweg</a>
-        <a href="./docs/V0.5c_ARTIKEL_UEBERGABE.md" target="_blank" rel="noopener">Artikelübergabe</a>
+        <button id="figure-open" class="button button-secondary" type="button" aria-haspopup="dialog" data-needs-data disabled>Abbildung &amp; Ansicht speichern</button>
+        <a href="./docs/unterricht/COX_LAB_Forschungsweg_V0.5d.md" target="_blank" rel="noopener">Forschungsweg</a>
+        <a href="./docs/V0.5d_ARTIKEL_UEBERGABE.md" target="_blank" rel="noopener">Artikelübergabe</a>
       </nav>
-      <span>COX-LAB · V0.5c</span>
+      <span>COX-LAB · V0.5d</span>
     </footer>
   </main>
 

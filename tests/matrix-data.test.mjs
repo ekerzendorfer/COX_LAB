@@ -14,7 +14,7 @@ const state = (caseId, source = 'prediction', overrides = {}) => ({ ...DEFAULT_M
 const changed = (mutate) => { const copy = structuredClone(packed); mutate(copy); return copy; };
 
 test('four cases own eight complete variable source inventories in one declared proper frame', () => {
-  assert.equal(MATRIX_VERSION, '0.5c');
+  assert.equal(MATRIX_VERSION, '0.5d');
   assert.deepEqual(data.cases.map((entry) => entry.id).sort(), [...CASE_IDS].sort());
   assert.equal(data.frame.id, '4ph9:deposited');
   assert.equal(data.frame.ligand_refit, false);

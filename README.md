@@ -2,42 +2,50 @@
 
 Eine Lernumgebung für den Chemieunterricht der Sekundarstufe II: Proteinstrukturen untersuchen, gebundene Moleküle betrachten und die Aussagekraft von Strukturmodellen verstehen.
 
-## V0.5c · Nahansicht und verständliche Herkunft der Modelle
+## V0.5d · Einfacher Forschungsweg und optionaler AlphaFold-Vergleich
 
-**4. Dezember 2026:** V0.5b wurde mit **„1–5 bestanden,
-V0.5b-Vergleichsmatrix freigegeben.“** abgenommen und mit
-[PR #14](https://github.com/ekerzendorfer/COX_LAB/pull/14) auf `main`
-übernommen (Merge `d3fc38de2c165c21d9ec5413b091394314c600c9`). Alle
-fünf Matrix-Prüfgruppen sind bestanden; eine Erprobung mit einer
-Schulklasse bleibt ein eigener Schritt.
+**V0.5c ist am 4. Dezember 2026 vom Autor freigegeben** und mit
+[PR #15](https://github.com/ekerzendorfer/COX_LAB/pull/15) auf `main` übernommen.
+**V0.5d ist die neue Prüffassung; ihre Autorenabnahme ist noch offen.**
 
-**V0.5c ergänzt zwei gezielte Verbesserungen:** Die optionale Animation
-bietet neben „Protein und Umgebung“ eine vergrößerte Ansicht
-„Bindungstasche nah“. Das Forschungsskriptum V1.2 erläutert, wie unsere
-Boltz-2-Vorhersagen und die experimentellen Röntgenstrukturen entstanden
-sind und was ihr Vergleich zeigt. Diese Ergänzungen haben eine neue,
-noch offene Autorenprüfung mit drei Gruppen.
+Der Kernweg führt mit sichtbaren nächsten Schritten durch **Experiment →
+KI-Prüfung → COX-1/COX-2-Vergleich**. „Mit Ibuprofen beginnen“ öffnet direkt die
+Modellansicht. Notizen und Darstellungseinstellungen begleiten den Weg; sie
+blockieren den Einstieg nicht. V0.5c-Notizen und Ansichtsdateien bleiben lesbar.
+
+Beim R-Fehlerbeispiel ist die Annäherungsbedienung ganz ausgeblendet. In den
+anderen Vergleichsquellen sind Hinweise und Bedienelemente kompakter; der
+Molekülbereich erhält mehr Höhe. Die freigegebenen Kameras, Wege und Endlagen
+bleiben erhalten.
 
 | Einstieg | Zweck |
-| --- | --- |
-| [KI-Vergleich](https://ekerzendorfer.github.io/COX_LAB/comparison.html?v=0.5c) | Lauf 1, Lauf 2 und Experiment; zwei Ausschnitte der schematischen Animation |
-| [Vergleichsmatrix](https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5c) | Vier Kombinationen und acht Strukturmodelle mit gemeinsamer Blickrichtung |
-| [HTML-Prüfprotokoll V0.5c](docs/COX_LAB_Pruefprotokoll_V0.5c.html) | Drei neue Prüfgruppen festhalten; Textdownload und Druckansicht |
-| [Forschungsskriptum V1.2](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html#ki-und-experiment) · [PDF](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf) · [Markdown](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.md) | Grundlagen, Herkunft der Modelle und Hilfen zu den fünf Forschungsstationen |
-| [Aktuelle Artikelübergabe](docs/V0.5c_ARTIKEL_UEBERGABE.md) | Gesicherte Befunde, Textvorschlag, Abbildungsoptionen und Quellen für Teil 3 |
+|---|---|
+| [Forschungsweg beginnen](https://ekerzendorfer.github.io/COX_LAB/index.html?v=0.5d) | Experimentelles Ibuprofen finden, Tasche öffnen, Kontakte messen |
+| [KI-Vergleich](https://ekerzendorfer.github.io/COX_LAB/comparison.html?v=0.5d) | R-Fehlerbeispiel und geeigneteren zweiten Boltz-Lauf prüfen |
+| [Vergleichsmatrix](https://ekerzendorfer.github.io/COX_LAB/matrix.html?v=0.5d) | Zwei Enzyme, zwei Wirkstoffe und unabhängige Hemmungsdaten |
+| [Optional: AlphaFold 3](https://ekerzendorfer.github.io/COX_LAB/methods.html?v=0.5d) | Vorberechnetes AF3-Ergebnis mit Boltz-2 und Experiment betrachten |
+| [HTML-Prüfprotokoll](docs/COX_LAB_Pruefprotokoll_V0.5d.html) | Fünf gezielte Prüfgruppen für die neue Fassung |
+| [Forschungsskriptum V1.2](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html) · [PDF](docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf) | Bereits freigegebene Grundlagen und Lernbegleitung |
+| [Artikelübergabe V0.5d](docs/V0.5d_ARTIKEL_UEBERGABE.md) | Entwicklungsstand, Befunde, Quellen und Textvorschlag |
 
-Die Nahansicht verändert nur die Kamera. Molekülkoordinaten, Endlagen
-und Atomabstände bleiben erhalten. Weg und Geschwindigkeit sind
-weiterhin gestaltet. Die neue Erklärung unterscheidet den
-Stereochemiefehler des ersten Laufs, die Geometriehilfen des zweiten
-Laufs und die unabhängige Prüfung der Ergebnisse. Ein Nachtraining
-an unserem Fehler oder ein Nachweis zum Ersetzen des Experiments
-wird daraus nicht abgeleitet.
+Der neue AlphaFold-Server-Lauf wurde in allen fünf ausgegebenen Modellen
+nachgeprüft. Alle behalten S-Ibuprofen. Angezeigt wird die erste ausgelieferte
+Datei `model_0`, ohne Auswahl anhand ihrer Nähe zum Experiment. Der Server
+verwendete neutrales Ibuprofen und Strukturvorlagen; Boltz verwendete das
+Carboxylat und keine Strukturvorlagen. Daher ist dies eine dokumentierte
+Fallstudie zweier Arbeitsabläufe, kein allgemeiner Modellsieger-Vergleich.
 
-Nach der [gezielten V0.5c-Abnahme](docs/V0.5c_ABNAHME.md) kann dieser
-Umfang für die Artikelfassung festgehalten werden. Weitere GPU-Läufe
-und Aspirin als zusätzlicher Mechanismus sind mögliche spätere
-Vertiefungen und keine Voraussetzung für diesen Abschluss.
+Für AF3 werden **0,29 Å** bei ausdrücklich austauschbarer Sauerstoffzuordnung und
+**0,85 Å** bei striktem neutralem COOH-Graphen gemeinsam ausgewiesen. Die
+Koordinaten bleiben unverändert. [Prüfbericht und alle fünf Ergebnisse](docs/af3/20261204-cox2-ibuprofen/COX_AF3_Nachpruefung_20261204.md)
+erläutern die beiden Zahlen und die konkreten Kontakte. Die AF3-Ausgaben und
+abgeleiteten Darstellungsdaten unterliegen den
+[AlphaFold Server Output Terms of Use](https://alphafoldserver.com/output-terms);
+die Originalbedingungen liegen bei den Quelldateien.
+
+Die [V0.5d-Abnahme](docs/V0.5d_ABNAHME.md) konzentriert sich auf den einfachen
+Einstieg, die Platznutzung und den zusätzlichen Vergleich. Weitere GPU-Läufe
+und Aspirin sind für den Artikelabschluss nicht erforderlich.
 
 ### Freigegebene Matrix und Lernweg
 
@@ -58,7 +66,7 @@ Eigene Notizen bleiben frei formuliert. Atomabstände, Matrixprotokoll,
 Bild und Bildlegende nennen ihre Quellen. Die optionale Animation erreicht
 jeweils die gespeicherte Endlage; Weg und Geschwindigkeit bleiben gestaltet.
 Zwischenlagen erhalten keine wissenschaftlichen Messwerte oder Exporte.
-Der bereits freigegebene [KI-Vergleich](comparison.html?v=0.5c) bewahrt
+Der bereits freigegebene [KI-Vergleich](comparison.html?v=0.5d) bewahrt
 Lauf 1 als statisches R-Fehlerbeispiel und den geprüften zweiten S-Lauf.
 
 ### Berechnungsstand: alle vier Kombinationen geprüft

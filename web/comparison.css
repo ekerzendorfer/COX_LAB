@@ -152,3 +152,46 @@
 }
 
 .comparison-help-links { display: flex; flex-direction: column; gap: 8px; flex: 0 1 24rem; }
+
+/* Keep the optional illustration compact and give the molecule more space.
+   This is scoped to the three-source comparison, not the matrix viewer. */
+.comparison-viewer-card .viewer-stage { height: clamp(440px,calc(100dvh - 310px),700px); }
+.comparison-viewer-card .viewer-heading { padding: 17px 20px 0; }
+.comparison-viewer-card .comparison-view-options { padding-top: 10px; }
+.comparison-viewer-card .comparison-view-options button { font-size: .875rem; min-height: 40px; }
+.comparison-viewer-card .viewer-legend { padding: 8px 18px; gap: 6px 16px; font-size: .875rem; }
+.comparison-viewer-card .approach-panel { margin: 8px 16px 6px; padding: 11px 14px; }
+.approach-panel[hidden] { display: none !important; }
+.comparison-viewer-card .approach-heading { margin-bottom: 5px; }
+.comparison-viewer-card .approach-heading h2 { font-size: 1rem; }
+.comparison-viewer-card .approach-caption { margin-bottom: 7px; font-size: .875rem; line-height: 1.45; font-weight: 400; }
+.comparison-viewer-card .approach-view { gap: 3px 18px; margin-bottom: 6px; }
+.comparison-viewer-card .approach-view legend { margin-bottom: 1px; }
+.comparison-viewer-card .approach-view label { min-height: 34px; }
+.comparison-viewer-card .approach-controls { gap: 6px; }
+.comparison-viewer-card .approach-controls .button { padding: 8px 12px; }
+.comparison-viewer-card .approach-controls .button:disabled { cursor: default; }
+.comparison-viewer-card .approach-progress-row { margin-top: 9px; }
+.comparison-viewer-card .approach-hint { margin-top: 6px; }
+.comparison-viewer-card .approach-details { margin-top: 7px; font-size: .875rem; color: #b7cdd7; }
+.comparison-viewer-card .approach-details summary { width: fit-content; color: #c9e8e7; cursor: pointer; }
+.comparison-viewer-card .approach-details[open] summary { margin-bottom: 7px; }
+.comparison-viewer-card .approach-details p { margin: 6px 0 0; font-size: 1rem; line-height: 1.55; }
+.comparison-viewer-card .camera-tools { align-items: center; gap: 8px 14px; padding: 10px 18px 8px; }
+.comparison-viewer-card .camera-group { flex-direction: row; align-items: center; gap: 8px; }
+.comparison-viewer-card .tool-label { font-size: .875rem; }
+.comparison-viewer-card .button-reset { min-height: 42px; }
+.comparison-viewer-card .interaction-hint { padding: 0 18px 11px; }
+@media (max-width: 850px) {
+  .comparison-viewer-card .viewer-stage { height: 525px; }
+}
+@media (max-width: 600px) {
+  .comparison-viewer-card .viewer-stage { height: 420px; min-height: 350px; }
+  .comparison-viewer-card .viewer-heading { padding: 15px 13px 0; }
+  .comparison-viewer-card .source-indicator { font-size: .875rem; }
+  .comparison-viewer-card .viewer-legend { padding: 8px 13px; }
+  .comparison-viewer-card .approach-panel { margin: 6px 10px; padding: 10px 11px; }
+  .comparison-viewer-card .approach-controls #approach-start { grid-column: 1 / -1; }
+  .comparison-viewer-card .camera-tools { padding: 9px 13px 8px; }
+  .comparison-viewer-card .interaction-hint { padding: 0 13px 11px; }
+}
