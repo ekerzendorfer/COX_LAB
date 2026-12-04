@@ -4,31 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <meta name="description" content="KI und Experiment vergleichen, die Molekülform prüfen und eine ausdrücklich schematische Annäherung an die Bindungslage betrachten. COX-LAB V0.5c.">
+  <meta name="description" content="KI und Experiment vergleichen, die Molekülform prüfen und eine ausdrücklich schematische Annäherung an die Bindungslage betrachten. COX-LAB V0.5d.">
   <title>COX-LAB · KI und Experiment vergleichen</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
-  <link rel="stylesheet" href="./web/styles.css">
-  <link rel="stylesheet" href="./web/comparison.css?v=0.5c">
+  <link rel="stylesheet" href="./web/styles.css?v=0.5d">
+  <link rel="stylesheet" href="./web/comparison.css?v=0.5d">
   <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
-  <script type="module" src="./web/comparison-app.mjs?v=0.5c"></script>
+  <script type="module" src="./web/comparison-app.mjs?v=0.5d"></script>
 </head>
 <body>
   <a class="skip-link" href="#vergleich">Zum Vergleich</a>
   <header class="app-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html?v=0.5c" aria-label="COX-LAB Referenzlabor">
+      <a class="brand" href="./index.html?v=0.5d" aria-label="COX-LAB Referenzlabor">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 10 29 17 17 31 11 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="10" r="4.3" fill="#3baec2"/><circle cx="29" cy="17" r="5" fill="#efb75b"/><circle cx="17" cy="31" r="4.3" fill="#3baec2"/></svg>
         <span class="brand-name">COX<span>-LAB</span></span>
       </a>
-      <div class="header-context"><span class="version-badge">V0.5c</span><span class="header-subtitle">KI &amp; Experiment</span></div>
-      <a class="button button-secondary comparison-back" href="./index.html?v=0.5c">Zum Referenzlabor</a>
+      <div class="header-context"><span class="version-badge">V0.5d</span><span class="header-subtitle">KI &amp; Experiment</span></div>
+      <a class="button button-secondary comparison-back" href="./index.html?v=0.5d">Zum Referenzlabor</a>
     </div>
   </header>
   <main class="app-main" id="vergleich">
-    <nav class="lab-section-nav" aria-label="Bereich im COX-LAB">
-      <a href="./index.html?v=0.5c">Experiment untersuchen</a>
-      <a href="./comparison.html?v=0.5c" aria-current="page">KI &amp; Experiment vergleichen</a>
-      <a href="./matrix.html?v=0.5c">Enzyme &amp; Wirkstoffe vergleichen <span>Neu</span></a>
+    <nav class="lab-section-nav" aria-label="Forschungsweg durch COX-LAB">
+      <a href="./index.html?v=0.5d">1 · Experiment untersuchen</a>
+      <a href="./comparison.html?v=0.5d" aria-current="page">2 · KI-Ergebnisse prüfen</a>
+      <a href="./matrix.html?v=0.5d">3 · COX-1 und COX-2 vergleichen</a>
     </nav>
     <section class="introduction">
       <div>
@@ -59,9 +59,9 @@
     </nav>
 
     <div class="laboratory comparison-laboratory">
-      <section class="viewer-card" aria-labelledby="comparison-view-title">
+      <section class="viewer-card comparison-viewer-card" aria-labelledby="comparison-view-title">
         <div class="viewer-heading">
-          <div><h2 id="comparison-view-title">Experiment · 4PH9</h2><p id="comparison-view-description">Bindungstasche der experimentellen COX-2-Struktur.</p></div>
+          <div><h2 id="comparison-view-title" tabindex="-1">Experiment · 4PH9</h2><p id="comparison-view-description">Bindungstasche der experimentellen COX-2-Struktur.</p></div>
           <span id="source-indicator" class="source-indicator experiment">Referenz</span>
         </div>
         <div class="comparison-view-options" aria-label="Ausschnitt wählen">
@@ -85,23 +85,26 @@
           <span><i class="legend-line comparison-protein" aria-hidden="true"></i> Protein</span>
           <span id="heme-legend" hidden><i class="legend-line heme" aria-hidden="true"></i> Häm</span>
         </div>
-        <section class="approach-panel" aria-labelledby="approach-title">
-          <div class="approach-heading"><span class="approach-tag">Optional</span><h2 id="approach-title">Die Bindungslage anschaulich erreichen</h2></div>
-          <p id="approach-caption" class="approach-caption">Endlage: experimentelles Strukturmodell. Bewegung: schematische Veranschaulichung.</p>
-          <p class="approach-explanation">Weg und Geschwindigkeit sind zur Veranschaulichung gestaltet. Der geöffnete Taschenausschnitt zeigt eine schematische Einsetzbewegung; die Wiedergabedauer ist keine molekulare Zeitangabe.</p>
+        <section id="comparison-approach-panel" class="approach-panel" aria-labelledby="approach-title">
+          <div class="approach-heading"><span class="approach-tag">Optional</span><h2 id="approach-title">Annäherung ansehen</h2></div>
+          <p id="approach-caption" class="approach-caption">Endlage: experimentelles Strukturmodell. Weg und Geschwindigkeit sind schematisch.</p>
           <fieldset class="approach-view" aria-describedby="approach-view-help">
-            <legend>Ansicht der Bewegung</legend>
+            <legend>Ansicht wählen</legend>
             <label><input type="radio" name="approach-view" value="context" checked disabled> Protein und Umgebung</label>
             <label><input type="radio" name="approach-view" value="closeup" disabled> Bindungstasche nah</label>
           </fieldset>
-          <p id="approach-view-help" class="approach-view-help">Die Auswahl zeigt die Endlage im gewünschten Ausschnitt. Die Bewegung startet erst mit der Startschaltfläche.</p>
           <div class="approach-controls" role="group" aria-label="Schematische Annäherung steuern">
-            <button id="approach-start" class="button approach-primary" type="button" disabled>Bewegung zur Bindungslage zeigen</button>
+            <button id="approach-start" class="button approach-primary" type="button" disabled>Annäherung starten</button>
             <button id="approach-pause" class="button approach-secondary" type="button" disabled>Pause</button>
             <button id="approach-end" class="button approach-secondary" type="button" disabled>Direkt zur Endlage</button>
           </div>
-          <div class="approach-progress-row"><progress id="approach-progress" max="1" value="0" aria-label="Fortschritt der schematischen Wiedergabe"></progress><span id="approach-state">Statische Endlage</span></div>
-          <p id="approach-hint" class="approach-hint">Die Endlage ist bereits sichtbar. Die Animation startet nur auf deinen Klick.</p>
+          <div id="approach-progress-row" class="approach-progress-row" hidden><progress id="approach-progress" max="1" value="0" aria-label="Fortschritt der schematischen Wiedergabe"></progress><span id="approach-state">Statische Endlage</span></div>
+          <p id="approach-hint" class="approach-hint" hidden>Die Endlage ist bereits sichtbar. Die Animation startet nur auf deinen Klick.</p>
+          <details class="approach-details">
+            <summary>Was zeigt die Bewegung?</summary>
+            <p class="approach-explanation">Weg und Geschwindigkeit sind zur Veranschaulichung gestaltet. Der geöffnete Taschenausschnitt zeigt eine schematische Einsetzbewegung; die Wiedergabedauer ist keine molekulare Zeitangabe.</p>
+            <p id="approach-view-help" class="approach-view-help">Die Ansichtsauswahl zeigt zuerst die gespeicherte Endlage. Erst „Annäherung starten“ spielt die Bewegung ab.</p>
+          </details>
           <p id="approach-reduced-motion" class="approach-hint" hidden>Dein Gerät bevorzugt reduzierte Bewegung. Die Endlage bleibt statisch; über die Startschaltfläche kannst du die Animation bewusst abspielen.</p>
         </section>
         <div class="camera-tools" aria-label="Ansicht steuern">
@@ -131,6 +134,11 @@
           <p id="pose-metric" class="pose-metric">Experimentelle Referenz</p>
           <p id="pose-explanation">Die KI-Modelle werden mit der Bindungslage in 4PH9 verglichen.</p>
           <p id="approach-evidence-paused" hidden>Die gezeigte Zwischenposition ist gestaltet. Die Bewertung der gespeicherten Bindungslage erscheint wieder nach Ende der Wiedergabe.</p>
+          <div class="lesson-next" aria-label="Nächster Schritt im KI-Vergleich">
+            <p id="comparison-next-hint">Sieh dir jetzt an, welches Ergebnis die KI im ersten Lauf erzeugt hat.</p>
+            <button id="comparison-next-source" class="button button-primary" type="button" data-comparison-data disabled>KI-Lauf 1 prüfen</button>
+            <a id="comparison-next-section" class="button button-primary" href="./matrix.html?v=0.5d" hidden>Weiter: COX-1 und COX-2 vergleichen</a>
+          </div>
         </section>
 
         <section class="display-card comparison-display">
@@ -190,7 +198,11 @@
         <p class="field-hint">Die Dateien nennen das gewählte Modell und seine Grenzen. Das Bild enthält eine Quellen- und Befundlegende.</p>
       </div>
     </section>
-    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.5c</span></footer>
+    <section class="journey-continuation" aria-label="Forschungsweg fortsetzen">
+      <div><p class="eyebrow">Nächster Abschnitt</p><h2>Was unterscheidet COX-1 und COX-2?</h2><p>Übertrage deine Beobachtungen auf zwei Enzyme und zwei Wirkstoffe.</p><a class="button button-primary" href="./matrix.html?v=0.5d">Enzyme und Wirkstoffe vergleichen</a></div>
+      <details class="journey-optional"><summary>Zusätzlich: ein zweites KI-Verfahren</summary><p>Ein vorberechnetes AlphaFold-3-Ergebnis lässt sich mit Boltz-2 und dem Experiment vergleichen. Die Eingabebedingungen unterscheiden sich; das wird in der Ansicht erklärt.</p><a href="./methods.html?v=0.5d">AlphaFold 3 und Boltz-2 ansehen</a></details>
+    </section>
+    <footer class="app-footer"><p id="comparison-status" role="status" aria-live="polite">Vergleichsdaten werden vorbereitet.</p><span>COX-LAB · V0.5d</span></footer>
   </main>
   <noscript><div class="noscript-message">Für den interaktiven Vergleich muss JavaScript aktiviert sein. Die <a href="./docs/unterricht/COX_LAB_KI_Vergleich_Kurztext_V0.4c.md">kurze Erklärung zu den beiden Läufen</a> bleibt lesbar.</div></noscript>
 </body>

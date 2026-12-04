@@ -1,10 +1,10 @@
-import { createMatrixViewer } from './matrix-viewer.mjs?v=0.5c';
-import { createApproachPlayback } from './approach-playback.mjs?v=0.5c';
-import { APPROACH_CAMERA_LABELS, checkedApproachCamera } from './approach-camera.mjs?v=0.5c';
+import { createMatrixViewer } from './matrix-viewer.mjs?v=0.5d';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.5d';
+import { APPROACH_CAMERA_LABELS, checkedApproachCamera } from './approach-camera.mjs?v=0.5d';
 import {
   MATRIX_VERSION, DEFAULT_MATRIX_STATE, SOURCE_COLORS, decodeMatrix,
   caseFor, datasetFor, selectedDataset, matrixContact, matrixCaption, matrixMarkdown, speciesLabel,
-} from './matrix-data.mjs?v=0.5c';
+} from './matrix-data.mjs?v=0.5d';
 import { formatDistance } from './reference.mjs';
 
 const DATA_URL = new URL('../data/matrix-comparison/v0.5b/matrix.json', import.meta.url);
@@ -343,7 +343,7 @@ function assayMarkdown() {
 function restoreNote() {
   try {
     const saved = JSON.parse(localStorage.getItem(NOTE_KEY));
-    if (['0.5b', MATRIX_VERSION].includes(saved?.version) && typeof saved.note === 'string') $('matrix-note').value = saved.note.slice(0, 10000);
+    if (['0.5b', '0.5c', MATRIX_VERSION].includes(saved?.version) && typeof saved.note === 'string') $('matrix-note').value = saved.note.slice(0, 10000);
   } catch { $('matrix-note-status').textContent = 'Die lokale Notiz konnte nicht gelesen werden. Du kannst schreiben und dein Protokoll herunterladen.'; }
 }
 function saveNote() {

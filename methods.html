@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <meta name="description" content="Optionaler Vergleich: Experiment, Boltz-2 und AlphaFold 3 für COX-2 mit S-Ibuprofen. Gleiche Messfragen, unterschiedliche Eingabebedingungen.">
+  <title>COX-LAB · Zwei KI-Verfahren vergleichen</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./web/styles.css?v=0.5d">
+  <link rel="stylesheet" href="./web/comparison.css?v=0.5d">
+  <link rel="stylesheet" href="./web/methods.css?v=0.5d">
+  <script defer src="./vendor/3dmol-3.0.0.min.js"></script>
+  <script type="module" src="./web/methods-app.mjs?v=0.5d"></script>
+</head>
+<body>
+  <a class="skip-link" href="#methodenvergleich">Zum Methodenvergleich</a>
+  <header class="app-header"><div class="header-inner">
+    <a class="brand" href="./index.html?v=0.5d" aria-label="COX-LAB Startansicht">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 10 29 17 17 31 11 10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="10" r="4.3" fill="#3baec2"/><circle cx="29" cy="17" r="5" fill="#efb75b"/><circle cx="17" cy="31" r="4.3" fill="#3baec2"/></svg>
+      <span class="brand-name">COX<span>-LAB</span></span>
+    </a>
+    <div class="header-context"><span class="version-badge">V0.5d</span><span class="header-subtitle">Optionale Vertiefung</span></div>
+    <a class="button button-secondary" href="./comparison.html?v=0.5d">Zum KI-Forschungsweg</a>
+  </div></header>
+  <main class="app-main" id="methodenvergleich">
+    <nav class="lab-section-nav" aria-label="Forschungsweg im COX-LAB">
+      <a href="./index.html?v=0.5d">1 · Experiment untersuchen</a>
+      <a href="./comparison.html?v=0.5d">2 · KI-Ergebnisse prüfen</a>
+      <a href="./matrix.html?v=0.5d">3 · COX-1 und COX-2 vergleichen</a>
+    </nav>
+    <section class="introduction"><div>
+      <p class="eyebrow">Zusätzlich erkunden</p>
+      <h1>Wie ähnlich sind zwei KI-Vorhersagen?</h1>
+      <p class="provenance">Maus-COX-2 · S-Ibuprofen · ein Beispiel, drei Quellen</p>
+    </div></section>
+    <div class="methods-intro">
+      <p>Vergleiche das Experiment mit unserem geprüften Boltz-2-Lauf und einer zusätzlichen AlphaFold-3-Vorhersage. Die Bindungstasche ist bereits eingestellt. <strong>Wechsle die Quelle und beobachte den Wirkstoff und seine Kontakte.</strong></p>
+      <p class="methods-boundary">Eine Fallstudie mit unterschiedlichen Eingabebedingungen: Boltz erhielt das geladene Carboxylat, AlphaFold den neutralen CCD-Eintrag IBP und Strukturvorlagen. Daraus entsteht keine allgemeine Rangliste der KI-Verfahren.</p>
+    </div>
+
+    <nav class="source-switch methods-source-switch" aria-label="Quelle für den Methodenvergleich wählen">
+      <button type="button" data-method-source="experiment" data-method-data disabled aria-pressed="false"><span><strong>Experiment</strong><small>4PH9 · Referenz</small></span></button>
+      <button type="button" data-method-source="run2" data-method-data disabled aria-pressed="false"><span><strong>Boltz-2</strong><small>Geprüfter zweiter Lauf</small></span></button>
+      <button type="button" data-method-source="af3" data-method-data disabled aria-pressed="true"><span><strong>AlphaFold 3</strong><small>Server-Modell 0</small></span></button>
+    </nav>
+
+    <div class="laboratory methods-laboratory">
+      <section class="viewer-card" aria-labelledby="methods-view-title">
+        <div class="viewer-heading"><div><h2 id="methods-view-title">AlphaFold 3 · Server-Modell 0</h2><p id="methods-view-description">S-Ibuprofen, ein Häm und eine COX-2-Untereinheit.</p></div><span class="viewer-kind" id="methods-source-badge">KI-Vorhersage</span></div>
+        <nav class="methods-focus" aria-label="Molekülausschnitt wählen">
+          <button type="button" data-method-focus="pocket" data-method-graphics disabled aria-pressed="true">Bindungstasche</button>
+          <button type="button" data-method-focus="molecule" data-method-graphics disabled aria-pressed="false">Molekülform</button>
+          <button type="button" data-method-focus="overview" data-method-graphics disabled aria-pressed="false">Proteinübersicht</button>
+        </nav>
+        <p class="methods-frame-note">Gleiche Blickrichtung beim Quellenwechsel</p>
+        <div class="viewer-stage methods-viewer-stage">
+          <div id="methods-viewer" role="img" aria-label="Interaktiver Vergleich von Experiment, Boltz-2 und AlphaFold 3 für COX-2 mit S-Ibuprofen."></div>
+          <div class="viewer-overlay" id="methods-loading" role="status"><span class="loading-orbit" aria-hidden="true"></span><strong>Geprüfte Strukturen laden</strong></div>
+          <div class="viewer-overlay" id="methods-error" role="status" hidden><strong>Die 3D-Ansicht ist gerade nicht verfügbar.</strong><p id="methods-error-message"></p><a class="button button-light" href="#methods-values">Messwerte und Befunde ansehen</a></div>
+          <div class="atom-detail" id="methods-atom-detail" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="viewer-legend methods-legend" aria-label="Farblegende">
+          <span><i class="legend-dot" id="methods-ligand-color" aria-hidden="true"></i><span id="methods-ligand-legend">AlphaFold 3 · C-Atome</span></span>
+          <span><i class="legend-dot oxygen" aria-hidden="true"></i>O</span><span><i class="legend-dot nitrogen" aria-hidden="true"></i>N</span>
+          <span id="methods-overlay-legend"><i class="legend-line ligand" aria-hidden="true"></i>Experiment · dünne Stäbe</span>
+          <span><i class="legend-line heme" aria-hidden="true"></i>Häm in der Übersicht</span>
+        </div>
+        <div class="camera-tools methods-camera" aria-label="Ansicht steuern">
+          <div class="button-group" role="group" aria-label="Drehen">
+            <button type="button" data-method-rotate="left" data-method-graphics disabled aria-label="Nach links drehen">Links</button><button type="button" data-method-rotate="right" data-method-graphics disabled aria-label="Nach rechts drehen">Rechts</button><button type="button" data-method-rotate="up" data-method-graphics disabled aria-label="Nach oben drehen">Oben</button><button type="button" data-method-rotate="down" data-method-graphics disabled aria-label="Nach unten drehen">Unten</button>
+          </div>
+          <div class="button-group zoom-group" role="group" aria-label="Zoom"><button type="button" id="methods-zoom-out" data-method-graphics disabled aria-label="Verkleinern">−</button><button type="button" id="methods-zoom-in" data-method-graphics disabled aria-label="Vergrößern">+</button></div>
+          <button class="button button-reset" type="button" id="methods-reset" data-method-graphics disabled>Ansicht zurücksetzen</button>
+        </div>
+        <p class="interaction-hint">Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen · Atom anklicken für seine Bezeichnung</p>
+      </section>
+
+      <aside class="learning-panel" aria-label="Befunde und Vergleichseinstellungen">
+        <section class="lesson-card methods-findings"><p class="eyebrow">Deine Untersuchung</p><h2 id="methods-finding-title">Wo stimmen die Strukturen überein?</h2><p id="methods-finding-text">Die Befunde werden zusammen mit den geprüften Atomdaten geladen.</p><p id="methods-form" class="methods-form"></p></section>
+        <section class="display-card methods-contacts"><h2>Zwei Atomabstände prüfen</h2><p>Die Messlinie verbindet zwei Atome der gewählten Quelle.</p><div id="methods-contacts"></div><button class="button button-quiet" type="button" id="methods-clear-contact" data-method-data disabled>Messlinie ausblenden</button><p class="field-hint">1 Å = 0,1 nm. Ein Abstand zeigt Geometrie, keine Bindungsstärke.</p></section>
+        <section class="display-card methods-display"><h2>Darstellung</h2><label class="check-option"><input id="methods-overlay" type="checkbox" checked data-method-graphics disabled><span>Experimentelles Ibuprofen überlagern</span></label><label class="check-option"><input id="methods-labels" type="checkbox" checked data-method-graphics disabled><span>Beschriftungen zeigen</span></label><label class="check-option"><input id="methods-dim" type="checkbox" checked data-method-graphics disabled><span>Protein im Taschenausschnitt zurücknehmen</span></label></section>
+      </aside>
+    </div>
+
+    <section class="methods-results" id="methods-values" aria-labelledby="methods-values-title">
+      <p class="eyebrow">Beobachtung und Einordnung</p><h2 id="methods-values-title">Dieselben Messfragen an drei Quellen</h2>
+      <div class="table-scroll"><table><caption>Abstände zu einem räumlich zugeordneten Ibuprofen-Sauerstoffatom</caption><thead><tr><th scope="col">Quelle</th><th scope="col">S-Form</th><th scope="col">Arg120–NH2</th><th scope="col">Tyr355–OH</th><th scope="col">Ibuprofen-Atom</th></tr></thead><tbody id="methods-values-body"><tr><td colspan="5">Die geprüften Messwerte werden geladen.</td></tr></tbody></table></div>
+      <p id="methods-oxygen-mapping" class="methods-small">Die Zuordnung der Sauerstoffatome wird mit den Messwerten geladen.</p>
+      <div class="methods-question"><strong>Dein Auftrag</strong><p>Welche Vorhersage liegt bei welchem Kontakt näher am Experiment? Erkläre anschließend, weshalb diese beiden Abstände allein keine Aussage darüber erlauben, welches KI-Verfahren allgemein besser ist.</p></div>
+    </section>
+
+    <section class="methods-results methods-rmsd" aria-labelledby="methods-rmsd-title">
+      <p class="eyebrow">Genauer hinsehen</p><h2 id="methods-rmsd-title">Warum gehören zum AlphaFold-Ergebnis zwei Lagewerte?</h2>
+      <p>Für den Lagevergleich werden zuerst 549 Protein-Cα-Atome überlagert. Danach wird die Abweichung der 15 schweren Ibuprofen-Atome berechnet. Der Wirkstoff wird dabei nicht zusätzlich passend gedreht.</p>
+      <div class="methods-metric-pair" id="methods-rmsd-pair">
+        <div><h3>Sauerstoffpaar austauschbar</h3><p class="methods-metric" id="methods-rmsd-equivalent">—</p><p>Räumlicher Lagevergleich, bei dem die beiden Carboxyl-Sauerstoffatome gegeneinander vertauscht zugeordnet werden dürfen.</p></div>
+        <div><h3>Neutrale CCD-Atomzuordnung</h3><p class="methods-metric" id="methods-rmsd-strict">—</p><p>Zuordnung, die die chemisch unterschiedlichen Sauerstoffatome der neutralen –COOH-Gruppe unterscheidet.</p></div>
+      </div>
+      <p><strong>Die Koordinaten bleiben in beiden Rechnungen unverändert.</strong> Nur die Zuordnung der Atome für den Vergleich ändert sich. Der kleinere Wert verwandelt die neutrale AlphaFold-Eingabe nicht nachträglich in ein Carboxylat.</p>
+      <p id="methods-boltz-rmsd"></p>
+      <details class="comparison-details"><summary>Alle fünf AlphaFold-Modelle und ihre Auswahl</summary><p id="methods-selection-note"></p><div class="table-scroll"><table><thead><tr><th scope="col">Server-Modell</th><th scope="col">Interner Rangwert</th><th scope="col">S-Geometrie</th><th scope="col">O-Paar austauschbar</th><th scope="col">Neutrale Zuordnung</th></tr></thead><tbody id="methods-samples-body"></tbody></table></div><p class="methods-small">Der interne Rangwert ordnet AlphaFold-Vorhersagen. Er ist kein gemeinsamer Punktestand für AlphaFold und Boltz.</p></details>
+    </section>
+
+    <section class="methods-results" aria-labelledby="methods-context-title"><h2 id="methods-context-title">Was wurde unterschiedlich vorgegeben?</h2>
+      <p>Die Proteinsequenz und die Zahl der Moleküle stimmen überein: eine COX-2-Untereinheit, ein Ibuprofen und ein Häm. Boltz erhielt S-Ibuprofen als Carboxylat mit Ladung −1, der AlphaFold Server den neutralen CCD-Eintrag IBP mit Ladung 0. Auch die Sequenzalignments und die Verwendung von Strukturvorlagen unterscheiden sich.</p>
+      <details class="comparison-details"><summary>Strukturvorlagen, Quellen und Grenzen</summary><p id="methods-template-note"></p><p>Die bekannte Referenz 4PH9 oder verwandte Strukturen könnten bereits im Training berücksichtigt worden sein. Das ist keine unabhängige Blindprüfung. Auch ein sehr ähnliches Strukturmodell ersetzt weder eine Aktivitätsmessung noch eine Untersuchung von Nebenwirkungen.</p><p id="methods-heme-note"></p><p><a href="https://www.rcsb.org/structure/4PH9" target="_blank" rel="noopener">Experimentelle Referenz 4PH9</a> · <a href="https://www.nature.com/articles/s41586-024-07487-w" target="_blank" rel="noopener">AlphaFold-3-Publikation</a> · <a href="./docs/af3/20261204-cox2-ibuprofen/COX_AF3_Nachpruefung_20261204.md" target="_blank" rel="noopener">Fachlicher Prüfbericht</a> · <a href="./data/af3/v0.5d/af3.json" target="_blank" rel="noopener">Geprüfter Vergleichsdatensatz</a></p></details>
+    </section>
+
+    <aside class="methods-terms" aria-label="Herkunft und Nutzung der AlphaFold-Daten"><strong>AlphaFold-Server-Ausgabe</strong><p>Diese Daten und davon abgeleiteten Darstellungen unterliegen den <a href="https://alphafoldserver.com/output-terms" target="_blank" rel="noopener">AlphaFold Server Output Terms of Use</a>. Für COX-LAB wurde der gesamte vorhergesagte Komplex starr am Protein ausgerichtet; die interne Molekülgeometrie wurde nicht verändert. Angezeigt wird das erste ausgelieferte Modell (Datei model_0), ausgewählt vor dem Referenzvergleich.</p></aside>
+    <nav class="methods-next" aria-label="Im Forschungsweg weiterarbeiten"><a class="button button-secondary" href="./comparison.html?v=0.5d">Zurück zum Boltz-Beispiel</a><a class="button button-primary" href="./matrix.html?v=0.5d">Enzyme &amp; Wirkstoffe vergleichen</a></nav>
+    <footer class="app-footer"><p id="methods-status" role="status" aria-live="polite">Vergleich wird vorbereitet.</p><span>COX-LAB · V0.5d</span></footer>
+  </main>
+</body>
+</html>

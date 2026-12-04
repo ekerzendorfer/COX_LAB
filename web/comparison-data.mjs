@@ -4,7 +4,7 @@
  */
 import { formatDistance } from './reference.mjs';
 
-export const COMPARISON_VERSION = '0.5c';
+export const COMPARISON_VERSION = '0.5d';
 export const DATASET_IDS = Object.freeze(['experiment', 'run1', 'run2']);
 export const DEFAULT_COMPARISON_STATE = Object.freeze({
   datasetId: 'experiment', focus: 'pocket', overlay: true,

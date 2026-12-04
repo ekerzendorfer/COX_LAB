@@ -1,0 +1,37 @@
+{
+  "version": "0.5d",
+  "date": "2026-12-04",
+  "scope": "Lokale gebaute Prüffassung; Autorenabnahme noch offen",
+  "preview": "http://127.0.0.1:4173/",
+  "browser": "Chrome im bereitgestellten Prüfprofil",
+  "observations": [
+    "Startseite zeigt V0.5d und den nummerierten Forschungsweg mit drei Abschnitten.",
+    "Mit Ibuprofen beginnen, Bindungstasche öffnen und Kontakte messen führen ohne Notizpflicht zum nächsten Inhalt; danach führt Weiter: KI-Ergebnisse prüfen zum Vergleich.",
+    "Darstellung anpassen ist anfangs geschlossen und lässt sich öffnen. Bestehende Untereinheiten- und Anzeigeoptionen bleiben enthalten.",
+    "KI-Lauf 1 prüfen schaltet auf den R-Fehlerfall. Der gesamte comparison-approach-panel ist unsichtbar und fehlt im Accessibility Tree.",
+    "KI-Lauf 2 prüfen stellt den Annäherungsblock wieder her und bietet den Weiter-Link zur Enzymmatrix. Der Fokus liegt auf der aktualisierten Modellüberschrift.",
+    "Der Molekülbereich im Vergleich misst im beobachteten Desktopfenster 910 × 626 CSS-Pixel.",
+    "Eine temporäre Vergleichsnotiz bleibt nach Neuladen erhalten. Der Testtext wurde danach wieder entfernt.",
+    "Die Matrix ist über den Kernweg erreichbar; experimentelle Hemmungsdaten lassen sich öffnen. Abschlussfrage und optionaler AlphaFold-Link sind vorhanden.",
+    "Die AlphaFold-Seite lädt beide geprüften Datensätze, beginnt bei AlphaFold-Modell 0 und zeigt Arg120 2,78 Å sowie Tyr355 2,56 Å.",
+    "Der Wechsel zu Boltz-2 aktualisiert Titel, Protonierungsangabe, Sauerstoffbezeichnung O19 und Kontakte 2,70/2,64 Å.",
+    "Beide AlphaFold-Lagewerte 0,29 Å und 0,85 Å stehen gemeinsam mit ihrer unterschiedlichen Sauerstoffzuordnung im sichtbaren Dokument.",
+    "Die aufklappbare Tabelle enthält alle fünf AlphaFold-Dateien 0–4, durchgehend S-Geometrie und beide RMSD-Definitionen.",
+    "Das neue Prüfprotokoll enthält fünf Gruppen. Eine Testauswahl aktualisiert Zusammenfassung und Rückmeldetext von 0/5 auf 1/5; anschließend wurde sie auf Noch offen zurückgesetzt.",
+    "Alle vier Laborseiten bleiben ohne WebGL mit überprüften Befunden, Quellen, Messwerten und Textfunktionen benutzbar. Grafische Bedienelemente melden die Einschränkung."
+  ],
+  "limitations": [
+    "Der Prüfbrowser liefert beim Erzeugen des Viewers Error creating WebGL context. Die sichtbaren Moleküle, Kameraführung und Animationsendpunkte konnten hier nicht im Browser beurteilt werden.",
+    "Keine visuelle Prüfung bei schmalem Browserfenster in diesem Prüflauf. Responsive Layout und tatsächliche 3D-Darstellung gehören zur gezielten Autorenprüfung.",
+    "Diese Funktionsprüfung ist weder eine Freigabe durch den Autor noch eine Erprobung mit einer Schulklasse."
+  ],
+  "automated_validation": {
+    "javascript_tests": { "passed": 76, "failed": 0 },
+    "python_tests": { "passed": 161, "failed": 0 },
+    "static_build": "passed; methods.html enthalten",
+    "local_html_references_checked": 76,
+    "broken_local_html_references": 0,
+    "af3": "Alle fünf Modelle, Chiralität, 549 C-alpha-Paare, 4531 vollständig transformierte Atome, Ligandenabbildung, Quellhashes und Geometrie im reproduzierbaren Fachprüfskript geprüft.",
+    "existing_scientific_data": "Unverändert: data/4ph9, data/comparison, data/matrix-comparison sowie die bisherigen Laufquellen."
+  }
+}

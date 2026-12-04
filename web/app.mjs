@@ -1,7 +1,7 @@
 import { createMolecularViewer } from './viewer.mjs';
 import { getHotspots, getContactMeasurements, formatDistance } from './reference.mjs';
-import { createWorkspace } from './workspace-ui.mjs?v=0.5c';
-import { APP_VERSION } from './workspace.mjs?v=0.5c';
+import { createWorkspace } from './workspace-ui.mjs?v=0.5d';
+import { APP_VERSION } from './workspace.mjs?v=0.5d';
 
 const DATA_ROOT = new URL('../data/4ph9/0.2a/', import.meta.url);
 const FILES = {
@@ -194,6 +194,15 @@ function updateView({ announceChange = true, renderModel = true } = {}) {
   $('view-title').textContent = lesson.title;
   $('view-description').textContent = `${lesson.subtitle} Untereinheit ${state.chain}.`;
   $('lesson-content').innerHTML = lesson.content;
+  const next = {
+    overview: ['Bindungstasche öffnen', 'Ibuprofen gefunden? Sieh dir jetzt seine unmittelbare Umgebung an.'],
+    pocket: ['Kontakte messen', 'Die roten Sauerstoffatome liegen nahe bei bestimmten Proteinresten. Vergleiche jetzt zwei Abstände.'],
+    contacts: ['', 'Du kennst die experimentelle Bindungslage. Prüfe nun, was die KI vorhersagt und wo ein Fehler auffällt.'],
+  }[state.view];
+  $('next-view').hidden = state.view === 'contacts';
+  $('next-section').hidden = state.view !== 'contacts';
+  $('next-view').textContent = next[0];
+  $('next-view-hint').textContent = next[1];
   document.querySelectorAll('[data-view]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.view === state.view));
   });
@@ -306,6 +315,15 @@ async function load() {
 
 document.querySelectorAll('[data-view]').forEach((button) => {
   button.addEventListener('click', () => transition({ view: button.dataset.view }));
+});
+$('start-research').addEventListener('click', () => {
+  transition({ ...DEFAULT_STATE });
+  document.querySelector('.laboratory').scrollIntoView({ behavior: 'instant', block: 'start' });
+  $('view-title').focus({ preventScroll: true });
+});
+$('next-view').addEventListener('click', () => {
+  transition({ view: state.view === 'overview' ? 'pocket' : 'contacts', contactId: 'arg120' });
+  $('view-title').focus({ preventScroll: true });
 });
 $('chain-select').addEventListener('change', (event) => transition({ chain: event.target.value }));
 for (const [id, property] of [['show-partner', 'showPartner'], ['show-water', 'showWater'], ['show-labels', 'showLabels']]) {
