@@ -30,6 +30,13 @@
 .approach-tag { color: #a7dcd9; font-size: .875rem; border: 1px solid #41696e; border-radius: 5px; padding: 2px 6px; }
 .approach-caption { font-size: .9375rem; font-weight: 650; color: #d6efeb; line-height: 1.5; margin: 0 0 8px; }
 .approach-explanation { font-size: .875rem; line-height: 1.6; color: #b7cdd7; margin: 0 0 13px; }
+.approach-view { display: flex; flex-wrap: wrap; gap: 9px 18px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.approach-view legend { font-size: .875rem; font-weight: 650; color: #e4f0f5; padding: 0; margin-bottom: 8px; }
+.approach-view label { display: flex; align-items: center; gap: 7px; min-height: 36px; font-size: .875rem; color: #d7e8ee; cursor: pointer; }
+.approach-view input { accent-color: #a8e1da; width: 17px; height: 17px; margin: 0; }
+.approach-view input:focus-visible { outline: 2px solid #b8ece5; outline-offset: 3px; }
+.approach-view label:has(input:disabled) { opacity: .6; cursor: default; }
+.approach-view-help { font-size: .8125rem; line-height: 1.5; color: #b7cdd7; margin: 6px 0 13px; }
 .approach-controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .approach-controls .button { min-height: 42px; font-size: .875rem; white-space: normal; }
 .approach-primary { background: #a8e1da; border: 1px solid #b1ebe4; color: #143b42; }
@@ -136,10 +143,12 @@
 }
 @media (prefers-reduced-motion: reduce) { .source-switch button:hover:not(:disabled) { transform: none; } }
 @media print {
-  .camera-tools, .comparison-view-options, .comparison-downloads, .comparison-back, .comparison-display, .interaction-hint, .approach-controls, .approach-progress-row { display: none; }
+  .camera-tools, .comparison-view-options, .comparison-downloads, .comparison-back, .comparison-display, .interaction-hint, .approach-controls, .approach-progress-row, .approach-view, .approach-view-help { display: none; }
   .comparison-laboratory { display: block; }
   .comparison-laboratory .viewer-card { position: static; break-inside: avoid; }
   .comparison-panel { display: block; margin-top: 20px; }
   .comparison-explanation, .comparison-record, .lesson-card, .display-card { break-inside: avoid; }
   .app-main { padding: 0; }
 }
+
+.comparison-help-links { display: flex; flex-direction: column; gap: 8px; flex: 0 1 24rem; }

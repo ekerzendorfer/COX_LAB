@@ -1,0 +1,78 @@
+{
+  "version": "0.5c",
+  "date": "2026-12-04",
+  "author_acceptance": "pending",
+  "accepted_predecessor": {
+    "version": "0.5b",
+    "groups": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "user_release": "1–5 bestanden, V0.5b-Vergleichsmatrix freigegeben.",
+    "merged_pr": 14,
+    "merge_commit": "d3fc38de2c165c21d9ec5413b091394314c600c9"
+  },
+  "automated": {
+    "javascript": {
+      "command": "npm test",
+      "passed": 69,
+      "failed": 0,
+      "new_camera_tests": 4,
+      "new_legacy_view_test": 1,
+      "renderer": "actual pinned 3Dmol 3.0.0 parser and GLModel; recording scene/camera and orthographic projection; not rendered pixels",
+      "viewports": [
+        [
+          800,
+          600
+        ],
+        [
+          340,
+          390
+        ],
+        [
+          1200,
+          420
+        ]
+      ]
+    },
+    "python": {
+      "command": ".venv/bin/python -m unittest discover -s tests -v",
+      "passed": 161,
+      "failed": 0
+    },
+    "build": "npm run build",
+    "guide": "python scripts/build_research_guide.py --check; byte-identical HTML/PDF/ZIP; full visual report in v1.2-guide.json"
+  },
+  "camera_scope": [
+    "old context camera retained",
+    "same full rigid translation path and source coordinates",
+    "shared closeup framing for both eligible comparison sources and all eight matrix sources",
+    "endpoint preserves camera and selected measurement",
+    "resize preserves progress and ligand coordinates",
+    "cancel and source changes restore static state"
+  ],
+  "local_browser": {
+    "preview": "http://127.0.0.1:4173/",
+    "version_navigation_background_links": "passed in reference, KI comparison and matrix",
+    "controls": "both options visible; context checked by default; disabled with WebGL unavailable",
+    "source_switch": "KI run 2 and matrix COX-1/Celecoxib show matching source labels and unchanged contact values",
+    "guide": "new background anchor opens the intended section; text inspected",
+    "protocol": "three initially open groups; deliberate form probe updates summary; text download received; probe removed and all three returned to open",
+    "webgl": "unavailable in cloud browser; no molecule pixels or closeup visual quality claimed"
+  },
+  "data_integrity": {
+    "matrix_sha256": "5619253d1db50c15399e43c8fe9e56c0e7238fcfc0a674e439bf64431b963dbe",
+    "comparison_sha256": "8632a4336d383b3476f852e625a976946dc7c028007369f0a5f846f34b2491d3",
+    "assay_sha256": "c06b1385934eeb5946a4ff0b8beeaaee6937441e415d77d3ae31432cf8e18497",
+    "original_reports_and_data": "No changes to data/, docs/pilots/, docs/matrix-runs/ or vendor/"
+  },
+  "public_verification": "Post-publication workflow, HTTP byte comparisons and browser verification are documented in the V0.5c pull-request description.",
+  "remaining": [
+    "author visual acceptance of enlarged animation on a WebGL-capable device",
+    "author review of SEK2 background explanation",
+    "later classroom evaluation is distinct from author acceptance"
+  ]
+}

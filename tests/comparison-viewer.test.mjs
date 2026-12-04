@@ -65,15 +65,30 @@ function harness() {
       const atoms = this.selectedAtoms(selection);
       assert.ok(atoms.length > 0, 'Camera selection resolves to loaded atoms');
       cameraSelections.push(atoms.map((atom) => atom.properties.coxAtomId));
-      this.view = ['x', 'y', 'z'].map((axis) => atoms.reduce((sum, atom) => sum + atom[axis], 0) / atoms.length)
-        .concat([atoms.length, 0, 0, 0, 1]);
+      const center = ['x', 'y', 'z'].map((axis) => atoms.reduce((sum, atom) => sum + atom[axis], 0) / atoms.length);
+      const radius = Math.max(5, ...atoms.map((a) => Math.hypot(a.x - center[0], a.y - center[1], a.z - center[2])));
+      this.view = center.map((v) => -v).concat([150 - radius / Math.tan(Math.PI / 18), 0, 0, 0, 1]);
     },
     rotate(degrees, axis) {
-      this.view[axis === 'x' ? 4 : 5] += degrees / 180;
-      const norm = Math.hypot(...this.view.slice(4));
-      this.view = this.view.slice(0, 4).concat(this.view.slice(4).map((number) => number / norm));
+      const q = new realMol.Quaternion(...this.view.slice(4));
+      const angle = degrees * Math.PI / 360;
+      q.multiply(new realMol.Quaternion(axis === 'x' ? Math.sin(angle) : 0,
+        axis === 'y' ? Math.sin(angle) : 0, 0, Math.cos(angle)));
+      this.view = this.view.slice(0, 4).concat([q.x, q.y, q.z, q.w]);
     },
-    zoom(factor) { this.view[3] *= factor; },
+    zoom(factor) { this.view[3] = 150 - (150 - this.view[3]) / factor; },
+    // Recording scene only: pinned camera's orthographic projection convention,
+    // real pinned quaternion math, arbitrary nonzero document offset. No pixels.
+    modelToScreen(points) {
+      const project = (point) => {
+        const v = new realMol.Vector3(point.x + this.view[0], point.y + this.view[1], point.z + this.view[2]);
+        v.applyQuaternion(new realMol.Quaternion(...this.view.slice(4)));
+        const scale = element.offsetWidth / (2 * (150 - this.view[3]) * Math.tan(Math.PI / 9));
+        return { x: 123 + element.offsetWidth / 2 + v.x * scale,
+          y: 456 + element.offsetHeight / 2 - v.y * scale };
+      };
+      return Array.isArray(points) ? points.map(project) : project(points);
+    },
     setSlab(near, far) { this.slab = [near, far]; },
     render() { this.renderCalls += 1; this.renderedViews.push(this.getView()); return this; },
     resize() { return this; },
@@ -104,7 +119,7 @@ function harness() {
   } finally {
     globalThis.$3Dmol = previous;
   }
-  return { adapter, scene, clicks, errors, cameraSelections, canvas: canvases[0] };
+  return { adapter, scene, clicks, errors, cameraSelections, element, canvas: canvases[0] };
 }
 
 test('real protein parser supplies bonds while every full-precision comparison coordinate is restored', () => {
@@ -418,4 +433,81 @@ test('source switch, reset and destroy cancel playback without retaining a trans
   adapter.destroy();
   assert.equal(canvas.style.pointerEvents, '');
   assert.equal(adapter.getDiagnostics().approachActive, false);
+});
+
+test('optional close-up fits the unchanged complete path, keeps endpoint camera and leaves the context preset intact', () => {
+  const { adapter, scene, element } = harness();
+  const before = JSON.stringify(data);
+  adapter.setData(data);
+  adapter.renderState(state('experiment', { contactId: 'arg120' }));
+  const context = adapter.beginApproach().camera;
+  const contextOffset = adapter.getDiagnostics().approachPath.offsetAngstrom;
+  adapter.endApproach();
+  assert.throws(() => adapter.beginApproach({ cameraMode: 'invalid' }), /Animationsansicht/);
+  assert.equal(adapter.getDiagnostics().approachActive, false);
+  for (const [width, height] of [[800, 600], [340, 390], [1200, 420]]) {
+    element.offsetWidth = width; element.offsetHeight = height;
+    const nearCameras = [];
+    for (const datasetId of ['experiment', 'run2']) {
+      adapter.renderState(state(datasetId, { contactId: 'tyr355', dimProtein: false }));
+      const preview = adapter.frameApproach('closeup');
+      assert.equal(preview.approachActive, false, 'choosing a camera does not start movement');
+      const started = adapter.beginApproach({ cameraMode: 'closeup' });
+      nearCameras.push(started.camera);
+      assert.deepEqual(started.camera, preview.camera);
+      assert.deepEqual(started.camera.slice(0, 3), context.slice(0, 3));
+      assert.deepEqual(started.camera.slice(4), context.slice(4), 'near view keeps the same direction');
+      assert.deepEqual(started.approachPath.offsetAngstrom, contextOffset);
+      assert.equal(started.approachCameraMode, 'closeup');
+      if (width === 800) assert.ok(started.camera[3] > context[3], 'desktop near view is visibly larger');
+      assert.throws(() => adapter.frameApproach('context'), /statischen Endlage/);
+      for (const progress of [0, .37, .82, 1]) {
+        adapter.setApproachProgress(progress);
+        const moving = scene.selectedAtoms({ predicate: (a) => a.properties.coxApproach });
+        for (const p of scene.modelToScreen(moving)) {
+          assert.ok(p.x > 123 && p.x < 123 + width && p.y > 456 && p.y < 456 + height,
+            'every moving atom remains inside the projected viewport');
+        }
+        const dataset = datasetFor(data, datasetId);
+        const anchors = dataset.mapping.hotspots.filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))
+          .flatMap((row) => row.atom_ids.map((id) => point(dataset.byId.get(id))));
+        for (const p of scene.modelToScreen(anchors)) assert.ok(p.x > 123 && p.x < 123 + width && p.y > 456 && p.y < 456 + height);
+        assert.deepEqual(adapter.getDiagnostics().camera, started.camera);
+      }
+      const finished = adapter.endApproach({ preserveCamera: true });
+      assert.deepEqual(finished.camera, started.camera);
+      assert.equal(finished.activeMeasurement.distanceAngstrom, comparisonContact(datasetFor(data, datasetId), 'tyr355').distance);
+      assert.equal(finished.maxCoordinateDeltaAngstrom, 0);
+      assert.deepEqual(adapter.beginApproach().camera, context, 'default preset is unchanged after any near view');
+      adapter.endApproach();
+    }
+    assert.deepEqual(nearCameras[0], nearCameras[1], 'both sources share the same close-up frame');
+  }
+  assert.equal(JSON.stringify(data), before);
+  adapter.destroy();
+});
+
+test('close-up resize preserves progress and cancellation restores the pre-animation camera', () => {
+  const { adapter, scene, element, canvas } = harness();
+  adapter.setData(data);
+  adapter.renderState(state('run2'));
+  adapter.rotate('down');
+  const previous = adapter.getDiagnostics().camera;
+  const original = adapter.beginApproach({ cameraMode: 'closeup' }).camera;
+  adapter.setApproachProgress(.46);
+  const ghost = scene.models.at(-1);
+  const xyz = Array.from(ghost.selectedAtoms({})).map((a) => [a.x, a.y, a.z]);
+  element.offsetWidth = 340; element.offsetHeight = 390;
+  adapter.resize();
+  assert.notDeepEqual(adapter.getDiagnostics().camera, original);
+  assert.equal(adapter.getDiagnostics().approachProgress, .46);
+  assert.deepEqual(Array.from(ghost.selectedAtoms({})).map((a) => [a.x, a.y, a.z]), xyz);
+  assert.deepEqual(adapter.endApproach().camera, previous);
+  assert.equal(canvas.style.pointerEvents, '');
+  adapter.beginApproach({ cameraMode: 'closeup' });
+  adapter.renderState(state('run1'));
+  assert.equal(adapter.getDiagnostics().approachActive, false);
+  assert.throws(() => adapter.frameApproach('closeup'), /statischen Endlage/);
+  assert.equal(adapter.getDiagnostics().maxCoordinateDeltaAngstrom, 0);
+  adapter.destroy();
 });

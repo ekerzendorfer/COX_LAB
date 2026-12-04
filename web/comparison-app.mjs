@@ -1,10 +1,11 @@
-import { createComparisonViewer } from './comparison-viewer.mjs?v=0.5b';
-import { createApproachPlayback } from './approach-playback.mjs?v=0.5b';
+import { createComparisonViewer } from './comparison-viewer.mjs?v=0.5c';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.5c';
+import { APPROACH_CAMERA_LABELS, checkedApproachCamera } from './approach-camera.mjs?v=0.5c';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS,
   decodeComparison, datasetFor, comparisonContact, comparisonCopy,
   comparisonCaption, comparisonMarkdown,
-} from './comparison-data.mjs?v=0.5b';
+} from './comparison-data.mjs?v=0.5c';
 import { formatDistance } from './reference.mjs';
 
 const DATA_URL = new URL('../data/comparison/v0.4d/comparison.json', import.meta.url);
@@ -22,6 +23,7 @@ let graphicsReady = false;
 let exporting = false;
 let generation = 0;
 let controller;
+let approachCameraMode = 'context';
 const motionPreference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 const playback = createApproachPlayback({
   onFrame: (progress) => {
@@ -46,11 +48,12 @@ const playback = createApproachPlayback({
 function approachCaption() {
   return state.datasetId === 'run1'
     ? 'KI-Lauf 1 bleibt ein statisches Fehlerbeispiel mit R-Geometrie.'
-    : `Endlage: ${state.datasetId === 'experiment' ? 'experimentelles Strukturmodell' : 'KI-Vorhersage'}. Bewegung: schematische Veranschaulichung.`;
+    : `Endlage: ${state.datasetId === 'experiment' ? 'experimentelles Strukturmodell' : 'KI-Vorhersage'}. Bewegung: schematische Veranschaulichung. Ansicht: ${APPROACH_CAMERA_LABELS[approachCameraMode]}.`;
 }
 
 function updateApproachUI() {
   const { phase, progress, active } = playback.getState();
+  document.querySelectorAll('input[name="approach-view"]').forEach((input) => { input.checked = input.value === approachCameraMode; });
   const isErrorExample = state.datasetId === 'run1';
   $('approach-caption').textContent = approachCaption();
   $('approach-frame-caption').textContent = approachCaption();
@@ -101,7 +104,7 @@ function startApproach() {
       render({ resetCamera: true });
     }
     clearAtomDetail();
-    viewer.beginApproach();
+    viewer.beginApproach({ cameraMode: approachCameraMode });
     playback.start();
     if (playback.getState().active) announce('Schematische Bewegung gestartet. Die Endlage stammt aus dem ausgewählten Modell; Weg und Geschwindigkeit sind gestaltet.');
   } catch (error) { showGraphicsError(error); }
@@ -130,6 +133,7 @@ function setEnabled() {
   $('comparison-clear-contact').disabled = !dataReady || exporting || active || !state.contactId || state.focus !== 'pocket';
   $('approach-start').disabled = !graphicsReady || exporting || phase === 'running' || state.datasetId === 'run1';
   $('approach-pause').disabled = !graphicsReady || exporting || !active;
+  document.querySelectorAll('input[name="approach-view"]').forEach((input) => { input.disabled = !graphicsReady || exporting || active || state.datasetId === 'run1'; });
   $('approach-end').disabled = !graphicsReady || exporting || state.datasetId === 'run1';
 }
 
@@ -334,7 +338,7 @@ function restoreNote() {
     const raw = localStorage.getItem(NOTE_KEY);
     if (raw !== null) {
       const saved = JSON.parse(raw);
-      if (['0.4d', '0.4e', '0.4e.1', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
+      if (['0.4d', '0.4e', '0.4e.1', '0.5b', COMPARISON_VERSION].includes(saved?.version) && typeof saved.note === 'string') {
         $('comparison-note').value = saved.note.slice(0, 10000);
       }
     }
@@ -455,6 +459,17 @@ $('comparison-download-caption').addEventListener('click', () => {
   } catch (error) { announce('Die Bildlegende konnte nicht erstellt werden: ' + error.message); }
 });
 $('comparison-download-image').addEventListener('click', downloadImage);
+document.querySelectorAll('input[name="approach-view"]').forEach((input) => input.addEventListener('change', () => {
+  if (!input.checked || !dataReady || !graphicsReady || exporting || playback.getState().active || state.datasetId === 'run1') return;
+  try {
+    approachCameraMode = checkedApproachCamera(input.value);
+    cancelApproach();
+    state.focus = 'pocket';
+    render();
+    viewer.frameApproach(approachCameraMode);
+    announce(`${APPROACH_CAMERA_LABELS[approachCameraMode]}: gespeicherte Endlage. Du kannst jetzt die schematische Bewegung starten.`);
+  } catch (error) { showGraphicsError(error); }
+}));
 $('approach-start').addEventListener('click', startApproach);
 $('approach-pause').addEventListener('click', () => {
   if (playback.getState().phase === 'running') {

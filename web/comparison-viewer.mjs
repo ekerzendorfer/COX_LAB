@@ -8,9 +8,10 @@ import { proteinPdb, makeLigandSpecs } from './viewer.mjs';
 import {
   COMPARISON_VERSION, DEFAULT_COMPARISON_STATE, SOURCE_COLORS, checkedComparisonState,
   datasetFor, ligandInstance, comparisonContact,
-} from './comparison-data.mjs?v=0.5b';
+} from './comparison-data.mjs?v=0.5c';
 import { formatDistance } from './reference.mjs';
-import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5b';
+import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5c';
+import { checkedApproachCamera, closeupApproachCamera } from './approach-camera.mjs?v=0.5c';
 
 const COLORS = Object.freeze({
   background: '#101b2a', protein: '#8cabb7', context: '#506777',
@@ -339,7 +340,13 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     viewer.render();
   }
   function resize() {
-    if (!destroyed && !contextLost && !exporting) viewer.resize().render();
+    if (!destroyed && !contextLost && !exporting) {
+      viewer.resize();
+      if (approach?.cameraMode === 'closeup' && element.offsetWidth > 0 && element.offsetHeight > 0) {
+        viewer.setView(approachCamera('closeup'));
+      }
+      viewer.render();
+    }
   }
 
   function makeApproachCamera() {
@@ -363,6 +370,48 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
       viewer.setSlab(-150, 150);
       cameraDefaults.set('approach', [...viewer.getView()]);
     } finally { viewer.removeModel(helper); }
+  }
+
+  function ensureApproachPlan() {
+    if (approachPlan) return;
+    const reference = datasetFor(data, 'experiment');
+    approachPlan = makeApproachPlan(ligandInstance(reference).atoms, pocketAtoms(reference),
+      reference.mapping.hotspots.filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))
+        .flatMap((row) => row.atom_ids));
+  }
+
+  function approachCamera(cameraMode) {
+    checkedApproachCamera(cameraMode);
+    ensureApproachPlan();
+    makeApproachCamera();
+    if (cameraMode === 'context') return cameraDefaults.get('approach');
+    const key = `approach-closeup:${element.offsetWidth}x${element.offsetHeight}`;
+    if (!cameraDefaults.has(key)) {
+      // Both permitted sources share one framing, without privileging either
+      // ligand. R remains a static error example and has no animated path.
+      const coordinates = data.datasets.filter((dataset) => dataset.id !== 'run1').flatMap((dataset) => {
+        const end = ligandInstance(dataset).atoms.map((atom) => atom.xyz);
+        const start = rigidApproachCoordinates(end, approachPlan.offset, 0);
+        const anchors = dataset.mapping.hotspots.filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))
+          .flatMap((row) => row.atom_ids.map((id) => dataset.byId.get(id).xyz));
+        return [...end, ...start, ...anchors];
+      });
+      cameraDefaults.set(key, closeupApproachCamera(viewer, element, coordinates, cameraDefaults.get('approach')));
+    }
+    return cameraDefaults.get(key);
+  }
+
+  /** Preview the stored endpoint in the chosen animation view without playback. */
+  function frameApproach(cameraMode = 'context') {
+    requireReady();
+    checkedApproachCamera(cameraMode);
+    if (!state || !['experiment', 'run2'].includes(state.datasetId) || exporting || approach) {
+      throw new Error('Die Animationsansicht kann nur an einer statischen Endlage gewählt werden.');
+    }
+    viewer.setView(approachCamera(cameraMode));
+    viewer.setSlab(-150, 150);
+    viewer.render();
+    return getDiagnostics();
   }
 
   function styleApproach() {
@@ -404,7 +453,8 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
   }
 
   /** Begin a display-only illustration; the application owns its playback clock. */
-  function beginApproach() {
+  function beginApproach({ cameraMode = 'context' } = {}) {
+    checkedApproachCamera(cameraMode);
     requireReady();
     if (!state || !['experiment', 'run2'].includes(state.datasetId) || exporting) {
       throw new Error('Die Veranschaulichung ist nur für Experiment und KI-Lauf 2 verfügbar.');
@@ -414,12 +464,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     const active = datasetFor(data, state.datasetId);
     const instance = ligandInstance(active);
     const atoms = instance.atoms.map((atom) => active.byId.get(atom.id));
-    if (!approachPlan) {
-      const reference = datasetFor(data, 'experiment');
-      approachPlan = makeApproachPlan(ligandInstance(reference).atoms, pocketAtoms(reference),
-        reference.mapping.hotspots.filter((row) => ['Arg120', 'Tyr355'].includes(row.historical_id))
-          .flatMap((row) => row.atom_ids));
-    }
+    ensureApproachPlan();
     const previousCamera = [...viewer.getView()];
     const previousPointerEvents = canvas?.style?.pointerEvents || '';
     const model = viewer.addModel();
@@ -428,7 +473,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
       coxDatasetId: active.id, coxApproach: true, coxDisplayOnly: true,
     });
     approach = { model, endCoordinates: atoms.map((atom) => [...atom.xyz]), progress: 0,
-      previousCamera, previousPointerEvents, omittedResidues: [] };
+      previousCamera, previousPointerEvents, omittedResidues: [], cameraMode };
     try {
       model.addAtoms(specs);
       makeApproachCamera();
@@ -451,7 +496,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     const frames = approach.model.setCoordinates([coordinates], 'array');
     if (frames.length !== 1) throw new Error('Die Darstellungskopie konnte nicht bewegt werden.');
     approach.progress = progress;
-    viewer.setView(cameraDefaults.get('approach'));
+    viewer.setView(approachCamera(approach.cameraMode));
     viewer.setSlab(-150, 150);
     viewer.render();
     return getDiagnostics();
@@ -566,6 +611,7 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
         atomBId: currentMeasurement.atomB.id, distanceAngstrom: currentMeasurement.distance,
       } : null,
       approachActive: Boolean(approach), approachProgress: approach?.progress ?? null,
+      approachCameraMode: approach?.cameraMode ?? null,
       approachDisplayAtomCount: approach ? approach.model.selectedAtoms({}).length : 0,
       approachPath: approach ? {
         kind: approachPlan.pathKind, offsetAngstrom: [...approachPlan.offset],
@@ -583,5 +629,5 @@ export function createComparisonViewer(element, { onAtomSelected, onError } = {}
     viewer.destroy(); destroyed = true;
   }
   return { setData, renderState, resetView, rotate, zoom, resize, destroy, getDiagnostics, exportPng,
-    beginApproach, setApproachProgress, endApproach };
+    beginApproach, setApproachProgress, endApproach, frameApproach };
 }

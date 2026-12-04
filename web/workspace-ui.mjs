@@ -2,7 +2,7 @@ import { ARTICLE_QUESTION, RESEARCH_STEPS, EVIDENCE } from './research-content.m
 import {
   APP_VERSION, STORAGE_KEY, FIGURE_SIZE, emptyNotebook, parseNotebook, captureChain, measurementRows,
   notebookMarkdown, makeViewFile, parseViewFile,
-} from './workspace.mjs?v=0.5b';
+} from './workspace.mjs?v=0.5c';
 import { formatDistance } from './reference.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -99,7 +99,7 @@ export function createWorkspace({ getReference, getState, getViewer, transition,
       + (entry.id === step.id ? ' aria-current="step"' : '') + '>' + escape(entry.title) + '</button>').join('');
     $('research-title').textContent = step.title;
     $('research-prompt').textContent = step.prompt;
-    $('research-guide-station').href = './docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.1.html#station-' + (index + 1);
+    $('research-guide-station').href = './docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html#station-' + (index + 1);
     $('research-guide-station').setAttribute('aria-label', 'Hilfen zu ' + step.title + ' im Skriptum öffnen (neuer Tab)');
     $('research-note-label').textContent = 'Deine Notiz: ' + step.title;
     $('research-note').value = notebook.notes[step.id];

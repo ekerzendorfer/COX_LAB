@@ -41,7 +41,7 @@ from reportlab.platypus import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STEM = "COX_LAB_Forschungsskriptum_SEK2_V1.1"
+STEM = "COX_LAB_Forschungsskriptum_SEK2_V1.2"
 SOURCE = ROOT / "docs" / "unterricht" / f"{STEM}.md"
 OUTPUT = SOURCE.parent
 SECTION_IDS = (
@@ -212,6 +212,9 @@ def make_styles() -> dict[str, ParagraphStyle]:
         "table", parent=styles["body"], fontSize=10.5, leading=13.8,
         spaceAfter=0, allowWidows=1, allowOrphans=1,
     )
+    styles["glossary"] = ParagraphStyle(
+        "glossary", parent=styles["table"], fontSize=10.2, leading=12.5,
+    )
     styles["tablehead"] = ParagraphStyle(
         "tablehead", parent=styles["table"], fontName="GuideBold", textColor=TEAL,
     )
@@ -282,7 +285,7 @@ class GuideDocument(BaseDocTemplate):
             topMargin=MARGIN_TOP, bottomMargin=MARGIN_BOTTOM,
             title="COX-LAB: Wie liegt ein Wirkstoff im Protein?",
             author="COX-LAB / CHEMIE mit KI",
-            subject="Forschungsskriptum SEK2 V1.1; Markdown SHA-256 " + source_hash
+            subject="Forschungsskriptum SEK2 V1.2; Markdown SHA-256 " + source_hash
                     + "; asset SHA-256 " + json.dumps(assets, sort_keys=True),
             creator="COX-LAB build_research_guide.py",
         )
@@ -305,7 +308,7 @@ class GuideDocument(BaseDocTemplate):
         c.line(MARGIN_X, PAGE_HEIGHT - 16.3 * mm, PAGE_WIDTH - MARGIN_X, PAGE_HEIGHT - 16.3 * mm)
         c.setFillColor(MUTED)
         c.setFont("Guide", 8.1)
-        c.drawString(MARGIN_X, 10.5 * mm, "Skriptum V1.1  |  COX-LAB V0.3/V0.4b")
+        c.drawString(MARGIN_X, 10.5 * mm, "Skriptum V1.2  |  COX-LAB V0.5c")
         c.drawRightString(PAGE_WIDTH - MARGIN_X, 10.5 * mm, f"Seite {doc.page}")
         c.restoreState()
 
@@ -316,7 +319,10 @@ class GuideDocument(BaseDocTemplate):
         bookmark = getattr(flowable, "guide_bookmark", None)
         if bookmark:
             self.canv.bookmarkPage(bookmark)
-            self.canv.addOutlineEntry(flowable.guide_title, bookmark, level=0, closed=False)
+            self.canv.addOutlineEntry(
+                flowable.guide_title, bookmark,
+                level=getattr(flowable, "guide_outline_level", 0), closed=False,
+            )
 
 
 def table_rows(block: dict) -> tuple[list, int]:
@@ -349,7 +355,10 @@ def table_flowable(block: dict, styles: dict) -> Table:
         fractions = [0.45, 0.55] if first_label == "Ebene" else [0.28, 0.72]
     cells = []
     for row_index, row in enumerate(rows):
-        style = styles["tablehead"] if row_index < header_count else styles["table"]
+        if row_index < header_count:
+            style = styles["tablehead"]
+        else:
+            style = styles["glossary"] if first_label == "Wort" else styles["table"]
         cells.append([Paragraph(table_text(cell), style) for cell in row[1]])
     table = Table(
         cells, colWidths=[CONTENT_WIDTH * value for value in fractions],
@@ -368,6 +377,11 @@ def table_flowable(block: dict, styles: dict) -> Table:
     for row_index in range(header_count, len(rows)):
         if row_index % 2 == 0:
             commands.append(("BACKGROUND", (0, row_index), (-1, row_index), colors.HexColor("#f8fafb")))
+    if first_label == "Wort":
+        commands.extend([
+            ("TOPPADDING", (0, 0), (-1, -1), 3),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ])
     table.setStyle(TableStyle(commands))
     return table
 
@@ -411,6 +425,9 @@ def pdf_story(ast: dict, styles: dict) -> list:
             elif level == 3 and plain(data[2]) in {
                 "Deine Erklärung aufbauen", "Quellen und Datenbasis",
                 "Warum verschiedene Wirkstoffe vergleichen?",
+                "Wie entstehen KI-Modell und experimentelle Struktur?",
+                "Was haben wir zwischen Lauf 1 und Lauf 2 verändert?",
+                "Quellen zum KI- und Strukturvergleich",
             }:
                 # Longer chapters deliberately split background and work/source
                 # sections instead of producing tiny accidental overflow pages.
@@ -418,6 +435,10 @@ def pdf_story(ast: dict, styles: dict) -> list:
             if level not in {1, 2, 3}:
                 raise ValueError(f"Unsupported heading level: {level}")
             heading = Paragraph(rich(data[2]), styles[{1: "title", 2: "h2", 3: "h3"}[level]])
+            if level == 3 and data[1][0] == "ki-und-experiment":
+                heading.guide_bookmark = data[1][0]
+                heading.guide_title = plain(data[2])
+                heading.guide_outline_level = 1
             if level == 2:
                 heading.guide_bookmark = data[1][0]
                 heading.guide_title = plain(data[2])
@@ -443,7 +464,8 @@ def pdf_story(ast: dict, styles: dict) -> list:
                 index += 1
             else:
                 paragraph = Paragraph(rich(data), styles["body"])
-                story.append(KeepTogether([paragraph]) if plain(data).startswith("So liest du die Formeln:") else paragraph)
+                keep = plain(data).startswith("So liest du die Formeln:") or (current_section == "glossar" and plain(data).startswith("["))
+                story.append(KeepTogether([paragraph]) if keep else paragraph)
         elif kind == "BlockQuote":
             quote = []
             for quoted in data:
@@ -540,25 +562,27 @@ def build_html(ast: dict, source_hash: str) -> bytes:
 
     body = re.sub(r'(<img\b[^>]*\bsrc=")([^"]+)(")', embed_image, body)
     asset_meta = html.escape(json.dumps(asset_hashes(ast), sort_keys=True), quote=True)
-    nav = "\n".join(
-        f'<a href="#{section}">{html.escape(label)}</a>'
-        for section, label in zip(SECTION_IDS, SECTION_LABELS)
-    )
+    nav_links = []
+    for section, label in zip(SECTION_IDS, SECTION_LABELS):
+        nav_links.append(f'<a href="#{section}">{html.escape(label)}</a>')
+        if section == "modelllesen":
+            nav_links.append('<a href="#ki-und-experiment">KI &amp; Experiment: Hintergrund</a>')
+    nav = "\n".join(nav_links)
     output = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Forschungsskriptum für die Sekundarstufe II: verständlicher Einstieg und Begleitung zu den fünf Forschungsstationen im COX-LAB.">
 <meta name="source-sha256" content="{source_hash}">
 <meta name="asset-sha256" content="{asset_meta}">
-<title>COX-LAB - Forschungsskriptum SEK2 V1.1</title>
+<title>COX-LAB - Forschungsskriptum SEK2 V1.2</title>
 <style>{HTML_STYLE}</style></head>
 <body><div class="page">
-<header class="guide-tools"><p class="kicker">COX-LAB · Forschungsskriptum SEK2 · V1.1</p>
+<header class="guide-tools"><p class="kicker">COX-LAB · Forschungsskriptum SEK2 · V1.2</p>
 <p>Zum Vorbereiten, Mitlesen und Ausdrucken. Die Schreibfelder sind für eigene Notizen auf dem Ausdruck vorgesehen; am Bildschirm kannst du die Notizfelder der App nutzen.</p>
 <div class="actions"><a class="primary" href="{STEM}.pdf" target="_blank" rel="noopener">PDF öffnen</a><a href="{STEM}.md" download>Markdown herunterladen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
 <p class="small"><a href="{STEM}_Material.zip" download>Materialpaket herunterladen (Markdown mit Abbildung, PDF und HTML)</a></p>
 <nav class="contents" aria-label="Abschnitte des Forschungsskriptums">{nav}</nav></header>
 <main>{body}</main>
-<footer>Die Markdown-Datei ist die gemeinsame Inhaltsquelle dieser Lesefassung und des gesetzten PDFs. Skriptum V1.1 für COX-LAB V0.3/V0.4b.</footer>
+<footer>Die Markdown-Datei ist die gemeinsame Inhaltsquelle dieser Lesefassung und des gesetzten PDFs. Skriptum V1.2 für COX-LAB V0.5c.</footer>
 </div></body></html>
 '''
     return output.encode("utf-8")
@@ -569,7 +593,7 @@ def build_bundle(ast: dict, outputs: dict[str, bytes]) -> bytes:
     entries = {
         str(SOURCE.relative_to(ROOT)): SOURCE.read_bytes(),
         "LIESMICH.txt": (
-            "COX-LAB Forschungsskriptum SEK2 V1.1\n\n"
+            "COX-LAB Forschungsskriptum SEK2 V1.2\n\n"
             "Die Dateien liegen unter docs/unterricht/. PDF oder HTML lassen sich\n"
             "direkt oeffnen. Die HTML-Lesefassung enthaelt die Abbildung bereits.\n"
             "Die Markdown-Datei verweist relativ auf assets/unterricht/.\n"
@@ -591,7 +615,7 @@ def build_bundle(ast: dict, outputs: dict[str, bytes]) -> bytes:
     target = io.BytesIO()
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, content in sorted(entries.items()):
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 2, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 4, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             archive.writestr(info, content)

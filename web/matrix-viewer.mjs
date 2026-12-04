@@ -8,9 +8,10 @@ import { proteinPdb, makeLigandSpecs } from './viewer.mjs';
 import {
   MATRIX_VERSION, DEFAULT_MATRIX_STATE, SOURCE_COLORS, checkedMatrixState,
   datasetFor, selectedDataset, caseFor, ligandInstance, matrixContact, SITE_COLOR, speciesLabel,
-} from './matrix-data.mjs?v=0.5b';
+} from './matrix-data.mjs?v=0.5c';
 import { formatDistance } from './reference.mjs';
-import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5b';
+import { makeApproachPlan, rigidApproachCoordinates, sweptResidueIds } from './comparison-animation.mjs?v=0.5c';
+import { checkedApproachCamera, closeupApproachCamera } from './approach-camera.mjs?v=0.5c';
 
 const COLORS = Object.freeze({
   background: '#101b2a', protein: '#8cabb7', context: '#506777',
@@ -394,7 +395,13 @@ export function createMatrixViewer(element, { onAtomSelected, onError } = {}) {
     viewer.render();
   }
   function resize() {
-    if (!destroyed && !contextLost && !exporting) viewer.resize().render();
+    if (!destroyed && !contextLost && !exporting) {
+      viewer.resize();
+      if (approach?.cameraMode === 'closeup' && element.offsetWidth > 0 && element.offsetHeight > 0) {
+        viewer.setView(approachCamera('closeup'));
+      }
+      viewer.render();
+    }
   }
 
   function planForCase(id) {
@@ -417,6 +424,37 @@ export function createMatrixViewer(element, { onAtomSelected, onError } = {}) {
       return [...end, ...start, ...anchors];
     });
     cameraDefaults.set('approach', framedCamera(coordinates, 'approach'));
+  }
+
+  function approachCamera(cameraMode) {
+    checkedApproachCamera(cameraMode);
+    makeApproachCamera();
+    if (cameraMode === 'context') return cameraDefaults.get('approach');
+    const key = `approach-closeup:${element.offsetWidth}x${element.offsetHeight}`;
+    if (!cameraDefaults.has(key)) {
+      const coordinates = data.datasets.flatMap((dataset) => {
+        const end = ligandInstance(dataset).atoms.map((atom) => atom.xyz);
+        const start = rigidApproachCoordinates(end, planForCase(dataset.case_id).offset, 0);
+        const anchors = [...contactHotspots(dataset), site523(dataset)]
+          .flatMap((row) => row.atom_ids.map((id) => dataset.byId.get(id).xyz));
+        return [...end, ...start, ...anchors];
+      });
+      cameraDefaults.set(key, closeupApproachCamera(viewer, element, coordinates, cameraDefaults.get('approach')));
+    }
+    return cameraDefaults.get(key);
+  }
+
+  /** Preview the stored endpoint in the chosen animation view without playback. */
+  function frameApproach(cameraMode = 'context') {
+    requireReady();
+    checkedApproachCamera(cameraMode);
+    if (!state || exporting || approach) {
+      throw new Error('Die Animationsansicht kann nur an einer statischen Endlage gewählt werden.');
+    }
+    viewer.setView(approachCamera(cameraMode));
+    viewer.setSlab(-150, 150);
+    viewer.render();
+    return getDiagnostics();
   }
 
   function styleApproach() {
@@ -460,7 +498,8 @@ export function createMatrixViewer(element, { onAtomSelected, onError } = {}) {
   }
 
   /** Begin a display-only illustration; the application owns its playback clock. */
-  function beginApproach() {
+  function beginApproach({ cameraMode = 'context' } = {}) {
+    checkedApproachCamera(cameraMode);
     requireReady();
     if (!state || exporting) {
       throw new Error('Die Veranschaulichung ist während eines Exports nicht verfügbar.');
@@ -479,7 +518,7 @@ export function createMatrixViewer(element, { onAtomSelected, onError } = {}) {
       coxDatasetId: active.id, coxApproach: true, coxDisplayOnly: true,
     });
     approach = { model, endCoordinates: atoms.map((atom) => [...atom.xyz]), progress: 0,
-      previousCamera, previousPointerEvents, omittedResidues: [] };
+      previousCamera, previousPointerEvents, omittedResidues: [], cameraMode };
     try {
       model.addAtoms(specs);
       makeApproachCamera();
@@ -502,7 +541,7 @@ export function createMatrixViewer(element, { onAtomSelected, onError } = {}) {
     const frames = approach.model.setCoordinates([coordinates], 'array');
     if (frames.length !== 1) throw new Error('Die Darstellungskopie konnte nicht bewegt werden.');
     approach.progress = progress;
-    viewer.setView(cameraDefaults.get('approach'));
+    viewer.setView(approachCamera(approach.cameraMode));
     viewer.setSlab(-150, 150);
     viewer.render();
     return getDiagnostics();
@@ -618,6 +657,7 @@ export function createMatrixViewer(element, { onAtomSelected, onError } = {}) {
         atomBId: currentMeasurement.atomB.id, distanceAngstrom: currentMeasurement.distance,
       } : null,
       approachActive: Boolean(approach), approachProgress: approach?.progress ?? null,
+      approachCameraMode: approach?.cameraMode ?? null,
       approachDisplayAtomCount: approach ? approach.model.selectedAtoms({}).length : 0,
       approachPath: approach ? {
         kind: approachPlan.pathKind, offsetAngstrom: [...approachPlan.offset],
@@ -635,5 +675,5 @@ export function createMatrixViewer(element, { onAtomSelected, onError } = {}) {
     viewer.destroy(); destroyed = true;
   }
   return { setData, renderState, resetView, rotate, zoom, resize, destroy, getDiagnostics, exportPng,
-    beginApproach, setApproachProgress, endApproach };
+    beginApproach, setApproachProgress, endApproach, frameApproach };
 }

@@ -1,9 +1,10 @@
-import { createMatrixViewer } from './matrix-viewer.mjs?v=0.5b';
-import { createApproachPlayback } from './approach-playback.mjs?v=0.5b';
+import { createMatrixViewer } from './matrix-viewer.mjs?v=0.5c';
+import { createApproachPlayback } from './approach-playback.mjs?v=0.5c';
+import { APPROACH_CAMERA_LABELS, checkedApproachCamera } from './approach-camera.mjs?v=0.5c';
 import {
   MATRIX_VERSION, DEFAULT_MATRIX_STATE, SOURCE_COLORS, decodeMatrix,
   caseFor, datasetFor, selectedDataset, matrixContact, matrixCaption, matrixMarkdown, speciesLabel,
-} from './matrix-data.mjs?v=0.5b';
+} from './matrix-data.mjs?v=0.5c';
 import { formatDistance } from './reference.mjs';
 
 const DATA_URL = new URL('../data/matrix-comparison/v0.5b/matrix.json', import.meta.url);
@@ -17,6 +18,7 @@ const $ = (id) => document.getElementById(id);
 const state = { ...DEFAULT_MATRIX_STATE };
 let data, assay, viewer, controller;
 let dataReady = false, graphicsReady = false, exporting = false, generation = 0;
+let approachCameraMode = 'context';
 const motionPreference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 
 const playback = createApproachPlayback({
@@ -58,10 +60,11 @@ function clearAtomDetail() {
   $('matrix-atom-detail').replaceChildren();
 }
 function approachCaption() {
-  return `Endlage: ${state.source === 'prediction' ? 'KI-Vorhersage' : 'experimentelles Strukturmodell'}. Bewegung: schematische Veranschaulichung.`;
+  return `Endlage: ${state.source === 'prediction' ? 'KI-Vorhersage' : 'experimentelles Strukturmodell'}. Bewegung: schematische Veranschaulichung. Ansicht: ${APPROACH_CAMERA_LABELS[approachCameraMode]}.`;
 }
 function updateApproachUI() {
   const { phase, progress, active } = playback.getState();
+  document.querySelectorAll('input[name="matrix-approach-view"]').forEach((input) => { input.checked = input.value === approachCameraMode; });
   $('matrix-approach-caption').textContent = approachCaption();
   $('matrix-approach-frame-caption').textContent = approachCaption();
   $('matrix-approach-frame-caption').hidden = !active;
@@ -107,6 +110,7 @@ function setEnabled() {
   $('matrix-clear-contact').disabled = !dataReady || exporting || active || !state.contactId || state.focus !== 'pocket';
   $('matrix-approach-start').disabled = !graphicsReady || exporting || phase === 'running';
   $('matrix-approach-pause').disabled = !graphicsReady || exporting || !active;
+  document.querySelectorAll('input[name="matrix-approach-view"]').forEach((input) => { input.disabled = !graphicsReady || exporting || active; });
   $('matrix-approach-end').disabled = !graphicsReady || exporting;
 }
 function cancelApproach() {
@@ -119,7 +123,7 @@ function startApproach() {
     cancelApproach();
     if (state.focus !== 'pocket') { state.focus = 'pocket'; render({ resetCamera: true }); }
     clearAtomDetail();
-    viewer.beginApproach();
+    viewer.beginApproach({ cameraMode: approachCameraMode });
     playback.start();
     if (playback.getState().active) announce('Schematische Bewegung gestartet. Die Endlage stammt aus dem ausgewählten Modell; Weg und Geschwindigkeit sind gestaltet.');
   } catch (error) { showGraphicsError(error); }
@@ -339,7 +343,7 @@ function assayMarkdown() {
 function restoreNote() {
   try {
     const saved = JSON.parse(localStorage.getItem(NOTE_KEY));
-    if (saved?.version === MATRIX_VERSION && typeof saved.note === 'string') $('matrix-note').value = saved.note.slice(0, 10000);
+    if (['0.5b', MATRIX_VERSION].includes(saved?.version) && typeof saved.note === 'string') $('matrix-note').value = saved.note.slice(0, 10000);
   } catch { $('matrix-note-status').textContent = 'Die lokale Notiz konnte nicht gelesen werden. Du kannst schreiben und dein Protokoll herunterladen.'; }
 }
 function saveNote() {
@@ -440,6 +444,17 @@ $('matrix-download-caption').addEventListener('click', () => {
   catch (error) { announce('Die Bildlegende konnte nicht erstellt werden: ' + error.message); }
 });
 $('matrix-download-image').addEventListener('click', downloadImage);
+document.querySelectorAll('input[name="matrix-approach-view"]').forEach((input) => input.addEventListener('change', () => {
+  if (!input.checked || !dataReady || !graphicsReady || exporting || playback.getState().active) return;
+  try {
+    approachCameraMode = checkedApproachCamera(input.value);
+    cancelApproach();
+    state.focus = 'pocket';
+    render();
+    viewer.frameApproach(approachCameraMode);
+    announce(`${APPROACH_CAMERA_LABELS[approachCameraMode]}: gespeicherte Endlage. Du kannst jetzt die schematische Bewegung starten.`);
+  } catch (error) { showGraphicsError(error); }
+}));
 $('matrix-approach-start').addEventListener('click', startApproach);
 $('matrix-approach-pause').addEventListener('click', () => {
   if (playback.getState().phase === 'running') { playback.pause(); announce('Schematische Bewegung pausiert. Das Zwischenbild ist keine berechnete Bindungslage.'); }

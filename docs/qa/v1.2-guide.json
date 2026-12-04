@@ -1,0 +1,116 @@
+{
+  "schema": "cox-guide-qa",
+  "version": "1.2",
+  "app_version": "0.5c",
+  "date": "2026-12-04",
+  "pages": 17,
+  "background_pages": [
+    5,
+    6
+  ],
+  "visual_review": {
+    "all_pages_reviewed": true,
+    "latest_changed_pages_reviewed_at_dpi": 120,
+    "unchanged_pages_confirmed_pixel_identical": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "layout": "No clipping, overlap, broken tables or missing glyphs seen; source references kept together; writing spaces retained."
+  },
+  "build_check": "All three generated outputs byte-identical with python scripts/build_research_guide.py --check",
+  "generator_environment": {
+    "reportlab": "4.4.9",
+    "pandoc": "pandoc 3.1.11.1"
+  },
+  "html_anchor": "ki-und-experiment",
+  "html_internal_anchors": "All resolve; no duplicate IDs",
+  "pdf_outline": [
+    [
+      1,
+      "1. Dein Forschungsauftrag",
+      1
+    ],
+    [
+      1,
+      "2. Vom gefalteten Protein zum untersuchten Wirkstoff",
+      2
+    ],
+    [
+      1,
+      "3. Das Modell und die App lesen",
+      4
+    ],
+    [
+      2,
+      "Wie entstehen KI-Modell und experimentelle Struktur?",
+      5
+    ],
+    [
+      1,
+      "4. Station 1: Vermuten",
+      7
+    ],
+    [
+      1,
+      "5. Station 2: Beobachten",
+      8
+    ],
+    [
+      1,
+      "6. Station 3: Erklären",
+      9
+    ],
+    [
+      1,
+      "7. Station 4: Gegenprüfen",
+      12
+    ],
+    [
+      1,
+      "8. Station 5: Schlussfolgern und sichern",
+      14
+    ],
+    [
+      1,
+      "9. Nachschlagen und Quellen",
+      15
+    ]
+  ],
+  "bundle_integrity": "ZIP test passed; relative figure assets present; bundled HTML does not link to recursive missing ZIP",
+  "v1_1_artifacts": "Unchanged against HEAD",
+  "scientific_review": "Read-only review by v05c_scientific_review; no blocking issues. C-alpha definition added as advised. Final consistency correction rounds exact pose RMSD 0.7147521615 directly to 0.71 angstrom, matching the app.",
+  "files": {
+    "docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html": {
+      "bytes": 95529,
+      "sha256": "4a9c3b350b3a998d0c946605d0918887e13adeeb4eeb8f9aa44732013b6de9f3"
+    },
+    "docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.md": {
+      "bytes": 39382,
+      "sha256": "a0965080530bc5911c27734e823f0a60dabc217e6fdbc3b8bb584c846df26ff8"
+    },
+    "docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf": {
+      "bytes": 517208,
+      "sha256": "e49305fb0eae4cf5e0b9c3041bf15d17eb92adc3b9d8be82d77c8d508bdce2fe"
+    },
+    "docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2_Material.zip": {
+      "bytes": 877855,
+      "sha256": "89d83c2d68d719077bc8bb9615262f0ed0faafc9e8576b2ba6e12faf6bc3780c"
+    }
+  },
+  "rounding_correction": {
+    "from": "0,72 Å",
+    "to": "0,71 Å",
+    "reason": "Direct rounding of exact pose RMSD 0.7147521615 to two decimals; avoids double rounding of 0.715.",
+    "changed_page": 6,
+    "visual_review": "Page 6 rendered again at 120 dpi and inspected: 0,71 Å clearly visible, no overlap, clipping or layout change."
+  }
+}
