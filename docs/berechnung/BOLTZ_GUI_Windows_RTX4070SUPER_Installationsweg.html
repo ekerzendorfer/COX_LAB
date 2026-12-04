@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Boltz-GUI unter Windows mit RTX 4070 SUPER</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; }
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.at { color: #7d9029; }
+code span.bn { color: #40a070; }
+code span.bu { color: #008000; }
+code span.cf { color: #007020; font-weight: bold; }
+code span.ch { color: #4070a0; }
+code span.cn { color: #880000; }
+code span.co { color: #60a0b0; font-style: italic; }
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.do { color: #ba2121; font-style: italic; }
+code span.dt { color: #902000; }
+code span.dv { color: #40a070; }
+code span.er { color: #ff0000; font-weight: bold; }
+code span.ex { }
+code span.fl { color: #40a070; }
+code span.fu { color: #06287e; }
+code span.im { color: #008000; font-weight: bold; }
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.kw { color: #007020; font-weight: bold; }
+code span.op { color: #666666; }
+code span.ot { color: #007020; }
+code span.pp { color: #bc7a00; }
+code span.sc { color: #4070a0; }
+code span.ss { color: #bb6688; }
+code span.st { color: #4070a0; }
+code span.va { color: #19177c; }
+code span.vs { color: #4070a0; }
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; }
+</style>
+  <style type="text/css">body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:900px;margin:3rem auto;padding:0 1.4rem;line-height:1.65;color:#183541;background:#fff;font-size:17px}h1,h2,h3{line-height:1.25;color:#126c7a}h1{font-size:2rem}h2{margin-top:2.6rem;border-top:1px solid #d5e0e5;padding-top:1rem}a{color:#176c9a}pre{padding:1rem;background:#edf3f6;border:1px solid #d5e0e5;border-radius:8px;overflow:auto;line-height:1.45;font-size:.88rem}code{font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #cedce2;padding:.6rem;vertical-align:top}th{background:#edf3f6}#TOC{background:#edf3f6;padding:1rem 1.5rem;border-radius:10px}#TOC ul{padding-left:1.2rem}blockquote{border-left:4px solid #126c7a;padding-left:1rem}@media print{body{font-size:11pt;margin:0;max-width:none}pre{white-space:pre-wrap}a{color:inherit}}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Boltz-GUI unter Windows mit RTX 4070 SUPER</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#boltz-gui-unter-windows-mit-rtx-4070-super" id="toc-boltz-gui-unter-windows-mit-rtx-4070-super">Boltz-GUI unter
+Windows mit RTX 4070 SUPER</a>
+<ul>
+<li><a href="#was-hier-eigentlich-installiert-wird" id="toc-was-hier-eigentlich-installiert-wird">Was hier eigentlich
+installiert wird</a></li>
+<li><a href="#a-sinnvolle-umgebung-vorbereiten" id="toc-a-sinnvolle-umgebung-vorbereiten">A. Sinnvolle Umgebung
+vorbereiten</a></li>
+<li><a href="#b-so-funktioniert-die-originalinstallation" id="toc-b-so-funktioniert-die-originalinstallation">B. So funktioniert
+die Originalinstallation</a></li>
+<li><a href="#c-was-vor-unserem-cox-lauf-angepasst-werden-sollte" id="toc-c-was-vor-unserem-cox-lauf-angepasst-werden-sollte">C. Was vor
+unserem COX-Lauf angepasst werden sollte</a></li>
+<li><a href="#quellen" id="toc-quellen">Quellen</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="boltz-gui-unter-windows-mit-rtx-4070-super">Boltz-GUI unter
+Windows mit RTX 4070 SUPER</h1>
+<p><strong>Stand: 4. Dezember 2026. Dokumentations- und
+Quelltextprüfung; auf deinem Rechner noch nicht installiert oder mit der
+GPU getestet.</strong></p>
+<p><a href="https://ekerzendorfer.github.io/COX_LAB/index.html?v=0.5e">Zurück
+zu COX-LAB</a> · <a href="https://ekerzendorfer.github.io/COX_LAB/materialien.html">Materialien</a></p>
+<p>Die RTX 4070 SUPER hat 12 GB Grafikspeicher. Lokale Boltz-Versuche
+sind grundsätzlich eine Option. Ob unser COX-Komplex mit 551
+Aminosäuren, Ibuprofen und Häm in diese 12 GB passt, muss ein konkreter
+Lauf zeigen. Die Installation allein beantwortet diese Frage nicht.</p>
+<h2 id="was-hier-eigentlich-installiert-wird">Was hier eigentlich
+installiert wird</h2>
+<p>Die GUI besteht aus zwei Programmen, die gleichzeitig laufen:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Teil</th>
+<th>Aufgabe</th>
+<th>Adresse nach dem Start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python-Backend</td>
+<td>Nimmt Eingaben an und startet Boltz auf dem Rechner</td>
+<td>http://localhost:6969</td>
+</tr>
+<tr class="even">
+<td>React/Vite-Frontend</td>
+<td>Eingabeformulare, Aufträge und Ergebnisdarstellung</td>
+<td>http://localhost:6868</td>
+</tr>
+</tbody>
+</table>
+<p>Der Browser ist die Bedienoberfläche. Die GPU-Arbeit findet auf
+deinem Rechner statt. Ohne eigene MSA-Datei verwendet dieses Projekt
+zusätzlich den externen MSA-Server. Es handelt sich nicht um ein
+fertiges Windows-Installationsprogramm und auch nicht um einen neuen
+kostenlosen GPU-Cloudzugang.</p>
+<h2 id="a-sinnvolle-umgebung-vorbereiten">A. Sinnvolle Umgebung
+vorbereiten</h2>
+<p>Die folgenden Angaben gehen von Windows 11 aus. Für diese Kombination
+empfehle ich WSL 2 mit Ubuntu 24.04 LTS: Linux läuft dabei innerhalb von
+Windows; du musst Windows nicht ersetzen.</p>
+<h3 id="1-nvidia-treiber-und-wsl">1. NVIDIA-Treiber und WSL</h3>
+<p>Den aktuellen NVIDIA-Windows-Treiber für die RTX 4070 SUPER
+installieren beziehungsweise aktualisieren. NVIDIA weist für WSL
+ausdrücklich darauf hin, keinen zusätzlichen Linux-Displaytreiber in
+Ubuntu zu installieren. Auch eine pauschale
+CUDA-13-Toolkit-Neuinstallation gehört nicht zu diesem Weg.</p>
+<p>Falls WSL noch nicht eingerichtet ist, <strong>PowerShell als
+Administrator</strong> öffnen:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">--</span>install <span class="op">-</span>d Ubuntu-24<span class="op">.</span><span class="dv">04</span></span></code></pre></div>
+<p>Windows bei Aufforderung neu starten. Ubuntu einmal öffnen und den
+Linux-Benutzernamen samt Passwort einrichten. Danach in PowerShell:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">--</span>update</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">--</span>list <span class="op">--</span>verbose</span></code></pre></div>
+<p>Bei Ubuntu muss Version <strong>2</strong> stehen. Falls schon eine
+passende WSL-2-Umgebung besteht, kann diese verwendet werden; kein
+zweites Ubuntu ist nötig.</p>
+<h3 id="2-gpu-in-ubuntu-prüfen">2. GPU in Ubuntu prüfen</h3>
+<p>Alle folgenden Linux-Befehle gehören in das
+<strong>Ubuntu-Terminal</strong>, nicht in PowerShell:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span></span></code></pre></div>
+<p>Die Ausgabe muss die RTX 4070 SUPER erkennen. Fehlt der Befehl
+lediglich im Suchpfad, nennt NVIDIA für WSL auch
+<code>/usr/lib/wsl/lib/nvidia-smi</code>. Erscheint dort ebenfalls keine
+nutzbare GPU, ist zuerst die Windows-/WSL-Verbindung zu klären. Boltz
+oder eine andere GPU-Auswahl in der GUI können das nicht reparieren.</p>
+<h3 id="3-hilfsprogramme-python-und-nodejs">3. Hilfsprogramme, Python
+und Node.js</h3>
+<p>In Ubuntu:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install git curl build-essential python3-venv pipx</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pipx</span> install uv</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pipx</span> ensurepath</span></code></pre></div>
+<p>Das Ubuntu-Terminal danach schließen und neu öffnen. Prüfen und die
+bewusst gewählte Python-Version bereitstellen:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> <span class="at">--version</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> python install 3.12.16</span></code></pre></div>
+<p>Python 3.12 ist hier eine gezielte Wahl: Das GUI-Projekt nennt zwar
+„3.12+“, der aktuell geprüfte Boltz-Kern 2.2.1 unterstützt jedoch Python
+unter 3.13.</p>
+<p>Für das Frontend wird Node.js mit npm <strong>in Ubuntu</strong>
+benötigt. Eine vorhandene Node-Installation in Windows ist nicht
+automatisch dieselbe Umgebung. Ein möglicher Weg ist der offizielle
+nvm-Installationsweg. Falls nvm bereits vorhanden ist, die ersten drei
+Befehle überspringen:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSLo</span> /tmp/nvm-install-v0.41.0.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> /tmp/nvm-install-v0.41.0.sh</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> install 24.23.0</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> use 24.23.0</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--version</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> <span class="at">--version</span></span></code></pre></div>
+<p>Node 24.23.0 war bei der Prüfung als LTS-Version auf der offiziellen
+Downloadseite geführt. Diese Version erfüllt die Anforderungen des
+vorhandenen Frontends. Der nvm-Installer stammt aus dem nvm-Projekt; er
+wurde für diese Anleitung nicht ausgeführt.</p>
+<h2 id="b-so-funktioniert-die-originalinstallation">B. So funktioniert
+die Originalinstallation</h2>
+<p><strong>Dieser Abschnitt erklärt und fixiert den untersuchten
+Originalstand. Er installiert weiterhin den alten Boltz-Kern 2.0.3 aus
+dessen Lockdatei. Für unseren endgültigen COX-Versuch ist Abschnitt C zu
+beachten.</strong></p>
+<h3 id="4-projekt-holen-und-geprüften-stand-wählen">4. Projekt holen und
+geprüften Stand wählen</h3>
+<p>Im Ubuntu-Terminal:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ravishar313/boltz-gui.git boltz-gui-cox-review</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/boltz-gui-cox-review</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">--detach</span> a3f8a7048f2f778746125ee8098d0316d169ef44</span></code></pre></div>
+<p>Der feste Commit verhindert, dass sich Anleitung und
+heruntergeladener Code unbemerkt unterscheiden. Der Ordnername ist
+absichtlich eigenständig. Existiert er bereits, dort nicht erneut hinein
+klonen.</p>
+<h3 id="5-backend-installieren-und-gpu-erkennung-prüfen">5. Backend
+installieren und GPU-Erkennung prüfen</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/boltz-gui-cox-review/backend</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--frozen</span> <span class="at">--python</span> 3.12.16</span></code></pre></div>
+<p><code>--frozen</code> verwendet die mitgelieferte Lockdatei
+unverändert. Damit werden die Versionen des untersuchten Projekts
+installiert, insbesondere Boltz 2.0.3 und Torch 2.7.1. Die Downloads und
+Installation können entsprechend umfangreich sein. Der Befehl startet
+noch keine Strukturvorhersage.</p>
+<p>Danach in derselben Umgebung:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--frozen</span> <span class="at">--python</span> 3.12.16 python <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="st">import sys</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="st">import torch</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="st">from importlib.metadata import version</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;Python:&#39;, sys.version.split()[0])</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;Boltz:&#39;, version(&#39;boltz&#39;))</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;PyTorch:&#39;, torch.__version__)</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;CUDA-Paket:&#39;, torch.version.cuda)</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;GPU erreichbar:&#39;, torch.cuda.is_available())</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="st">if not torch.cuda.is_available():</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="st">    raise SystemExit(&#39;Noch keine GPU in dieser Python-Umgebung verfügbar.&#39;)</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;GPU:&#39;, torch.cuda.get_device_name(0))</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;Grafikspeicher in GiB:&#39;, round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2))</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p>Diese Prüfung lädt noch keine Boltz-Modellgewichte und sagt nur, ob
+die Umgebung die GPU erkennt. Ein späterer Kernel- oder Speicherfehler
+ist damit noch nicht ausgeschlossen.</p>
+<h3 id="6-beide-dienste-starten">6. Beide Dienste starten</h3>
+<p><strong>Ubuntu-Terminal 1, im Backend-Verzeichnis:</strong></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/boltz-gui-cox-review/backend</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--frozen</span> <span class="at">--python</span> 3.12.16 run_server.py</span></code></pre></div>
+<p>Dieses Terminal offen lassen.</p>
+<p><strong>Ubuntu-Terminal 2, im Frontend-Verzeichnis:</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/boltz-gui-cox-review/frontend</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> use 24.23.0</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev</span></code></pre></div>
+<p><code>npm ci</code> nutzt die vorhandene Paket-Lockdatei. Es wird nur
+bei der Einrichtung oder nach einer bewussten Änderung der Pakete
+benötigt. Auch dieses Terminal bleibt offen.</p>
+<p>Im normalen Windows-Browser öffnen:</p>
+<p><strong>http://localhost:6868</strong></p>
+<p><code>localhost</code> meint hier deinen Rechner. Die Adresse ist
+erst erreichbar, wenn der Frontend-Server läuft. Zum Beenden in den
+beiden Terminals jeweils <strong>Strg+C</strong> drücken. Beim nächsten
+Start genügen die Startbefehle der beiden Dienste; Python und Pakete
+werden nicht erneut vollständig installiert.</p>
+<h2 id="c-was-vor-unserem-cox-lauf-angepasst-werden-sollte">C. Was vor
+unserem COX-Lauf angepasst werden sollte</h2>
+<p>Der Originalstand ist für unser Projekt noch keine gleichwertige
+Alternative zum geprüften Notebook:</p>
+<ol type="1">
+<li><strong>Boltz-Version und Python-Bereich festlegen.</strong> Die
+Original-Lockdatei hält 2.0.3 fest. Eine angepasste Fassung sollte einen
+überprüften aktuellen Kern beziehungsweise unseren geprüften
+COX-Quellstand verwenden und in <code>pyproject.toml</code> Python
+<code>&gt;=3.12,&lt;3.13</code> festlegen. Ein bloßes
+<code>pip install -U</code> neben einer unveränderten uv-Lockdatei
+schafft zwei widersprüchliche Vorgaben.</li>
+<li><strong>Laufzeitgrenze korrigieren.</strong> Das Backend beendet den
+Boltz-Prozess nach 600 Sekunden. Das betrifft auch einen gesunden, aber
+länger dauernden Lauf. Für COX braucht es eine geeignete längere Grenze
+beziehungsweise ein ordentliches Job-Handling mit Logausgabe und
+Abbruchmöglichkeit. Eine größere Zahl allein behebt noch nicht die
+blockierende Statusabfrage.</li>
+<li><strong>Die bewährten Versuchsbedingungen übernehmen.</strong> Die
+Original-GUI setzt <code>--use_potentials</code>, Seed und weitere
+Einstellungen unseres verbesserten Laufs nicht. Gleiche Sequenz und
+gleicher Wirkstoff reichen daher nicht zur Wiederholung dieses
+Laufs.</li>
+<li><strong>Zuerst ein Strukturmodell, keine
+Affinitätsberechnung.</strong> Eine GPU, ein Modell, keine parallelen
+Jobs. COX-Sequenz, Ibuprofen-Stereochemie und Ladung sowie Häm müssen
+aus den geprüften Eingaben übernommen werden. Das spart vermeidbare
+Zusatzlast, garantiert aber noch keinen Erfolg unter 12 GB.</li>
+<li><strong>Affinitätsanzeige überarbeiten.</strong> Im Original sind
+pIC50 und Energieeinheiten vermischt; außerdem enthält eine
+IC50-Umrechnung einen Fehler. Für die Lern-App werden diese Anzeigen
+nicht ungeprüft übernommen.</li>
+</ol>
+<p>Ich habe diese Anpassungen hier bewusst noch nicht als ausgeführten
+Patch ausgegeben. Ein aufgelisteter Codewechsel wäre kein GPU-Test. Vor
+einem verlässlichen lokalen COX-Paket müssen die zusammengehörenden
+Versionen und das Laufzeitverhalten auf der Zielumgebung geprüft
+werden.</p>
+<h3 id="fehler-richtig-einordnen">Fehler richtig einordnen</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Meldung / Verhalten</th>
+<th>Was damit zunächst gemeint ist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>localhost:6868</code> nicht erreichbar</td>
+<td>Frontend läuft nicht oder wurde beendet; kein Beleg für eine
+ungeeignete GPU.</td>
+</tr>
+<tr class="even">
+<td><code>nvidia-smi</code> erkennt keine GPU</td>
+<td>Windows-/WSL-/Treiber-Verbindung prüfen.</td>
+</tr>
+<tr class="odd">
+<td>PyTorch meldet CUDA <code>False</code></td>
+<td>Python-/PyTorch-Umgebung sieht die GPU noch nicht.</td>
+</tr>
+<tr class="even">
+<td><code>CUDA out of memory</code></td>
+<td>Der konkrete Lauf überschreitet verfügbaren Grafikspeicher; die GUI
+erweitert diesen nicht.</td>
+</tr>
+<tr class="odd">
+<td>Abbruch nach genau ungefähr zehn Minuten</td>
+<td>Die feste 600-Sekunden-Grenze im GUI-Backend.</td>
+</tr>
+<tr class="even">
+<td>cuEquivariance-/Triton-Fehler</td>
+<td>Kernel-/Paketkompatibilität prüfen. <code>--no_kernels</code> ist
+kein pauschaler Speichersparmodus.</td>
+</tr>
+</tbody>
+</table>
+<p>Die empfohlenen Voraussetzungen und der Originalablauf wurden anhand
+der folgenden Quellen und des festgehaltenen Quellcodes geprüft. Eine
+erfolgreiche Installation oder Laufzeit auf deiner Karte ist damit noch
+nicht praktisch nachgewiesen.</p>
+<h2 id="quellen">Quellen</h2>
+<ul>
+<li>GUI-README des geprüften Stands: <a href="https://github.com/ravishar313/boltz-gui/blob/a3f8a7048f2f778746125ee8098d0316d169ef44/README.md">https://github.com/ravishar313/boltz-gui/blob/a3f8a7048f2f778746125ee8098d0316d169ef44/README.md</a></li>
+<li>CLI-Aufruf und 600-Sekunden-Limit: <a href="https://github.com/ravishar313/boltz-gui/blob/a3f8a7048f2f778746125ee8098d0316d169ef44/backend/app.py#L411-L485">https://github.com/ravishar313/boltz-gui/blob/a3f8a7048f2f778746125ee8098d0316d169ef44/backend/app.py#L411-L485</a></li>
+<li>Original-Lockdatei: <a href="https://github.com/ravishar313/boltz-gui/blob/a3f8a7048f2f778746125ee8098d0316d169ef44/backend/uv.lock">https://github.com/ravishar313/boltz-gui/blob/a3f8a7048f2f778746125ee8098d0316d169ef44/backend/uv.lock</a></li>
+<li>NVIDIA-Kartendaten: <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/">https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/</a></li>
+<li>NVIDIA-CUDA unter WSL: <a href="https://docs.nvidia.com/cuda/wsl-user-guide/index.html">https://docs.nvidia.com/cuda/wsl-user-guide/index.html</a></li>
+<li>Microsoft-WSL-Installation: <a href="https://learn.microsoft.com/en-us/windows/wsl/install">https://learn.microsoft.com/en-us/windows/wsl/install</a></li>
+<li>Ubuntu 24.04 in WSL: <a href="https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/">https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/</a></li>
+<li>uv-Installation: <a href="https://docs.astral.sh/uv/getting-started/installation/">https://docs.astral.sh/uv/getting-started/installation/</a></li>
+<li>uv-Lockdateien und <code>--frozen</code>: <a href="https://docs.astral.sh/uv/concepts/projects/sync/">https://docs.astral.sh/uv/concepts/projects/sync/</a></li>
+<li>nvm: <a href="https://github.com/nvm-sh/nvm">https://github.com/nvm-sh/nvm</a></li>
+<li>Node.js-LTS-Versionen: <a href="https://nodejs.org/en/download">https://nodejs.org/en/download</a></li>
+<li>Python 3.12.16: <a href="https://www.python.org/downloads/release/python-31216/">https://www.python.org/downloads/release/python-31216/</a></li>
+<li>Offizieller Boltz-Kern: <a href="https://github.com/jwohlwend/boltz">https://github.com/jwohlwend/boltz</a></li>
+<li>Boltz-Pythonbereich: <a href="https://github.com/jwohlwend/boltz/blob/main/pyproject.toml">https://github.com/jwohlwend/boltz/blob/main/pyproject.toml</a></li>
+<li>Boltz-Vorhersageparameter: <a href="https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md">https://github.com/jwohlwend/boltz/blob/main/docs/prediction.md</a></li>
+<li>Python-Timeout-Verhalten: <a href="https://docs.python.org/3.12/library/subprocess.html#subprocess.run">https://docs.python.org/3.12/library/subprocess.html#subprocess.run</a></li>
+</ul>
+</body>
+</html>

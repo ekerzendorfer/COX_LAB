@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <meta name="description" content="COX-LAB für AHS SEK2: Lehrkräfteband und Forschungsskriptum lesen, als PDF ausdrucken oder vollständig herunterladen.">
+  <title>COX-LAB · Materialien &amp; Downloads</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./web/styles.css?v=0.5e">
+  <style>
+    .material-header { max-width: 1160px; flex-wrap: wrap; }
+    .material-main { max-width: 1160px; padding-bottom: 36px; }
+    .material-intro { max-width: 75ch; margin-bottom: 26px; }
+    .material-intro h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
+    .material-intro > p:last-child { color: var(--muted); font-size: 1.05rem; }
+    .material-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .material-card { background: var(--surface); padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .material-card h2 { font-size: 1.4rem; margin-bottom: 8px; }
+    .material-card .eyebrow { font-size: .875rem; }
+    .material-description { color: var(--muted); min-height: 5em; }
+    .material-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    .material-main .button { min-height: 44px; text-decoration: none; font-size: 1rem; }
+    .material-main .button-primary:hover { color: #fff; }
+    .download-list { list-style: none; margin: 22px 0 0; padding: 0; }
+    .download-list li { border-top: 1px solid var(--line); padding: 16px 0; }
+    .download-list li:last-child { padding-bottom: 0; }
+    .download-list strong { display: block; margin-bottom: 4px; }
+    .download-list p { color: var(--muted); font-size: .9375rem; margin: 0 0 10px; }
+    .material-help { background: var(--accent-light); border: 1px solid #cce2e7; border-radius: 12px; margin: 24px 0; padding: 20px 24px; }
+    .material-help h2 { font-size: 1.1rem; }
+    .material-help p { max-width: 85ch; }
+    .material-footer { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 12px; color: var(--muted); font-size: .9375rem; }
+    @media (max-width: 760px) {
+      .material-grid { grid-template-columns: 1fr; }
+      .material-card { padding: 22px; }
+      .material-description { min-height: 0; }
+      .material-header { gap: 14px; }
+      .material-header .header-context { border-left: 0; padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#materialien">Zu den Materialien</a>
+  <header class="app-header">
+    <div class="header-inner material-header">
+      <a class="brand" href="./index.html?v=0.5e" aria-label="COX-LAB starten">
+        <img class="brand-mark" src="./assets/icon.svg" alt="" width="37" height="37">
+        <span class="brand-name">COX<span>-LAB</span></span>
+      </a>
+      <div class="header-context"><span class="version-badge">V0.5e</span><span class="header-subtitle">Lernbegleitung für AHS SEK2</span></div>
+    </div>
+  </header>
+  <main id="materialien" class="app-main material-main">
+    <nav class="lab-section-nav" aria-label="COX-LAB und Begleitmaterial">
+      <a href="./index.html?v=0.5e">App starten</a>
+      <a href="./materialien.html" aria-current="page">Materialien &amp; Downloads</a>
+      <a href="https://ekerzendorfer.github.io/CHEMIE-MIT-KI-ONLINEKURS/proteinfaltung/cox-labor/">Online-Begleitkurs</a>
+    </nav>
+    <section class="material-intro" aria-labelledby="material-title">
+      <p class="eyebrow">Vorbereiten · Forschen · Nachlesen</p>
+      <h1 id="material-title">Materialien für den Unterricht</h1>
+      <p>Wähle die Begleitung für deine Aufgabe: Das Forschungsskriptum führt Lernende durch die App. Der Lehrkräfteband vertieft die fachlichen Hintergründe und unterstützt die Unterrichtsplanung.</p>
+    </section>
+    <div class="material-grid">
+      <section class="material-card" aria-labelledby="teacher-title">
+        <p class="eyebrow">Für Lehrkräfte · V1.0</p>
+        <h2 id="teacher-title">Lehrkräfteband</h2>
+        <p class="material-description">30 Seiten, 13 Kapitel und sieben Abbildungen: medizinischer Kontext, Chemie der Bindung, Experiment und KI sowie die ausführliche Begleitung aller Forschungsstationen.</p>
+        <div class="material-actions"><a class="button button-primary" href="./docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.html">Im Browser lesen</a></div>
+        <ul class="download-list" aria-label="Lehrkräfteband herunterladen">
+          <li><strong>PDF zum Lesen und Ausdrucken</strong><p>Die vollständige Fassung mit allen Abbildungen und Quellen.</p><a class="button button-secondary" href="./docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.pdf" download="COX_LAB_Lehrkraefteband_V1.0.pdf">PDF herunterladen</a></li>
+          <li><strong>HTML zum Lesen ohne Internet</strong><p>Alle sieben Abbildungen sind in die Datei eingebettet.</p><a class="button button-secondary" href="./docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.html" download="COX_LAB_Lehrkraefteband_V1.0.html">HTML herunterladen</a></li>
+          <li><strong>Markdown zum Bearbeiten</strong><p>Die Textquelle. Die zugehörigen Bilddateien liegen im Materialpaket.</p><a class="button button-secondary" href="./docs/unterricht/COX_LAB_Lehrkraefteband_V1.0.md" download="COX_LAB_Lehrkraefteband_V1.0.md">Markdown herunterladen</a></li>
+          <li><strong>ZIP mit sämtlichen Materialien</strong><p>PDF, HTML, Markdown und Abbildungen als PNG und SVG in einem Paket.</p><a class="button button-secondary" href="./docs/unterricht/COX_LAB_Lehrkraefteband_V1.0_Material.zip" download="COX_LAB_Lehrkraefteband_V1.0_Material.zip">Materialpaket herunterladen</a></li>
+        </ul>
+      </section>
+      <section class="material-card" aria-labelledby="student-title">
+        <p class="eyebrow">Für Schülerinnen und Schüler · V1.2</p>
+        <h2 id="student-title">Forschungsskriptum</h2>
+        <p class="material-description">Der verständliche Einstieg für AHS SEK2: Warum COX und Ibuprofen untersuchen? Wie helfen Molekülform, chemische Gruppen und gemessene Kontakte bei der Erklärung?</p>
+        <div class="material-actions"><a class="button button-primary" href="./docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html">Im Browser lesen</a></div>
+        <ul class="download-list" aria-label="Forschungsskriptum herunterladen">
+          <li><strong>PDF zum Ausdrucken</strong><p>Die Lernbegleitung kann vorab gelesen oder neben der App verwendet werden.</p><a class="button button-secondary" href="./docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf" download="COX_LAB_Forschungsskriptum_SEK2_V1.2.pdf">PDF herunterladen</a></li>
+          <li><strong>HTML-Lesefassung</strong><p>Die Lernbegleitung als Webseite speichern.</p><a class="button button-secondary" href="./docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.html" download="COX_LAB_Forschungsskriptum_SEK2_V1.2.html">HTML herunterladen</a></li>
+          <li><strong>Markdown zum Bearbeiten</strong><p>Die Textquelle für eigene Unterrichtsanpassungen.</p><a class="button button-secondary" href="./docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2.md" download="COX_LAB_Forschungsskriptum_SEK2_V1.2.md">Markdown herunterladen</a></li>
+          <li><strong>ZIP mit Begleitmaterial</strong><p>Die zusammengehörigen Dateien für die Vorbereitung herunterladen.</p><a class="button button-secondary" href="./docs/unterricht/COX_LAB_Forschungsskriptum_SEK2_V1.2_Material.zip" download="COX_LAB_Forschungsskriptum_SEK2_V1.2_Material.zip">Materialpaket herunterladen</a></li>
+        </ul>
+      </section>
+    </div>
+    <aside class="material-help" aria-labelledby="save-title">
+      <h2 id="save-title">Lesen und Speichern</h2>
+      <p>„Im Browser lesen“ öffnet die Lesefassung. Die Download-Schaltflächen speichern die gewählte Datei. Falls dein Browser ein PDF direkt anzeigt, kannst du es dort mit dem Download-Symbol oder mit <strong>Strg + S</strong> speichern. Entpacke ein ZIP-Paket vor dem Öffnen seiner Dateien.</p>
+      <p>Für die Markdown-Fassung mit Bildern verwende das vollständige Materialpaket. Die App selbst bleibt über <a href="./index.html?v=0.5e">COX-LAB starten</a> erreichbar.</p>
+    </aside>
+    <footer class="material-footer">
+      <span>COX-LAB V0.5e · Lehrkräfteband V1.0 freigegeben</span>
+      <a href="./docs/V0.5e_ABNAHME.md">Dokumentierter Freigabestand</a>
+      <a href="https://ekerzendorfer.github.io/CHEMIE-MIT-KI-ONLINEKURS/proteinfaltung/cox-labor/">COX-LABOR im Begleitkurs</a>
+    </footer>
+  </main>
+</body>
+</html>
